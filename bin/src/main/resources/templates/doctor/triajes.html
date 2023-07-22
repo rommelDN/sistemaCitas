@@ -1,0 +1,166 @@
+<div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org" style="margin-right: 11rem;">
+	<div class="row justify-content-end">
+		<div class="col-7">
+			<div class="rounded-top rounded-4">
+				<form th:action="@{/healthylife/doctor/triajeDNI}" class="form-cita account-size" method="POST">
+
+					<div class="row mb-4 mt-4 justify-content-center">
+						<div class="col-auto">
+							<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-clipboard tx-color-violet" viewBox="0 0 16 16">
+							    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+							    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+							</svg>
+						</div>
+					</div>
+					<div class="row mb-4 justify-content-center">
+						<div class="col-5">
+							<div class="input-container">
+								<input type="number" class="form-control shadow-form" name="dni" oninput="validarLongitud(this)" placeholder="DNI" required>
+								<button class="btn btn-confirm-cita fix-border-btn" type="submit">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+										class="bi bi-search fix-search-btn" viewBox="0 0 16 16">
+										<path
+											d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+					
+					<div th:if="${triaje == null}">
+						
+						<div class="row mb-4 justify-content-center" >
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">DNI:</p>
+								<input type="text" class="form-control shadow-form" disabled>
+							
+								
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Edad:</p>
+								<input type="text" class="form-control shadow-form"  disabled>
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Talla:</p>
+								<input type="text" class="form-control shadow-form" 
+									disabled>
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center" >
+							<div class="col-12">
+								<p class="t-sub-form mb-2 text-dark">Nombres y apellidos:</p>
+								
+								<input type="text" class="form-control shadow-form" disabled>
+								
+								
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Tipo sanguineo:</p>
+								<input type="text" class="form-control shadow-form"  disabled>
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Peso:</p>
+								<input type="text" class="form-control shadow-form" disabled>
+								
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">IMC</p>
+								<input type="text" class="form-control shadow-form"  disabled>
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center" >
+							<div class="col-12">
+								<p class="t-sub-form mb-2 text-dark">Motivo:</p>
+								<textarea class="form-control shadow-form" cols="20" rows="4"
+									disabled style="resize: none;"></textarea>
+							</div>
+						</div>
+					</div>
+					
+					<div th:if="${triaje != null}">
+						
+						<div class="row mb-4 justify-content-center" >
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">DNI:</p>
+								<input type="text" class="form-control shadow-form" th:if="${user != null}" th:value="${user.dni}" disabled>
+							
+								
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Edad:</p>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.edad}" disabled>
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Talla:</p>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.talla + ' m'}"
+									disabled>
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center" >
+							<div class="col-12">
+								<p class="t-sub-form mb-2 text-dark">Nombres y apellidos:</p>
+								
+								<input type="text" class="form-control shadow-form" th:if="${user != null}" th:value="${user.nombre + ' ' + user.apellido}" disabled>
+								
+								
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Tipo sanguineo:</p>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.tipo_sanguineo}" disabled>
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">Peso:</p>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.peso}" disabled>
+								
+							</div>
+							<div class="col-4">
+								<p class="t-sub-form mb-2 text-dark">IMC</p>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.nivel}" disabled>
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center" >
+							<div class="col-12">
+								<p class="t-sub-form mb-2 text-dark">Motivo:</p>
+								<textarea class="form-control shadow-form" cols="20" rows="4"
+									disabled th:text="${triaje.motivo}"></textarea>
+							</div>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+		<div class="col-4"></div>
+		
+		
+		
+		
+		
+		<div style="position: absolute; top: 18%; right: 7%;">
+			<footer class="sticky-footer bg-white">
+				<img class="img-center" th:src="@{/img/citas.png}" alt="citas" style="width: 450px;">
+				<div class="container my-auto">
+					<div class="copyright text-center my-auto">
+						<span>Copyright &copy; Your Website 2023</span>
+					</div>
+				</div>
+			</footer>
+		</div>
+
+	</div>
+</div>
+<!-- Script DNI -->
+<script>
+  function validarLongitud(input) {
+    if (input.value.length > 8) {
+      input.setCustomValidity('El campo debe contener máximo 8 caracteres');
+    } else if(input.value.length < 8){
+    	input.setCustomValidity('El campo debe contener 8 caracteres');
+    }else {
+      input.setCustomValidity('');
+    }
+  }
+</script>

@@ -1,0 +1,370 @@
+<div class="container mt-5 config-fixed" xmlns:th="http://www.thymeLeaf.org">
+
+	<div class="row justify-content-end">
+		<div class="col-auto">
+			<div class="row m-0">
+				<a type="button" id="filter-button" class="col-auto">
+					<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
+				</a>
+				<div class="col-auto filter-column">
+					<form id="filtroForm" th:action="@{/healthylife/paciente/filtrar-cita-especialidad}" method="post">
+						<select id="filtroSelect" class="form-control filter-election" name="especialidad"  onclick="hiddenOption()">
+							<option disabled selected hidden>Especialidad</option>
+							<option th:each="especialidad: ${yourSet}"
+											th:value="${especialidad}"
+											th:text="${especialidad}"></option>
+						</select>
+						<button type="submit" style="display: none;">Filtrar</button>
+					</form>
+				</div>
+				<div class="col-auto filter-column">
+					<form id="filtroFormEstado" th:action="@{/healthylife/paciente/filtrar-cita-estado}" method="post">
+						<select id="filtroSelectEstado" class="form-control filter-election" name="estado" onclick="hiddenOption()">
+							<option value="true">Estado (concluido)</option>
+							<option value="false">Estado (activo)</option>
+							
+							<option disabled selected hidden>Estado</option>
+						</select>
+						<button type="submit" style="display: none;"></button>
+					</form>
+					
+				</div>
+				<div class="col-auto filter-column">
+					<form id="filtroFormTriaje" th:action="@{/healthylife/paciente/filtrar-cita-triaje}" method="post">
+						<select id="filtroSelectTriaje" class="form-control filter-election" name="triaje" onclick="hiddenOption()">
+							<option value="true">Triaje (aprobado)</option>
+							<option value="false">Triaje (en proceso)</option>
+							<option disabled selected hidden>Triaje</option>
+						</select>
+						<button type="submit" style="display: none;"></button>
+					</form>
+					
+				</div>
+			</div>
+		</div>
+
+		<div class="col-auto">
+			<div class="row m-0">
+				<div class="col-auto">
+					<a type="button" id="filter-button-order" class="input-group-append">
+						<img th:src="@{'/img/order.png'}" alt="filter" class="filter-img-size">
+					</a>
+				</div>
+				<!-- Citas por fecha -->
+				<div class="col-auto filter-column-order">
+					<form id="filtroFormFecha" th:action="@{/healthylife/paciente/filtrar-cita-fecha}" method="post">
+						<select id="filtroSelectFecha" class="form-control filter-election" name="fecha" onclick="hiddenOption()">
+							<option value="des">Mas recientes</option>
+							<option value="asc">Mas antiguas</option>
+							<option disabled selected hidden>Fecha</option>
+						</select>
+						<button type="submit" style="display: none;"></button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!--  
+	<div class="mt-4">
+		
+			<div class="d-flex alert alert-warning" role="alert" th:if="${listaCitas.isEmpty()}">
+			  	<div class="p-2 flex-grow-1 bd-highlight">
+			  		<strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span> </strong> No tienes citas registradas en el sistema.
+			  	</div>
+			  	<div class="p-2 bd-highlight">
+			  		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="width: 2rem; height: 2rem; background: none; border: none;">
+					 		<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" /></svg>
+					 </button>
+				</div>
+			</div>
+		</div>-->
+	<div class="notification show-notification" th:if="${listaCitas.isEmpty()}" style="background-color: #D89C39;">
+    	<span><strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span></strong> No se encontraron citas.</span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+  	</div>
+
+	<div class="column-3 mt-3" id="lista">
+
+		<div th:if="${listaCitas}" th:each="cita : ${listaCitas}">
+
+			<!-- Objeto de cita -->
+			<div class="cita-content">
+
+				<div class="row m-0 justify-content-between">
+					<div class="col-auto align-item-start">
+						<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M13.1797 8.17969V6.5H11.5V8.17969H13.1797ZM9.82031 8.17969V6.5H8.17969V8.17969H9.82031ZM6.5 8.17969V6.5H4.82031V8.17969H6.5ZM15.6797 0.679688C16.1224 0.679688 16.5 0.848958 16.8125 1.1875C17.151 1.5 17.3203 1.8776 17.3203 2.32031V12.3203C17.3203 12.763 17.151 13.1536 16.8125 13.4922C16.5 13.8307 16.1224 14 15.6797 14H4L0.679688 17.3203V2.32031C0.679688 1.8776 0.835938 1.5 1.14844 1.1875C1.48698 0.848958 1.8776 0.679688 2.32031 0.679688H15.6797Z"
+								fill="#3498DB" />
+						</svg>
+					</div>
+					<div class="col-10">
+						<div class="row mb-3">
+							<div class="col-auto">
+								<p class="tx-small tx-bold" style="margin-top: 2px !important;"
+									 th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
+							</div>
+							<div class="col-auto" th:with="prevDoctorId=${null}">
+								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
+									th:if="${doctor.id} == ${cita.id_doctor}">
+									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
+										<span th:text="${doctor.especialidad}"></span>
+										<span th:with="prevDoctorId=${doctor.id}"></span>
+									</span>
+								</p>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Doctor:</p>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto" th:with="prevDoctorId=${null}">
+								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
+									 th:if="${doctor.id} == ${cita.id_doctor}">
+									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
+										<span th:text="${doctor.nombre + ' ' + doctor.apellido}"></span>
+										<span th:with="prevDoctorId=${doctor.id}"></span>
+									</span>
+								</p>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Triaje:</p>
+							</div>
+							<div class="col-auto">
+								<p class="text-success tx-medium" th:if="${cita.triaje}">Aprobado</p>
+								<p class="text-primary tx-medium" th:unless="${cita.triaje}">En proceso</p>
+							</div>
+						</div>
+						<div class="row mb-4">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Estado:</p>
+							</div>
+							<div class="col-auto">
+								<p class="cita-act text-danger tx-medium" th:if="${cita.estado}">Concluido</p>
+								<p class="cita-act text-primary tx-medium" th:unless="${cita.estado}">Activo</p>
+							</div>
+						</div>
+						<div class="row justify-content-end">
+							<a href="" class="d-flex align-items-center col-auto btn btn-danger mr-1" data-bs-toggle="modal"
+										 th:if="${!cita.estado && !cita.triaje || !cita.estado && cita.triaje}"
+										 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id_cita}"
+								     th:classappend="${!cita.estado && cita.triaje} ? 'disabled' : ''">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+									<path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5Zm-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5ZM4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5Z"/>
+								</svg>
+								<p class="ml-3">Cancelar</p>
+							</a>
+							<a href="" class="d-flex align-items-center col-auto btn btn-confirm-cita" data-bs-toggle="modal"
+								 th:if="${cita.estado && cita.triaje}"
+								 th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id_cita}">
+								<svg width="16" height="16" viewBox="0 0 20 20" fill="white"
+										 xmlns="http://www.w3.org/2000/svg">
+									<g clip-path="url(#clip0_617_1635)">
+										<path
+														d="M1.875 2.5C1.37772 2.5 0.900805 2.69754 0.549175 3.04917C0.197544 3.40081 0 3.87772 0 4.375L0 6.875H7.5C7.66576 6.875 7.82473 6.94085 7.94194 7.05806C8.05915 7.17527 8.125 7.33424 8.125 7.5C8.125 7.81625 8.225 8.305 8.5075 8.6975C8.76625 9.0575 9.20375 9.375 10 9.375C10.7963 9.375 11.2338 9.0575 11.4925 8.6975C11.775 8.305 11.875 7.81625 11.875 7.5C11.875 7.33424 11.9408 7.17527 12.0581 7.05806C12.1753 6.94085 12.3342 6.875 12.5 6.875H20V4.375C20 3.87772 19.8025 3.40081 19.4508 3.04917C19.0992 2.69754 18.6223 2.5 18.125 2.5H1.875Z"
+														fill="white" />
+										<path
+														d="M20 8.125H13.0613C12.9716 8.59367 12.7828 9.03776 12.5075 9.4275C12.0162 10.11 11.2037 10.625 10 10.625C8.79625 10.625 7.98375 10.11 7.4925 9.4275C7.21723 9.03774 7.02843 8.59366 6.93875 8.125H0V15.625C0 16.1223 0.197544 16.5992 0.549175 16.9508C0.900805 17.3025 1.37772 17.5 1.875 17.5H18.125C18.6223 17.5 19.0992 17.3025 19.4508 16.9508C19.8025 16.5992 20 16.1223 20 15.625V8.125Z"
+														fill="white" />
+									</g>
+									<defs>
+										<clipPath id="clip0_617_1635">
+											<rect width="20" height="20" fill="white" />
+										</clipPath>
+									</defs>
+								</svg>
+								<p class="ml-3">Receta</p>
+							</a>
+						</div>
+					</div>
+				</div>
+
+			</div>
+			
+			<!-- Modal recetas -->
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id_cita}"
+				data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+				aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog">
+
+					<div class="modal-content p-3">
+
+						<div class="row justify-content-end"
+							style="padding-right: 0.6rem; padding-top: 0.5rem;">
+							<div class="col-auto">
+								<button type="button" class="btn-close" data-bs-dismiss="modal"
+									aria-label="Close"
+									style="width: 2rem; height: 2rem; background: none; border: none;">
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+										fill="currentColor" class="bi bi-x-lg"
+										style="font-size: 1.5rem" viewBox="0 0 16 16">
+                    				<path
+											d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+                  					</svg>
+								</button>
+							</div>
+						</div>
+
+						<div class="row m-0 justify-content-between">
+							<div class="col-12">
+								<div class="row mb-4 justify-content-center">
+									<div class="col-auto">
+										<svg width="30" height="30" viewBox="0 0 20 20" fill="none"
+											xmlns="http://www.w3.org/2000/svg">
+                      						<g clip-path="url(#clip0_617_1635)">
+                        					<path
+												d="M1.875 2.5C1.37772 2.5 0.900805 2.69754 0.549175 3.04917C0.197544 3.40081 0 3.87772 0 4.375L0 6.875H7.5C7.66576 6.875 7.82473 6.94085 7.94194 7.05806C8.05915 7.17527 8.125 7.33424 8.125 7.5C8.125 7.81625 8.225 8.305 8.5075 8.6975C8.76625 9.0575 9.20375 9.375 10 9.375C10.7963 9.375 11.2338 9.0575 11.4925 8.6975C11.775 8.305 11.875 7.81625 11.875 7.5C11.875 7.33424 11.9408 7.17527 12.0581 7.05806C12.1753 6.94085 12.3342 6.875 12.5 6.875H20V4.375C20 3.87772 19.8025 3.40081 19.4508 3.04917C19.0992 2.69754 18.6223 2.5 18.125 2.5H1.875Z"
+												fill="#3498DB" />
+                        					<path
+												d="M20 8.125H13.0613C12.9716 8.59367 12.7828 9.03776 12.5075 9.4275C12.0162 10.11 11.2037 10.625 10 10.625C8.79625 10.625 7.98375 10.11 7.4925 9.4275C7.21723 9.03774 7.02843 8.59366 6.93875 8.125H0V15.625C0 16.1223 0.197544 16.5992 0.549175 16.9508C0.900805 17.3025 1.37772 17.5 1.875 17.5H18.125C18.6223 17.5 19.0992 17.3025 19.4508 16.9508C19.8025 16.5992 20 16.1223 20 15.625V8.125Z"
+												fill="#3498DB" />
+							                      </g>
+							                      <defs>
+							                        <clipPath id="clip0_617_1635">
+							                          <rect width="20" height="20" fill="white" />
+							                        </clipPath>
+							                      </defs>
+							                    </svg>
+									</div>
+								</div>
+								
+								
+								<div class="row mb-2" th:with="prevRecetaId=${null}">			
+									<div class="col-12" th:each="receta : ${listaRecetas}"
+										th:if="${cita.id_cita} == ${receta.id_cita}">
+										<div th:if="${prevRecetaId == null || prevRecetaId != receta.id_cita}">
+
+											<div class="mb-2">
+												<div class="row mb-2">
+													<div class="col-auto">
+														<p class="fw-bold text-secondary tx-medium">Diagnostico:</p>
+													</div>
+												</div>
+												<input class="form-control" name="Diagnostico" id=""
+												cols="30" rows="4" disabled th:value="${receta.diagnostico}" style="resize: none;"></input>
+											</div>
+											<div class="mb-2">
+												<div class="row mb-2">
+														<div class="col-auto">
+															<p class="fw-bold text-secondary tx-medium">Indicaciones:</p>
+														</div>
+													</div>
+													<textarea class="form-control" name="Diagnostico" id=""
+													cols="30" rows="4" disabled th:text="${receta.indicaciones}"  style="resize: none;"></textarea>
+											</div>
+											<div class="mb-2">
+												<div class="row mb-2">
+													<div class="col-auto">
+														<p class="fw-bold text-secondary tx-medium">Recomendacion:</p>
+													</div>
+												</div>
+												<textarea class="form-control" name="Diagnostico" id=""
+												cols="30" rows="4" disabled th:text="${receta.recomendacion}"  style="resize: none;"></textarea>
+											</div>
+											<span th:with="prevRecetaId=${receta.id_cita}"></span>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+			<!-- Modal delete -->
+			<div class="modal fade" th:attr="id='staticBackdropDelete' + ${cita.id_cita}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog">
+
+					<div class="modal-content p-3">
+						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+							<div class="col-auto">
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="width: 2rem; height: 2rem; background: none; border: none;">
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+										<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+									</svg>
+								</button>
+							</div>
+						</div>
+						<div class="modal-body p-5">
+							<div class="row">
+								<div class="col-auto">
+									<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-exclamation-triangle-fill icon-warning-red" viewBox="0 0 16 16">
+										<path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+									</svg>
+								</div>
+								<div class="col">
+									<div style="padding: 0 0 0 3rem;">
+										<span class="fs-3">¿Esta seguro que desea cancelar la cita?</span>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row justify-content-end">
+							<div class="col-auto">
+								<form method="POST" action="/healthylife/paciente/eliminar-cita">
+									<input type="hidden" name="citaId" th:value="${cita.id_cita}" />
+									<button type="submit" class="btn btn-sm btn-danger">
+										<p>Confirmar</p>
+									</button>
+								</form>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+	</div>
+	
+	<!-- Alerta -->
+	<div class="notification notification-left-21 show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon-left" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification notification-left-21 show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon-left" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification notification-left-21 show-notification" th:if="${showNotificationSuccess}" style="background-color: #5f54e7;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon-left" onclick="closeNotification()">X</span>
+	</div>
+
+</div>
+
+<script>
+  document.getElementById("filtroSelect").addEventListener("change", function() {
+    document.getElementById("filtroForm").submit();
+  });
+</script>
+<script>
+  document.getElementById("filtroSelectEstado").addEventListener("change", function() {
+    document.getElementById("filtroFormEstado").submit();
+  });
+</script>
+<script>
+  document.getElementById("filtroSelectTriaje").addEventListener("change", function() {
+    document.getElementById("filtroFormTriaje").submit();
+  });
+</script>
+<script>
+  document.getElementById("filtroSelectFecha").addEventListener("change", function() {
+    document.getElementById("filtroFormFecha").submit();
+  });
+</script>

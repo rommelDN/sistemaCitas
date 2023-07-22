@@ -1,0 +1,387 @@
+<div class="container mt-5 config-fixed" xmlns:th="http://www.thymeLeaf.org">
+
+	<div class="row justify-content-end">
+		<div class="col-auto">
+			<div class="row m-0">
+				<a type="button" id="filter-button" class="col-auto">
+					<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
+				</a>
+				<div class="col-auto filter-column">
+					<form id="filtroFormEstado" th:action="@{/healthylife/doctor/filtrar-citas-estado}" method="post">
+						<select id="filtroSelectEstado" class="form-control filter-election" name="estado" onclick="hiddenOption()">
+							<option value="true">Estado (activo)</option>
+							<option value="false">Estado (finalizado)</option>
+							<option value="todos">Todos</option>
+							<option disabled selected hidden>Estado</option>
+						</select>
+						<button type="submit" style="display: none;"></button>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-auto">
+			<div class="row m-0">
+				<div class="col-auto">
+					<a type="button" id="filter-button-order" class="input-group-append">
+						<img th:src="@{'/img/order.png'}" alt="filter" class="filter-img-size">
+					</a>
+				</div>
+				<div class="col-auto filter-column-order">
+					<form id="filtroFormFecha" th:action="@{/healthylife/doctor/filtrar-citas-fecha}" method="post">
+						<select id="filtroSelectFecha" class="form-control filter-election" name="fecha" onclick="hiddenOption()">
+							<option disabled selected hidden>Fecha</option>
+							<option value="descendente">Más recientes</option>
+							<option value="ascendente">Más antiguos</option>
+						</select>
+						<button type="submit" style="display: none;"></button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="column-3 mt-3">
+
+		<!-- (citas) -->
+		<div th:each="cita : ${listarCitas}">
+
+			<!-- Objeto de cita -->
+			<div class="cita-content">
+				<div class="row m-0 justify-content-between">
+					<div class="col-auto align-item-start">
+						<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path
+								d="M13.1797 8.17969V6.5H11.5V8.17969H13.1797ZM9.82031 8.17969V6.5H8.17969V8.17969H9.82031ZM6.5 8.17969V6.5H4.82031V8.17969H6.5ZM15.6797 0.679688C16.1224 0.679688 16.5 0.848958 16.8125 1.1875C17.151 1.5 17.3203 1.8776 17.3203 2.32031V12.3203C17.3203 12.763 17.151 13.1536 16.8125 13.4922C16.5 13.8307 16.1224 14 15.6797 14H4L0.679688 17.3203V2.32031C0.679688 1.8776 0.835938 1.5 1.14844 1.1875C1.48698 0.848958 1.8776 0.679688 2.32031 0.679688H15.6797Z"
+								fill="#3498DB" />
+						</svg>
+					</div>
+					<div class="col-10">
+						<div class="row mb-3">
+							<div class="col-auto">
+								<p class="tx-small tx-bold" style="margin-top: 2px !important;"
+									th:text="${#dates.format(cita.fecha_cita_creada, 'HH:mm - dd/MM/yyyy')}"></p>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Hora:</p>
+							</div>
+							<div class="col-auto">
+								<p class="tx-black tx-medium" style="margin-top: 2px !important;"
+									th:text="${#dates.format(cita.fecha_de_cita, 'hh:mm a')}"></p>
+							</div>
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">DNI:</p>
+							</div>
+							<div class="col-auto" th:with="prevPacienteId=${null}">
+								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
+									th:if="${paciente.id} == ${cita.id_paciente}">
+									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
+										<span th:text="${paciente.dni}"></span>
+										<span th:with="prevPacienteId=${paciente.id}"></span>
+									</span>
+								</p>
+							</div>
+						</div>
+						
+						
+						
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Paciente:</p>
+							</div>
+							<div class="col-auto" th:with="prevPacienteId=${null}">
+								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
+									th:if="${paciente.id} == ${cita.id_paciente}">
+									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
+										<span th:text="${paciente.nombre + ' ' + paciente.apellido}"></span>
+										<span th:with="prevPacienteId=${paciente.id}"></span>
+									</span>
+								</p>
+							</div>
+						</div>
+						
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Estado:</p>
+							</div>
+							<div class="col-auto" th:if="${cita.estado == true}">
+								<p class="cita-act text-success tx-medium">Activo</p>
+							</div>
+							<div class="col-auto" th:if="${cita.estado == false}">
+								<p class="cita-act text-danger tx-medium">Finalizado</p>
+								
+							</div>
+							
+							
+						</div>
+						<div class="row mb-2">
+							<div class="col-auto">
+								<p class="fw-bold text-secondary tx-medium">Triaje:</p>
+							</div>
+							<div class="col-auto">
+								<a type="button" class="tx-medium" data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id_paciente}">Ver Triajes</a>
+								
+							
+							</div>
+						</div>
+						
+						
+						
+						<div class="row justify-content-end mt-3">
+							<a type="button" class="col-auto btn btn-confirm-cita" data-bs-toggle="modal"
+								th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id_cita}">
+								Insertar receta
+							</a>
+						</div>
+						
+					</div>
+				</div>
+			</div>
+			<!-- Modal triaje -->
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id_paciente}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog" style="max-width: 700px;">
+					<div class="modal-content p-3">
+						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+							<div class="col-auto">
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+									style="width: 2rem; height: 2rem; background: none; border: none;">
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+										class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+										<path
+											d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+									</svg>
+								</button>
+							</div>
+						</div>
+						<!-- Modal body -->
+						<div class="row m-0 justify-content-between">
+							<div class="col-12">
+								<div class="row mb-4 justify-content-center">
+									<div class="col-auto">
+											<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+												class="bi bi-file-earmark-medical-fill tx-color-violet" viewBox="0 0 16 16">
+												<path
+													d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1zm-3 2v.634l.549-.317a.5.5 0 1 1 .5.866L7 7l.549.317a.5.5 0 1 1-.5.866L6.5 7.866V8.5a.5.5 0 0 1-1 0v-.634l-.549.317a.5.5 0 1 1-.5-.866L5 7l-.549-.317a.5.5 0 0 1 .5-.866l.549.317V5.5a.5.5 0 1 1 1 0zm-2 4.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zm0 2h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1z" />
+											</svg>
+									</div>				
+								</div>
+								
+								
+								
+								
+								<div class="col my-4">
+									<h5 class="text-secondary  tx-bold">Triajes</h5>
+									<div th:with="prevPacienteId=${null}">
+										<p th:each="paciente : ${listaPacientes}"
+											th:if="${paciente.id} == ${cita.id_paciente}">
+											<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
+												<span> Lista de triajes del paciente <span class="tx-bold text-secondary" th:text="${paciente.nombre + ' ' + paciente.apellido}"></span> ordenados por mas recientes.</span>
+												<span th:with="prevPacienteId=${paciente.id}"></span>
+											</span>
+										</p>
+									</div>
+									
+									
+								</div>
+								
+								<div class="col-auto">
+								
+									<table class="table table-hover">
+										<thead class="table-secondary">
+											<tr>
+												<th>Fecha</th>
+												<th>Edad</th>
+												<th>Peso</th>
+												<th>IMC</th>
+												<th>Sanguineo</th>
+												<th>Presion</th>
+												
+											</tr>
+										</thead>
+										<tbody>
+											<tr th:each="triaje : ${listaTriajes}" th:if="${triaje.id_user} == ${cita.id_paciente}">
+												<td th:text="${#dates.format(triaje.fecha, 'dd/MM/yyyy')}"></td>
+												<td th:text="${triaje.edad}"></td>
+												<td th:text="${triaje.peso}"></td>
+												<td>
+													<input class="form-control" th:value="${triaje.nivel}" disabled>
+												</td>
+												<td th:text="${triaje.tipo_sanguineo}"></td>
+												<td th:text="${triaje.presion_arterial}"></td>
+												
+											</tr>
+										</tbody>
+									</table>
+									
+										
+								</div>
+								
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			
+			<!-- Modal citas -->
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id_cita}" data-bs-backdrop="static" data-bs-keyboard="false"
+				tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog" style="max-width: 700px;">
+	
+					<div class="modal-content p-3">
+		
+						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+							<div class="col-auto">
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+									style="width: 2rem; height: 2rem; background: none; border: none;">
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+										class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+										<path
+											d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+									</svg>
+								</button>
+							</div>
+						</div>
+						
+						
+						<form th:action="@{/healthylife/guardar-receta}" method="POST" th:object="${receta}">
+							<div class="row m-0 justify-content-between">
+								<div class="col-12">
+									<div class="row mb-4 justify-content-center">
+										<div class="col-auto">
+											<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+												class="bi bi-file-earmark-medical-fill tx-color-violet" viewBox="0 0 16 16">
+												<path
+													d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1zm-3 2v.634l.549-.317a.5.5 0 1 1 .5.866L7 7l.549.317a.5.5 0 1 1-.5.866L6.5 7.866V8.5a.5.5 0 0 1-1 0v-.634l-.549.317a.5.5 0 1 1-.5-.866L5 7l-.549-.317a.5.5 0 0 1 .5-.866l.549.317V5.5a.5.5 0 1 1 1 0zm-2 4.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1zm0 2h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1z" />
+											</svg>
+										</div>							
+									</div>		
+									<div class="row mb-2 justify-content-between aling-items-end">
+										<div class="col-auto d-flex">
+											<input type="hidden" name="id_cita"  th:value="${cita.id_cita}" />
+											<p class="fw-bold text-secondary tx-medium">Fecha:</p>
+											<p class="tx-black tx-medium ml-2" th:text="${#dates.format(cita.fecha_de_cita, 'hh:mm a')}"></p>
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-auto d-flex">
+											<p class="fw-bold text-secondary tx-medium">Nombres y Apellidos:</p>
+											<div class="col-auto d-flex"  th:with="prevPacienteId=${null}">
+												<p class="tx-black tx-medium"  th:each="paciente : ${listaPacientes}"
+													th:if="${paciente.id} == ${cita.id_paciente}">
+													<span
+														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
+														<span name="nombre" th:text="${paciente.nombre +' '+ paciente.apellido}"></span>
+														<span th:with="prevPacienteId=${paciente.id}"></span>
+													</span>
+												</p>
+												
+											</div>
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-auto d-flex">
+											<p class="fw-bold text-secondary tx-medium">Direccion:</p>
+											<div class="col-auto " th:with="prevPacienteId=${null}">
+												<p class="tx-black tx-medium" name="dni" th:each="paciente : ${listaPacientes}"
+													th:if="${paciente.id} == ${cita.id_paciente}">
+													<span
+														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
+														<span th:text="${paciente.direccion}"></span>
+														<span th:with="prevPacienteId=${paciente.id}"></span>
+													</span>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-auto d-flex">
+											<!--<p class="fw-bold text-secondary tx-medium">Edad:</p>
+											<p class="tx-black tx-medium ml-2">22 años</p>-->
+											<p class="fw-bold text-secondary tx-medium ">DNI:</p>
+											<div class="col-auto " th:with="prevPacienteId=${null}">
+												<p class="tx-black tx-medium" name="dni" th:each="paciente : ${listaPacientes}"
+													th:if="${paciente.id} == ${cita.id_paciente}">
+													<span
+														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
+														<span th:text="${paciente.dni}"></span>
+														<span th:with="prevPacienteId=${paciente.id}"></span>
+													</span>
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-auto">
+											<p class="fw-bold text-secondary tx-medium">Diagnostico:</p>
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-12">
+											<input class="form-control" name="diagnostico" required />
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-6">
+											<p class="fw-bold text-secondary tx-medium">Indicaciones:</p>
+										</div>
+										<div class="col-6">
+											<p class="fw-bold text-secondary tx-medium">Recomendaciones:</p>
+										</div>
+									</div>
+									<div class="row mb-2">
+										<div class="col-6">
+											<textarea class="form-control" name="indicaciones" id="" cols="30"
+												rows="4" required></textarea>
+										</div>
+										<div class="col-6">
+											<textarea class="form-control" name="recomendacion" cols="30"
+												rows="4" required></textarea>
+										</div>
+									</div>
+													
+									<div class="row mb-2 justify-content-end">
+										<div class="col-auto">
+											<button type="submit" class="btn btn-confirm-cita btn-sm">Agregar receta</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</form>
+		
+						
+					</div>
+	
+				</div>
+			</div>
+	
+		</div>
+	</div>
+
+	<div class="notification alert alert-warning show-notification" th:if="${listarCitas.isEmpty()}" >
+		<span class="tx-black">Bienvenido <span class="tx-bold" th:text="${nombreUsuario + '!'}"></span> No tienes citas disponibles</span>
+		<span class="close-icon mt-1 tx-black" onclick="closeNotification()">
+			<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" /></svg>
+		</span>
+	</div>
+
+
+	<!-- Script -->
+	<script th:src="@{/js/filter.js}"></script>
+	
+	<script>
+	  document.getElementById("filtroSelectEstado").addEventListener("change", function() {
+	    document.getElementById("filtroFormEstado").submit();
+	  });
+	</script>
+	<script>
+	  document.getElementById("filtroSelectFecha").addEventListener("change", function() {
+	    document.getElementById("filtroFormFecha").submit();
+	  });
+	</script>
+	
+</div>

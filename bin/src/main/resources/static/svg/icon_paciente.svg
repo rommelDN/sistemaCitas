@@ -1,0 +1,22 @@
+<svg class="mySvg" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <mask id="path-1-inside-1_508_1860" fill="white">
+        <rect width="6.31579" height="9.16667" rx="1" />
+    </mask>
+    <rect width="6.31579" height="9.16667" rx="1" fill="#D6DDF7" stroke="#D6DDF7" stroke-width="4"
+          mask="url(#path-1-inside-1_508_1860)" />
+    <mask id="path-2-inside-2_508_1860" fill="white">
+        <rect x="7.36841" width="12.6316" height="7.5" rx="1" />
+    </mask>
+    <rect x="7.36841" width="12.6316" height="7.5" rx="1" fill="#D6DDF7" stroke="#D6DDF7"
+          stroke-width="4" mask="url(#path-2-inside-2_508_1860)" />
+    <mask id="path-3-inside-3_508_1860" fill="white">
+        <rect x="7.36841" y="9.16667" width="12.6316" height="10.8333" rx="1" />
+    </mask>
+    <rect x="7.36841" y="9.16667" width="12.6316" height="10.8333" rx="1" fill="#D6DDF7"
+          stroke="#D6DDF7" stroke-width="4" mask="url(#path-3-inside-3_508_1860)" />
+    <mask id="path-4-inside-4_508_1860" fill="white">
+        <rect y="10.8333" width="6.31579" height="9.16667" rx="1" />
+    </mask>
+    <rect y="10.8333" width="6.31579" height="9.16667" rx="1" fill="#D6DDF7" stroke="#D6DDF7"
+          stroke-width="4" mask="url(#path-4-inside-4_508_1860)" />
+</svg>

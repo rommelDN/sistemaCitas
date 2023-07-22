@@ -1,0 +1,120 @@
+html {
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    zoom: 78%;
+    line-height: 2;
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%); 
+}
+
+/*Global*/
+
+h1 {
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 15px;
+    font-weight: bolder;
+    color: grey;
+    margin: 0;
+}
+
+.display-block {
+    background-color: #1E58F1;
+}
+
+.shadow-form {
+    -webkit-box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.75);
+    box-shadow: 0px 0px 6px 0px rgba(0,0,0,0.75);
+    border-radius: 1rem;
+}
+
+.input-class {
+    background-color: #DEE3E7;
+    padding: 10px 10px 10px 20px;
+    color: #1d2933;
+    border-radius: 15px;
+    border: none;
+}
+.button-sign {
+    font-size: 12px;
+    color: gray;
+    margin: auto;
+    margin-left: 8px;
+    border-radius: 15px;
+}
+
+.reserved {
+    font-size: 15px;
+    color: gray;
+    margin-top: 1rem;
+}
+
+.img-index {
+    z-index: 1;
+    margin-bottom: -15rem;
+}
+
+.form-index {
+    z-index: 2;
+}
+
+@media (min-width: 576px) {
+    .img-index {
+        margin-right: -4rem;
+        margin-bottom: 0;
+    }
+    .form-index {
+        border-radius: 20px;
+    }
+    
+}
+
+.btn-edit {
+    border-color: #1E58F1;
+    color: #fff;
+    box-shadow: 0 0 40px 40px #1E58F1 inset, 0 0 0 0 #1E58F1;
+    -webkit-transition: all 150ms ease-in-out;
+    transition: all 150ms ease-in-out;
+}
+.btn-edit:hover {
+    box-shadow: 0 0 10px 0 #1E58F1 inset, 0 0 10px 4px #1E58F1;
+    background-color: black;
+    color: #fff;
+}
+
+.btn-edit-link {
+    -webkit-transition: all 150ms ease-in-out;
+    transition: all 150ms ease-in-out;
+}
+.btn-edit-link:hover {
+    box-shadow: 0 0 10px 0 #1E58F1 inset, 0 0 10px 4px #1E58F1;
+    background-color: black;
+    color: #fff;
+}
+
+.btn-edit-link svg {
+    background-color: white;
+    border-radius: 50%;
+}
+
+a.login-hover:hover {
+    color: rgb(0, 13, 255) !important;
+}
+
+.border-principal {
+    border-radius: 25px;
+    background-color: red;
+}

@@ -1,0 +1,82 @@
+/* Structure */
+body {
+	margin: 0;
+	height: 100%;
+	font-family: 'Poppins', sans-serif;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	color: #858796;
+	text-align: left;
+	background-color: #ffffff;
+}
+
+#wrapper #content-wrapper {
+	width: 100%;
+	overflow-x: hidden;
+}
+
+/* Logo */
+.fixed-title {
+	height: 7rem !important;
+}
+
+.sidebar {
+	position: fixed;
+}
+
+.config-fixed {
+	margin-left: 19rem;
+}
+
+.sidebar .sidebar-brand {
+	height: 4.375rem;
+	text-decoration: none;
+	font-size: 1.1rem;
+	font-weight: 700;
+	padding: 1.5rem 2rem;
+	margin: 0 0 3.5rem 0;
+	text-align: center;
+	letter-spacing: 0.05rem;
+	z-index: 1;
+}
+
+.sidebar .nav-item .nav-link, .topbar .nav-item .nav-link {
+	position: relative;
+}
+
+.nav-item>*:hover {
+	background: rgba(255, 255, 255, 0.1);
+	border-top: 0.5px solid #FFFFFF;
+	border-bottom: 0.5px solid #FFFFFF;
+}
+
+.item-active {
+	background: rgba(255, 255, 255, 0.1);
+	border-top: 0.5px solid #FFFFFF;
+	border-bottom: 0.5px solid #FFFFFF;
+}
+
+.last-item {
+	margin-top: auto;
+	margin-bottom: 1rem;
+}
+
+.sidebar {
+	width: 14rem;
+	min-height: 100vh;
+}
+
+.title-section {
+	color: black;
+	font-weight: bold;
+	padding-right: 1rem;
+	border-right: 2px solid rgb(44, 44, 44);
+}
+
+.name-user {
+	font-size: 15px;
+	color: rgb(67, 67, 67);
+	text-decoration: none !important;
+	cursor: pointer;
+}

@@ -1,0 +1,17 @@
+<!-- Item -->
+<li class="nav-item d-flex"
+    th:fragment="componente (title, href, href2, href3, href4, href5, icon) " xmlns:th="http://www.thymeLeaf.org"
+    th:classappend="${currentUrl == href || currentUrl == href2 || currentUrl == href3 || currentUrl == href4 || currentUrl == href5} ? 'item-active' : ''">
+    <a class="nav-link nav-hover" th:href="${href}">
+        <!-- Icono y titulo -->
+        <div class="row justify-content-start">
+            <div class="col-auto center-content-grid">
+                <img th:src="@{${icon}}"></img>
+            </div>
+            <div class="col justify-start-content-grid">
+                <p class="m-0" th:text="${title}"></p>
+            </div>
+        </div>
+    </a>
+    <div class="selection-sider d-none"></div>
+</li>

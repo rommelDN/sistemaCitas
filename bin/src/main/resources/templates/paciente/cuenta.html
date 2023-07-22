@@ -1,0 +1,130 @@
+<div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org" style="margin-right: 11rem;">
+	<div class="row justify-content-end mt-5">
+		<div class="col-6">
+			<div class="rounded-top rounded-4">
+				<form class="form-cita account-size" id="updateForm" th:action="@{/healthylife/paciente/update/{id}(id=${user.id})}"
+					th:object="${user}" method="POST">
+					<div class="row mb-4 mt-4 justify-content-center">
+						<div class="col-auto">
+							<svg width="50" height="50" viewBox="0 0 20 20" fill="none"
+								xmlns="http://www.w3.org/2000/svg">
+								<path fill-rule="evenodd" clip-rule="evenodd"
+									d="M11.0463 2.032C10.7388 0.988187 9.2612 0.988187 8.95368 2.032L8.83618 2.43078C8.73735 2.76573 8.56485 3.07433 8.33131 3.33398C8.09777 3.59363 7.8091 3.79775 7.48646 3.93139C7.16381 4.06503 6.81535 4.1248 6.46662 4.10632C6.11788 4.08785 5.77769 3.99159 5.47097 3.82461L5.10594 3.6246C4.15088 3.10582 3.10582 4.14963 3.62585 5.10594L3.82461 5.47097C3.99159 5.77769 4.08785 6.11788 4.10632 6.46662C4.1248 6.81535 4.06503 7.16381 3.93139 7.48646C3.79775 7.8091 3.59363 8.09777 3.33398 8.33131C3.07433 8.56485 2.76573 8.73735 2.43078 8.83618L2.032 8.95368C0.988187 9.2612 0.988187 10.7388 2.032 11.0463L2.43078 11.1638C2.7659 11.2626 3.07468 11.4351 3.33446 11.6688C3.59424 11.9024 3.79844 12.1912 3.9321 12.514C4.06575 12.8368 4.12547 13.1854 4.10687 13.5343C4.08827 13.8832 3.99183 14.2235 3.82461 14.5303L3.6246 14.8941C3.10582 15.8491 4.14963 16.8942 5.10594 16.3741L5.47097 16.1754C5.77777 16.0084 6.11804 15.9122 6.46685 15.8938C6.81566 15.8754 7.16416 15.9353 7.48682 16.0691C7.80949 16.2028 8.09813 16.4071 8.33162 16.6669C8.5651 16.9267 8.73749 17.2354 8.83618 17.5705L8.95368 17.968C9.2612 19.0118 10.7388 19.0118 11.0463 17.968L11.1638 17.5692C11.2626 17.2341 11.4351 16.9253 11.6688 16.6655C11.9024 16.4058 12.1912 16.2016 12.514 16.0679C12.8368 15.9343 13.1854 15.8745 13.5343 15.8931C13.8832 15.9117 14.2235 16.0082 14.5303 16.1754L14.8941 16.3754C15.8491 16.8942 16.8942 15.8504 16.3741 14.8941L16.1754 14.5303C16.0082 14.2234 15.9118 13.883 15.8933 13.5341C15.8748 13.1851 15.9346 12.8365 16.0684 12.5136C16.2021 12.1908 16.4065 11.902 16.6664 11.6685C16.9263 11.4349 17.2352 11.2625 17.5705 11.1638L17.968 11.0463C19.0118 10.7388 19.0118 9.2612 17.968 8.95368L17.5692 8.83618C17.2343 8.73735 16.9257 8.56485 16.666 8.33131C16.4064 8.09777 16.2022 7.8091 16.0686 7.48646C15.935 7.16381 15.8752 6.81535 15.8937 6.46662C15.9122 6.11788 16.0084 5.77769 16.1754 5.47097L16.3754 5.10594C16.8942 4.15088 15.8504 3.10582 14.8941 3.62585L14.5303 3.82461C14.2235 3.99206 13.8831 4.08869 13.534 4.10742C13.185 4.12614 12.8362 4.06647 12.5132 3.9328C12.1902 3.79913 11.9013 3.59484 11.6676 3.33493C11.4339 3.07502 11.2613 2.76608 11.1626 2.43078L11.0463 2.032ZM7.75486 1.67823C8.41365 -0.55941 11.5863 -0.55941 12.2451 1.67823L12.3626 2.077C12.4087 2.2332 12.489 2.37713 12.5979 2.49823C12.7067 2.61933 12.8413 2.71453 12.9918 2.77686C13.1422 2.83919 13.3047 2.86707 13.4673 2.85845C13.6299 2.84983 13.7885 2.80493 13.9315 2.72705L14.2965 2.52703C16.3466 1.41196 18.5893 3.65335 17.4717 5.70348L17.273 6.0685C17.1951 6.2115 17.1502 6.37012 17.1416 6.53273C17.1329 6.69533 17.1608 6.85781 17.2231 7.00824C17.2855 7.15867 17.3807 7.29325 17.5018 7.40211C17.6229 7.51097 17.7668 7.59135 17.923 7.63735L18.3218 7.75486C20.5594 8.41365 20.5594 11.5863 18.3218 12.2451L17.923 12.3626C17.7668 12.4087 17.6229 12.489 17.5018 12.5979C17.3807 12.7067 17.2855 12.8413 17.2231 12.9918C17.1608 13.1422 17.1329 13.3047 17.1416 13.4673C17.1502 13.6299 17.1951 13.7885 17.273 13.9315L17.473 14.2965C18.5893 16.3466 16.3454 18.5893 14.2965 17.4717L13.9315 17.273C13.7885 17.1951 13.6299 17.1502 13.4673 17.1416C13.3047 17.1329 13.1422 17.1608 12.9918 17.2231C12.8413 17.2855 12.7067 17.3807 12.5979 17.5018C12.489 17.6229 12.4087 17.7668 12.3626 17.923L12.2451 18.3218C11.5863 20.5594 8.41365 20.5594 7.75486 18.3218L7.63735 17.923C7.59135 17.7668 7.51097 17.6229 7.40211 17.5018C7.29325 17.3807 7.15867 17.2855 7.00824 17.2231C6.85781 17.1608 6.69533 17.1329 6.53273 17.1416C6.37012 17.1502 6.2115 17.1951 6.0685 17.273L5.70348 17.473C3.65335 18.5893 1.41196 16.3454 2.52828 14.2965L2.72705 13.9315C2.80493 13.7885 2.84983 13.6299 2.85845 13.4673C2.86707 13.3047 2.83919 13.1422 2.77686 12.9918C2.71453 12.8413 2.61933 12.7067 2.49823 12.5979C2.37713 12.489 2.2332 12.4087 2.077 12.3626L1.67823 12.2451C-0.55941 11.5863 -0.55941 8.41365 1.67823 7.75486L2.077 7.63735C2.2332 7.59135 2.37713 7.51097 2.49823 7.40211C2.61933 7.29325 2.71453 7.15867 2.77686 7.00824C2.83919 6.85781 2.86707 6.69533 2.85845 6.53273C2.84983 6.37012 2.80493 6.2115 2.72705 6.0685L2.52703 5.70348C1.41196 3.65335 3.6546 1.41196 5.70348 2.52828L6.0685 2.72705C6.2115 2.80493 6.37012 2.84983 6.53273 2.85845C6.69533 2.86707 6.85781 2.83919 7.00824 2.77686C7.15867 2.71453 7.29325 2.61933 7.40211 2.49823C7.51097 2.37713 7.59135 2.2332 7.63735 2.077L7.75486 1.67823Z"
+									fill="#5F54E7" />
+								<path fill-rule="evenodd" clip-rule="evenodd"
+									d="M9.99977 7.19212C9.25513 7.19212 8.54098 7.48792 8.01444 8.01447C7.4879 8.54101 7.19209 9.25515 7.19209 9.99979C7.19209 10.7444 7.4879 11.4586 8.01444 11.9851C8.54098 12.5117 9.25513 12.8075 9.99977 12.8075C10.7444 12.8075 11.4586 12.5117 11.9851 11.9851C12.5116 11.4586 12.8074 10.7444 12.8074 9.99979C12.8074 9.25515 12.5116 8.54101 11.9851 8.01447C11.4586 7.48792 10.7444 7.19212 9.99977 7.19212ZM5.94202 9.99979C5.94202 9.46692 6.04697 8.93927 6.25089 8.44696C6.45482 7.95465 6.75371 7.50732 7.13051 7.13053C7.5073 6.75373 7.95463 6.45484 8.44694 6.25092C8.93924 6.047 9.4669 5.94204 9.99977 5.94204C10.5326 5.94204 11.0603 6.047 11.5526 6.25092C12.0449 6.45484 12.4922 6.75373 12.869 7.13053C13.2458 7.50732 13.5447 7.95465 13.7486 8.44696C13.9526 8.93927 14.0575 9.46692 14.0575 9.99979C14.0575 11.076 13.63 12.1081 12.869 12.8691C12.1081 13.63 11.076 14.0575 9.99977 14.0575C8.92359 14.0575 7.89148 13.63 7.13051 12.8691C6.36953 12.1081 5.94202 11.076 5.94202 9.99979Z"
+									fill="#5F54E7" />
+							</svg>
+						</div>
+					</div>
+					<div class="row mb-4 justify-content-center" >
+						<div class="col-5">
+							<input type="hidden" class="form-control shadow-form"  th:value="${user.id}" name="id"/>
+							<p class="t-sub-form mb-2 text-dark">Nombre:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.nombre}" name="nombre" readonly="readonly"/>
+						</div>
+						<div class="col-5">
+							<p class="t-sub-form mb-2 text-dark">Apellido:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.apellido}" name="apellido" readonly="readonly">
+						</div>
+					</div>
+					<div class="row mb-4 justify-content-center">
+						<div class="col-5">
+							<p class="t-sub-form mb-2 text-dark">DNI:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.dni}" name="dni" readonly="readonly">
+						</div>
+						
+						<div class="col-5">
+							<p class="t-sub-form mb-2 text-dark">Correo:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.email}" name="email" readonly="readonly">
+						</div>
+					</div>
+					<div class="row mb-4 justify-content-center">
+						<div class="col-10">
+							<p class="t-sub-form mb-2 text-dark">Direccion:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.direccion}" name="direccion" required>
+						</div>
+					</div>
+
+					<div class="row mb-4 justify-content-center">
+						<div class="col-5">
+							<p class="t-sub-form mb-2 text-dark">Contraseña:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.password}" name="password" required>
+						</div>
+						
+						<div class="col-5">
+							<p class="t-sub-form mb-2 text-dark">Telefono:</p>
+							<input type="text" class="form-control shadow-form" th:value="${user.telefono}" name="telefono" readonly="readonly">
+						</div>
+						<input type="hidden" th:value="${user.especialidad}" name="especialidad">
+						<input type="hidden" th:value="${user.id_user}" name="id_user">
+					</div>
+					<div class="row mb-4 justify-content-center">
+						<div class="col-auto p-0">
+							<button class="btn btn-confirm-cita shadow-form" data-target="#confirmModal" type="button"
+								data-bs-toggle="modal" data-bs-target="#staticBackdrop2">Guardar</button>
+						</div>
+					</div>
+					
+					<div class="modal fade" id="staticBackdrop2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+							aria-labelledby="staticBackdropLabel" aria-hidden="true">
+							<div class="modal-dialog">
+					
+								<div class="modal-content p-3">
+									<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+										<div class="col-auto">
+											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+												style="width: 2rem; height: 2rem; background: none; border: none;">
+												<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+													class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+													<path
+														d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+												</svg>
+											</button>
+										</div>
+									</div>
+									<div class="modal-body p-5">
+										<div class="row">
+											<div class="col-auto">
+												<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+													class="bi bi-exclamation-triangle-fill icon-warning-orange" viewBox="0 0 16 16">
+													<path
+														d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+												</svg>
+											</div>
+											<div class="col">
+												<div style="padding: 0 0 0 3rem;">
+													<span class="fs-3">¿Esta seguro que desea modificar su cuenta?</span>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row justify-content-end">
+										<div class="col-auto">
+											<button type="submit" class="btn btn-primary" id="confirmButton">Confirmar</button>
+										</div>
+									</div>
+								</div>
+					
+							</div>
+						</div>
+					
+					
+			</form>
+		</div>
+	</div>
+	<div class="col-5 d-flex flex-column ">
+		<img class="img-center" th:src="@{/img/citas.png}" alt="citas">
+		<footer class="sticky-footer bg-white">
+			<div class="container my-auto">
+				<div class="copyright text-center my-auto">
+					<span>Copyright &copy; Your Website 2023</span>
+				</div>
+			</div>
+		</footer>
+	</div>
+
+	
+
+</div>
+</div>

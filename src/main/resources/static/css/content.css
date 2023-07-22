@@ -1,0 +1,143 @@
+/* General */
+p {
+	margin: 0 !important;
+}
+
+.tx-small {
+	font-size: 13px;
+}
+
+.tx-medium {
+	font-size: 15px;
+}
+
+.tx-bold {
+	font-weight: bold;
+	color: black;
+}
+
+.tx-black {
+	color: black;
+}
+
+/* Content paciente */
+.create-cita {
+	background-color: #7B80FF;
+	padding: 3rem;
+	height: 88.8vh;
+}
+
+.btn-triaje {
+	display: inline-block;
+	font-weight: 400;
+	color: #858796;
+	text-align: center;
+	vertical-align: middle;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	border: 1px solid transparent;
+	padding: 0.375rem 0.75rem;
+	font-size: 1rem;
+	line-height: 1.5;
+	border-radius: 0.35rem;
+	transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out,
+		border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.btn-confirm-cita {
+	background-color: #5F54E7;
+	color: white;
+}
+
+.btn-confirm-cita:hover {
+	background-color: #4338de;
+	color: white;
+}
+
+.t-sub-form {
+	align-self: flex-start;
+	font-size: 13px;
+}
+
+.shadow-form {
+	box-shadow: 5px 4px 7px -3px rgba(0, 0, 0, 0.75);
+}
+
+/* Citas */
+.column-3 {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-auto-rows: auto;
+	grid-column-gap: 5px;
+}
+
+.cita-content {
+	box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.14), 0px 1px 18px
+		rgba(0, 0, 0, 0.12), 0px 3px 5px rgba(0, 0, 0, 0.2);
+	width: 23rem;
+	padding: 1rem;
+	border-radius: 5px;
+	transform: scale(0.85);
+}
+
+/* Filter */
+.filter-election {
+	width: 13rem;
+}
+
+.filter-img-size {
+	height: 38px;
+	width: 38px;
+}
+
+.filter-column {
+	display: none;
+	opacity: 0;
+	height: 0;
+	overflow: hidden;
+	transition-delay: 0s, 0.3s;
+	transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.filter-column.show {
+	display: flex;
+	opacity: 1;
+	height: auto;
+	transition-delay: 0s, 0.3s;
+	transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.filter-column-order {
+	display: none;
+	opacity: 0;
+	height: 0;
+	overflow: hidden;
+	transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.filter-column-order.show {
+	display: flex;
+	opacity: 1;
+	height: auto;
+}
+
+/* Emergente */
+.ventana-emergente {
+	position: absolute;
+	top: 0;
+	right: 10rem;
+	background: #ffffff;
+	border: 1px solid #000000;
+	padding: 10px;
+	display: none;
+}
+
+.account-size {
+	width: 35rem;
+}
+
+.icon-warning-orange {
+	color: orange;
+}
