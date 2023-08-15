@@ -15,8 +15,8 @@ public interface RecetaRepository  extends JpaRepository<Receta, Integer> {
 	@Query("SELECT r FROM Receta r WHERE r.id_cita.id = :id_cita")
 	Receta findByidAllRecetas (@Param("id_cita" )Integer id_cita);
 	
-	@Query("SELECT  r FROM  Receta r  WHERE r.cita.id_paciente = :id_paciente")
-	List<Receta>  findByPacienteId(@Param("id_paciente")Integer id_paciente);
+	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente")
+	List<Receta> findByPacienteId(@Param("id_paciente")Integer id_paciente);
 	
 	
 

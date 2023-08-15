@@ -82,7 +82,7 @@
             <div class="row m-0 justify-content-end">
               <div class="col-auto">
                 <button type="button" class="d-flex align-items-center btn btn-confirm-cita" data-bs-toggle="modal"
-                        th:attr="data-bs-target='&#35;staticBackdropConfirm' + ${horario.id_horario}">
+                        th:attr="data-bs-target='&#35;staticBackdropConfirm' + ${horario.id}">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
                     <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
                   </svg>
@@ -94,7 +94,7 @@
 
 
           <!-- Modal confirm cita -->
-          <div class="modal fade" th:attr="id='staticBackdropConfirm' + ${horario.id_horario}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+          <div class="modal fade" th:attr="id='staticBackdropConfirm' + ${horario.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
             <div class="modal-dialog">
 
               <div class="modal-content p-3">
@@ -123,7 +123,7 @@
                 </div>
                 <div class="row justify-content-end">
                   <div class="col-auto">
-                    <form method="POST" action="/healthylife/guardar-cita" th:object="${citaapi}">
+                    <form method="POST" action="/healthylife/guardar-cita" th:object="${cita}">
                       <input type="hidden" class="form-control shadow-form" name="id_paciente" th:value="${idPaciente}">
                       <input type="hidden" class="form-control shadow-form" name="id_doctor" th:value="${doctor.id}">
                       <input type="hidden" class="form-control shadow-form" name="especialidad" th:value="${doctor.especialidad}">

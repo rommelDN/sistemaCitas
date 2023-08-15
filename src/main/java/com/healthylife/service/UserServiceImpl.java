@@ -68,8 +68,13 @@ public class UserServiceImpl implements UserService{
 
 	@Override
 	public Set<Integer> espCita(List<Cita> listCitas) {
-		// TODO Auto-generated method stub
-		return null;
+		Set<Integer> uniqueIds = new HashSet<>();
+		for(Cita cita :listCitas) {
+			Users doctores = cita.getId_doctor();
+			Integer doctoresIDs = doctores.getId();
+			uniqueIds.add(doctoresIDs);
+		}
+		return uniqueIds;
 	}
 
 	@Override

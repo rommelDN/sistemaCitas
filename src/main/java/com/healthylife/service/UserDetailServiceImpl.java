@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.client.HttpClientErrorException;
 
+import com.healthylife.model.TipoUser;
 import com.healthylife.model.Users;
 
 public class UserDetailServiceImpl  implements UserDetailsService {
@@ -28,14 +29,16 @@ public class UserDetailServiceImpl  implements UserDetailsService {
 
             // Obtener el rol del usuario según el valor de getId_user()
             String role;
-            switch (user.getId_tipouser().toString()) {
-                case "1":
+            TipoUser idTipo = user.getId_tipouser();
+            Integer idTipoUser = idTipo.getId();
+            switch (idTipoUser) {
+                case 1:
                     role = "DOCTOR";
                     break;
-                case "2":
+                case 2:
                     role = "ASISTENTE";
                     break;
-                case "3":
+                case 3:
                 default:
                     role = "PACIENTE";
                     break;

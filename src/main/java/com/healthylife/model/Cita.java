@@ -22,11 +22,11 @@ public class Cita {
 	private Integer id;
 	
 	@ManyToOne
-	@JoinColumn(name = "id_user",referencedColumnName = "id")
+	@JoinColumn(name = "id_paciente",referencedColumnName = "id")
 	private Users id_paciente;
 	
 	@ManyToOne
-	@JoinColumn(name = "id_user",referencedColumnName = "id")
+	@JoinColumn(name = "id_doctor",referencedColumnName = "id")
 	private Users id_doctor;
 	
 	@Column(name = "estado")

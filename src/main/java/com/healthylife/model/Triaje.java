@@ -35,7 +35,7 @@ public class Triaje {
 	@Column(name = "talla",nullable = false)
 	private double talla;
 	
-	@Column(name = "talla",nullable = false)
+	@Column(name = "peso",nullable = false)
 	private double peso;
 	
 	@Column(name = "imc",nullable = false)

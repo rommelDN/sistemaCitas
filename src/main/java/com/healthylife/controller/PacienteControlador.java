@@ -572,10 +572,10 @@ public class PacienteControlador {
 		if (String.valueOf(user.getTelefono()).length() < 9) {
 			return "redirect:/healthylife/paciente/cuenta?number_error";
 		}
-		Users users = new Users();
+		user = new Users();
 		Optional<Users>optionalUser=userService.getOptional(id);
-		users = optionalUser.get();
-		userService.Update(users);
+		user = optionalUser.get();
+		userService.Update(user);
 		return "redirect:/healthylife/paciente/cuenta?edit_success";
 	}
 	

@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
@@ -20,7 +21,7 @@ public class Users {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 	
-	@OneToMany
+	@ManyToOne
 	@JoinColumn(name = "id_tipouser")
 	private TipoUser id_tipouser;
 	
@@ -51,7 +52,7 @@ public class Users {
 	@OneToMany(mappedBy = "id_user")
 	private List<Triaje> trijaes;
 	
-	@OneToMany(mappedBy = "id_user")
+	@OneToMany(mappedBy = "id_paciente")
 	private List<Cita> citas;
     
     
