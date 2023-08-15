@@ -1,0 +1,110 @@
+package com.healthylife.service;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.healthylife.model.Cita;
+import com.healthylife.model.Users;
+import com.healthylife.repository.UserRepository;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
+@Service
+public class UserServiceImpl implements UserService{
+
+	@PersistenceContext
+    private EntityManager entityManager;
+	
+	@Autowired
+	private UserRepository userRepository;
+	
+	@Override
+	public List<Users> ListarAllUser() {
+		return userRepository.findAll();
+	}
+
+	@Override
+	public List<Users> ListarUserDoc() {
+		return userRepository.findAllDoctors();
+	}
+
+	@Override
+	public List<Users> findByidIn(List<Integer> doctorIds) {
+		
+		return userRepository.findAllById(doctorIds);
+	}
+
+	@Override
+	public Users getUserByEmail(String email) {
+		
+		return userRepository.findByEmail(email);
+	}
+
+	@Override
+	public Users findByid(Integer id) {
+		Optional<Users> userOptional = userRepository.findById(id);
+		return userOptional.orElse(null);
+	}
+
+	@Override
+	public List<Users> findBydni(Integer dni) {
+		return userRepository.findByDni(dni);
+	}
+
+	@Override
+	public Set<String> espDoctor(List<Users> listDoctor) {
+		Set<String> yourSet = new HashSet<>();
+		for (Users doctor : listDoctor) {
+			yourSet.add(doctor.getEspecialidad());
+		}
+		return yourSet;
+	}
+
+	@Override
+	public Set<Integer> espCita(List<Cita> listCitas) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Optional<Users> getOptional(Integer id) {
+		return userRepository.findById(id);
+	}
+
+	@Override
+	public void Update(Users users) {
+		userRepository.save(users);
+		
+	}
+
+	@Override
+	public void Delete(Integer id) {
+		userRepository.deleteById(id);
+		
+	}
+
+	@Override
+	public Users create(Users users) {
+		return userRepository.save(users);
+	}
+	
+	
+
+	/*
+	@Override
+	public Set<Integer> espCita(List<Cita> listCitas) {
+		
+		Set<Integer> doctorIds = new HashSet<>(); // Almacena los IDs únicos de los doctores
+		for (Cita cita : listCitas) {
+			doctorIds.add(cita.getId_doctor());
+		}
+		return doctorIds;
+	}*/
+
+}

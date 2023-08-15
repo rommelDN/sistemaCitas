@@ -1,30 +1,26 @@
 package com.healthylife.service;
 
-import com.healthylife.model.ApiIP.API;
-import com.healthylife.model.UserApi;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestTemplate;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.healthylife.model.Users;
 
 public class UserDetailServiceImpl  implements UserDetailsService {
 
-    API api = new API();
+	@Autowired
+	private  UserService userService;
+	
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 
         try {
-            RestTemplate restTemplate = new RestTemplate();
-            String apiUrl = api.getIP() + "/api/users/by-email/{email}/";
-            Map<String, String> params = new HashMap<>();
-            params.put("email", email);
-            UserApi user = restTemplate.getForObject(apiUrl, UserApi.class, params);
+        	
+        	Users user = userService.getUserByEmail(email);
 
             // Codificar la contraseña utilizando BCryptPasswordEncoder
             BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -32,14 +28,14 @@ public class UserDetailServiceImpl  implements UserDetailsService {
 
             // Obtener el rol del usuario según el valor de getId_user()
             String role;
-            switch (user.getId_user()) {
-                case 1:
+            switch (user.getId_tipouser().toString()) {
+                case "1":
                     role = "DOCTOR";
                     break;
-                case 2:
+                case "2":
                     role = "ASISTENTE";
                     break;
-                case 3:
+                case "3":
                 default:
                     role = "PACIENTE";
                     break;

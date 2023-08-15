@@ -2,30 +2,55 @@ package com.healthylife.model;
 
 import java.util.Date;
 
-import org.antlr.v4.runtime.misc.NotNull;
 import org.springframework.format.annotation.DateTimeFormat;
 
-public class CitaAPI {
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+@Entity
+@Table(name = "Citas")
+public class Cita {
 	
-	private Integer id_cita;
-	@NotNull
-	private Integer id_paciente;
-	@NotNull
-	private Integer id_doctor;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer id;
+	
+	@ManyToOne
+	@JoinColumn(name = "id_user",referencedColumnName = "id")
+	private Users id_paciente;
+	
+	@ManyToOne
+	@JoinColumn(name = "id_user",referencedColumnName = "id")
+	private Users id_doctor;
+	
+	@Column(name = "estado")
 	private boolean estado;
+	
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date fecha_cita_creada;
+	
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date fecha_de_cita;
+	
+	@Column(name = "triaje")
 	private boolean triaje;
 	
-	public CitaAPI() {
+	@OneToOne(mappedBy = "id_cita") // Relación uno a uno con Receta
+    private Receta receta;
+
+	public Cita() {
 	}
 
-	public CitaAPI(Integer id_cita, Integer id_paciente, Integer id_doctor, boolean estado, Date fecha_cita_creada,
+	public Cita(Integer id, Users id_paciente, Users id_doctor, boolean estado, Date fecha_cita_creada,
 			Date fecha_de_cita, boolean triaje) {
 		super();
-		this.id_cita = id_cita;
+		this.id = id;
 		this.id_paciente = id_paciente;
 		this.id_doctor = id_doctor;
 		this.estado = estado;
@@ -34,27 +59,27 @@ public class CitaAPI {
 		this.triaje = triaje;
 	}
 
-	public Integer getId_cita() {
-		return id_cita;
+	public Integer getId() {
+		return id;
 	}
 
-	public void setId_cita(Integer id_cita) {
-		this.id_cita = id_cita;
+	public void setId(Integer id) {
+		this.id = id;
 	}
 
-	public Integer getId_paciente() {
+	public Users getId_paciente() {
 		return id_paciente;
 	}
 
-	public void setId_paciente(Integer id_paciente) {
+	public void setId_paciente(Users id_paciente) {
 		this.id_paciente = id_paciente;
 	}
 
-	public Integer getId_doctor() {
+	public Users getId_doctor() {
 		return id_doctor;
 	}
 
-	public void setId_doctor(Integer id_doctor) {
+	public void setId_doctor(Users id_doctor) {
 		this.id_doctor = id_doctor;
 	}
 
@@ -90,13 +115,6 @@ public class CitaAPI {
 		this.triaje = triaje;
 	}
 
-	
-
-	
-	
-	
-	
-	
 	
 	
 }

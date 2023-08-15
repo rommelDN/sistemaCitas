@@ -2,36 +2,34 @@ package com.healthylife.service;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import com.healthylife.model.TipoUser;
-import com.healthylife.model.ApiIP.API;
+import com.healthylife.repository.TipoUserRepository;
 
 @Service
 public class TipoUserServiceImpl implements TipoUserService {
-
-	//Cambiar ip de Internet si no funiona 
-	API api = new API();
+	
+	
+	@Autowired
+	private TipoUserRepository tipoUserRepository;
+	
 	
 	@Override
 	public List<TipoUser> Listar() {
-		RestTemplate restTemplate = new RestTemplate();
-		String url = api.getIP()+"/api/tipoUsuarios";
-		ResponseEntity<TipoUser[]> responseEntity = restTemplate.getForEntity(url, TipoUser[].class);
-		TipoUser[] tipoUsers = responseEntity.getBody();
-		return Arrays.asList(tipoUsers);
+		return tipoUserRepository.findAll();
+		
 	}
 
 	@Override
-	public List<TipoUser> findByid(Long id) {
-		RestTemplate restTemplate = new RestTemplate();
-		String url = api.getIP()+"/api/tipoUsuarios/"+id;
-		ResponseEntity<TipoUser[]> responseEntity = restTemplate.getForEntity(url, TipoUser[].class);
-		TipoUser[] tipoUsers = responseEntity.getBody();
-		return Arrays.asList(tipoUsers);
+	public TipoUser findByid(Integer id) {
+		Optional<TipoUser> tipoUserOptional = tipoUserRepository.findById(id);
+        return tipoUserOptional.orElse(null);
 	}
 	
 	

@@ -1,0 +1,17 @@
+package com.healthylife.service;
+
+import java.util.List;
+
+import com.healthylife.model.Cita;
+
+public interface CitaService {
+
+	public List<Cita> ListarAllCita();
+	public Cita create(Cita cita);
+	public List<Cita> ListarByidAllcitas(Integer id_paciente);
+	public List<Cita> ListarCitasByEspecialidad(String especialidad);
+	public List<Cita> ListarCitasByDoctor(Integer id_doctor);
+	public List<Cita> CitasByEspecialidadAndPaciente(String especialidad, Integer id_paciente);
+	public void delete(Integer citaId);
+	public Cita FindCitaById(Integer id_cita);
+}

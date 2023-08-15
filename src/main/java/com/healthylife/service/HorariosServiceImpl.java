@@ -1,0 +1,47 @@
+package com.healthylife.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.healthylife.model.Horarios;
+import com.healthylife.model.Users;
+import com.healthylife.repository.HorariosRepository;
+
+@Service
+public class HorariosServiceImpl implements HorariosService{
+
+	@Autowired
+	private HorariosRepository horariosRepository;
+	
+	
+	@Override
+	public Horarios saveHorariosWithCheck(Horarios horarios) {
+		Users doctor = horarios.getId_doctor();
+		
+		// Verificar que el usuario tenga id_tipouser = 100 ".getId()"
+        if (doctor != null && doctor.getId_tipouser() != null && doctor.getId_tipouser().equals(100)) {
+            // Lógica adicional si es necesario antes de guardar el horario
+            return horariosRepository.save(horarios);
+        } else {
+            throw new IllegalArgumentException("No se puede asignar horarios a este usuario.");
+        }
+	}
+
+
+	@Override
+	public List<Horarios> ListarAllHorario() {
+		return horariosRepository.findAll();
+	}
+
+
+	@Override
+	public List<Horarios> ListarHorariosById(Integer id_doctor) {
+		return horariosRepository.findAllByDoctorId(id_doctor);
+	}
+	
+
+
+}

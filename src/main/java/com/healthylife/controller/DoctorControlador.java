@@ -1,8 +1,5 @@
 package com.healthylife.controller;
 
-import com.healthylife.model.UserApi;
-import com.healthylife.model.ApiIP.API;
-import com.healthylife.service.UserApiService;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.json.JSONObject;
@@ -35,27 +32,28 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
-import com.healthylife.model.CitaAPI;
-import com.healthylife.model.RecetaApi;
-import com.healthylife.model.TriajeAPi;
-import com.healthylife.model.UserApi;
-import com.healthylife.service.CitaApiService;
-import com.healthylife.service.TriajeApiService;
-import com.healthylife.service.UserApiService;
+import com.healthylife.model.Cita;
+import com.healthylife.model.Receta;
+import com.healthylife.model.Triaje;
+import com.healthylife.model.Users;
+import com.healthylife.service.CitaService;
+import com.healthylife.service.TriajeService;
+import com.healthylife.service.UserService;
+
 
 @Controller
 @RequestMapping("/healthylife")
 public class DoctorControlador {
-	API api = new API();
+	
 	@Autowired
-	private CitaApiService citaApiService;
+	private CitaService citaService;
 	@Autowired
-	private TriajeApiService triajeApiService;
+	private TriajeService triajeService;
 	@Autowired
-	private UserApiService userApiService;
+	private UserService userService;
 
 	@GetMapping("/doctor")
-    public String home(CitaAPI citaapi, Model model, HttpServletRequest request, Authentication authentication,
+    public String home(Cita citaapi, Model model, HttpServletRequest request, Authentication authentication,
 	   @RequestParam(required = false) String recet_success) {
 
 		if (recet_success != null) {
@@ -63,29 +61,33 @@ public class DoctorControlador {
 			model.addAttribute("notificationMessage", "La receta se agrego correctamente");
 		}
 
-        UserApi user = userApiService.getUserByEmail(authentication.getName());
+        Users user = userService.getUserByEmail(authentication.getName());
         String apellidoUser = user.getApellido();
         String nombreUser = user.getNombre();
         String nombreUsuario = nombreUser + " " + apellidoUser;
         //lista de citas
         
-        List<CitaAPI> listarCitas = citaApiService.ListarCitasByDoctor(user.getId());
-		listarCitas.sort(Comparator.comparing(CitaAPI::getFecha_de_cita).reversed());
+        List<Cita> listarCitas = citaService.ListarCitasByDoctor(user.getId());
+		listarCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
         
         Set<Integer> doctorIds = new HashSet<>();
-        for (CitaAPI cita : listarCitas) {
-			doctorIds.add(cita.getId_doctor());
+        for (Cita cita : listarCitas) {
+			Users doctor = cita.getId_doctor();
+			Integer doctorId = doctor.getId();
+			doctorIds.add(doctorId);
 		}
         Set<Integer> pacienteIds = new HashSet<>();
-        for (CitaAPI cita : listarCitas) {
-			pacienteIds.add(cita.getId_paciente());
+        for (Cita cita : listarCitas) {
+			Users paciente = cita.getId_paciente();
+			Integer pacienteId = paciente.getId();
+			pacienteIds.add(pacienteId);
 		}
-        List<TriajeAPi> listaTriajes = triajeApiService.ListarAllTriajes();
-        Collections.sort(listaTriajes, Comparator.comparing(TriajeAPi::getFecha).reversed());
+        List<Triaje> listaTriajes = triajeService.ListarAllTriajes();
+        Collections.sort(listaTriajes, Comparator.comparing(Triaje::getFecha).reversed());
         
         model.addAttribute("listaTriajes", listaTriajes);
-        List<UserApi> listaPacientes = userApiService.findByidIn(new ArrayList<>(pacienteIds));
-		List<UserApi> listaDoctores = userApiService.findByidIn(new ArrayList<>(doctorIds));
+        List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
+		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
 		//atributos de la lista de citas, doctores y pacientes
 		model.addAttribute("listarCitas", listarCitas);
 		model.addAttribute("listaDoctores", listaDoctores);
@@ -103,7 +105,7 @@ public class DoctorControlador {
 
 	@GetMapping("/doctor/triajes")
 	public String triajes(Model model, HttpServletRequest request, Authentication authentication) {
-		UserApi user = userApiService.getUserByEmail(authentication.getName());
+		Users user = userService.getUserByEmail(authentication.getName());
 		String apellidoUser = user.getApellido();
 		String nombreUser = user.getNombre();
 		String nombreUsuario = nombreUser + " " + apellidoUser;
@@ -120,26 +122,30 @@ public class DoctorControlador {
 
 	@PostMapping("/doctor/filtrar-citas-estado")
 	public String CitasPorEstado(@RequestParam("estado") String estado,Model model,HttpServletRequest request, Authentication authentication) {
-		UserApi user = userApiService.getUserByEmail(authentication.getName());
+		Users user = userService.getUserByEmail(authentication.getName());
         String apellidoUser = user.getApellido();
         String nombreUser = user.getNombre();
         String nombreUsuario = nombreUser + " " + apellidoUser;
 		
-        List<CitaAPI> Citas = citaApiService.ListarCitasByDoctor(user.getId());
+        List<Cita> Citas = citaService.ListarCitasByDoctor(user.getId());
         
         Set<Integer> doctorIds = new HashSet<>();
-        for (CitaAPI cita : Citas) {
-			doctorIds.add(cita.getId_doctor());
+        for (Cita cita : Citas) {
+        	Users doctor = cita.getId_doctor();
+			Integer doctorId = doctor.getId();
+			doctorIds.add(doctorId);
 		}
         Set<Integer> pacienteIds = new HashSet<>();
-        for (CitaAPI cita : Citas) {
-			pacienteIds.add(cita.getId_paciente());
+        for (Cita cita : Citas) {
+        	Users paciente = cita.getId_paciente();
+			Integer pacienteId = paciente.getId();
+			pacienteIds.add(pacienteId);
 		}
-        List<TriajeAPi> listaTriajes = triajeApiService.ListarAllTriajes();
-        Collections.sort(listaTriajes, Comparator.comparing(TriajeAPi::getFecha).reversed());
+        List<Triaje> listaTriajes = triajeService.ListarAllTriajes();
+        Collections.sort(listaTriajes, Comparator.comparing(Triaje::getFecha).reversed());
         
-        List<CitaAPI> listarCitas = new ArrayList<>(); //Array de citas vacio
-        for(CitaAPI c : Citas) {
+        List<Cita> listarCitas = new ArrayList<>(); //Array de citas vacio
+        for(Cita c : Citas) {
         	if(c.isEstado()==Boolean.parseBoolean(estado)) {
         		listarCitas.add(c);
         	}else if(estado.equals("todos")) {
@@ -147,11 +153,11 @@ public class DoctorControlador {
         	}
         }
 
-		listarCitas.sort(Comparator.comparing(CitaAPI::getFecha_de_cita).reversed());
+		listarCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
 
         model.addAttribute("listaTriajes", listaTriajes);
-        List<UserApi> listaPacientes = userApiService.findByidIn(new ArrayList<>(pacienteIds));
-		List<UserApi> listaDoctores = userApiService.findByidIn(new ArrayList<>(doctorIds));
+        List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
+		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
 		//atributos de la lista de citas, doctores y pacientes
 		model.addAttribute("listarCitas", listarCitas);
 		model.addAttribute("listaDoctores", listaDoctores);
@@ -169,30 +175,34 @@ public class DoctorControlador {
 	
 	@PostMapping("/doctor/filtrar-citas-fecha")
 	public String CitasPorFecha(@RequestParam("fecha") String fecha,Model model,HttpServletRequest request, Authentication authentication) {
-		UserApi user = userApiService.getUserByEmail(authentication.getName());
+		Users user = userService.getUserByEmail(authentication.getName());
         String apellidoUser = user.getApellido();
         String nombreUser = user.getNombre();
         String nombreUsuario = nombreUser + " " + apellidoUser;
-        List<CitaAPI> listarCitas = citaApiService.ListarCitasByDoctor(user.getId());
+        List<Cita> listarCitas = citaService.ListarCitasByDoctor(user.getId());
         if(fecha.equals("descendente")) {
-        	listarCitas.sort(Comparator.comparing(CitaAPI::getFecha_de_cita).reversed());
+        	listarCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
         }else if(fecha.equals("ascendente")) {
-        	listarCitas.sort(Comparator.comparing(CitaAPI::getFecha_de_cita));
+        	listarCitas.sort(Comparator.comparing(Cita::getFecha_de_cita));
         }
         
         Set<Integer> doctorIds = new HashSet<>();
-        for (CitaAPI cita : listarCitas) {
-			doctorIds.add(cita.getId_doctor());
+        for (Cita cita : listarCitas) {
+        	Users doctor = cita.getId_doctor();
+			Integer doctorId = doctor.getId();
+			doctorIds.add(doctorId);
 		}
         Set<Integer> pacienteIds = new HashSet<>();
-        for (CitaAPI cita : listarCitas) {
-			pacienteIds.add(cita.getId_paciente());
+        for (Cita cita : listarCitas) {
+        	Users paciente = cita.getId_paciente();
+			Integer pacienteId = paciente.getId();
+			pacienteIds.add(pacienteId);
 		}
-        List<UserApi> listaPacientes = userApiService.findByidIn(new ArrayList<>(pacienteIds));
-		List<UserApi> listaDoctores = userApiService.findByidIn(new ArrayList<>(doctorIds));
+        List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
+		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
 		
-        List<TriajeAPi> listaTriajes = triajeApiService.ListarAllTriajes();
-        Collections.sort(listaTriajes, Comparator.comparing(TriajeAPi::getFecha).reversed());
+        List<Triaje> listaTriajes = triajeService.ListarAllTriajes();
+        Collections.sort(listaTriajes, Comparator.comparing(Triaje::getFecha).reversed());
         String currentUrl = request.getRequestURI();
 
         model.addAttribute("listaTriajes", listaTriajes);
@@ -209,75 +219,48 @@ public class DoctorControlador {
 	}
 
     @PostMapping("/guardar-receta")
-    public String crearReceta(@ModelAttribute("receta") RecetaApi receta, Model model, HttpServletRequest request) throws ParseException {
-    	RestTemplate restTemplate = new RestTemplate();
-    	String apiUrl = api.getIP() + "/api/recetas/";
+    public String crearReceta(@ModelAttribute("receta") Receta receta, Model model, HttpServletRequest request) throws ParseException {
+    	
     	//obtenemos valores de los atributos del objeto receta
-    	Integer id_cita = receta.getId_cita();
+    	
+    	
+    	Cita id_cita = receta.getId_cita();
     	String diagnostico = receta.getDiagnostico();
     	String indicaciones = receta.getIndicaciones();
     	String recomendacion = receta.getRecomendacion();
     	
-    	//json object:
-    	JSONObject json = new JSONObject();
-    	json.put("diagnostico", diagnostico);
-    	json.put("indicaciones", indicaciones);
-    	json.put("recomendacion", recomendacion);
-    	json.put("id_cita", id_cita);
+    	Receta newReceta = new Receta();
     	
+    	newReceta.setId_cita(id_cita);
+    	newReceta.setDiagnostico(diagnostico);
+    	newReceta.setIndicaciones(indicaciones);
+    	newReceta.setRecomendacion(recomendacion);
     	
+    	Integer idCitaInt = id_cita.getId();
+        Cita citaUpdate = citaService.FindCitaById(idCitaInt); //Id de la cita para actualizar el estado
+        if(citaUpdate!=null) {
+        	citaUpdate.setEstado(true);
+        }
     	
-    	HttpHeaders headers = new HttpHeaders();
-    	headers.setContentType(MediaType.APPLICATION_JSON);
-    	HttpEntity<String> requestEntity = new HttpEntity<>(json.toString(), headers);
-    	ResponseEntity<String> responseEntity = restTemplate.exchange(apiUrl, HttpMethod.POST, requestEntity, String.class);
-    	if (responseEntity.getStatusCode().is2xxSuccessful()) {
-    		//Update Cita
-    		RestTemplate restTemplateCita = new RestTemplate();
-    		
-    		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
-    		
-        	String idUpdate = Integer.toString(id_cita); //Id de la cita para actualizar el estado
-        	
-        	
-        	String urlUpdate = api.getIP() + "/api/citas/"+id_cita;
-        	CitaAPI citaUpdate = citaApiService.FindCitaById(id_cita);
-        	Boolean estadoU = true;
-
-        	Map<String, Object> atributosActualizar = new HashMap<>();
-        	atributosActualizar.put("estado", estadoU);
-
-
-        	HttpHeaders headersUpdate = new HttpHeaders();
-        	headersUpdate.setContentType(MediaType.APPLICATION_JSON);
-
-        	HttpEntity<Map<String, Object>> requestEntityUpdate = new HttpEntity<>(atributosActualizar, headersUpdate);
-
-        	// Envía la solicitud PATCH a la URL especificada
-        	restTemplateCita.put(urlUpdate, requestEntityUpdate, Void.class);
-        	
-			System.out.println("La receta se guardó correctamente.");
-		} else {
-			System.out.println("Error al guardar la receta: " + responseEntity.getStatusCode());
-		}
     	return "redirect:/healthylife/doctor?recet_success";
     }
 
     @PostMapping("/doctor/triajeDNI")
     public String triajeDNI(@Valid @RequestParam("dni") @NotNull Integer dni,Model model, HttpServletRequest request,  Authentication authentication) {
-    	UserApi user = userApiService.getUserByEmail(authentication.getName());
+    	Users user = userService.getUserByEmail(authentication.getName());
     	
     	
     	String apellidoUser = user.getApellido();
         String nombreUser = user.getNombre();
         String nombreUsuario = nombreUser + " " + apellidoUser;
     	//lista triaje
-    	List<TriajeAPi> listaTriajes = triajeApiService.ListarByDNIAlltriaje(dni);
-    	Collections.sort(listaTriajes, Comparator.comparing(TriajeAPi::getFecha).reversed()); //ordenar por ultimo triaje
+    	List<Triaje> listaTriajes = triajeService.ListarByDNIAlltriaje(dni);
+    	Collections.sort(listaTriajes, Comparator.comparing(Triaje::getFecha).reversed()); //ordenar por ultimo triaje
     	if(!listaTriajes.isEmpty()) { //triajes no esta vacio
-    		TriajeAPi triaje = listaTriajes.get(0);
-    		Integer id = triaje.getId_user();
-    		UserApi u = userApiService.findByid(id);
+    		Triaje triaje = listaTriajes.get(0);
+    		Users id = triaje.getId_user();
+    		Integer id1 = id.getId();
+    		Users u = userService.findByid(id1);
     		model.addAttribute("user", u);
         	model.addAttribute("triaje", triaje);
         	String currentUrl = request.getRequestURI();

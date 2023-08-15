@@ -1,9 +1,24 @@
 package com.healthylife.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "Tipouser")
 public class TipoUser {
 	
-	private Long id;
-	private Integer id_user;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Integer id;
+	
+	@Column(name = "id_tipouser",nullable = false,length = 50)
+	private String id_tipouser;
+	
+	@Column(name = "tipo_User",nullable = false,length = 50)
 	private String tipo_User;
 	
 	
@@ -11,31 +26,31 @@ public class TipoUser {
 	}
 
 
-	public TipoUser(Long id, Integer id_user, String tipo_User) {
+	public TipoUser(Integer id, String id_tipouser, String tipo_User) {
 		super();
 		this.id = id;
-		this.id_user = id_user;
+		this.id_tipouser = id_tipouser;
 		this.tipo_User = tipo_User;
 	}
 
 
-	public Long getId() {
+	public Integer getId() {
 		return id;
 	}
 
 
-	public void setId(Long id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 
 
-	public Integer getId_user() {
-		return id_user;
+	public String getId_tipouser() {
+		return id_tipouser;
 	}
 
 
-	public void setId_user(Integer id_user) {
-		this.id_user = id_user;
+	public void setId_tipouser(String id_tipouser) {
+		this.id_tipouser = id_tipouser;
 	}
 
 
@@ -47,8 +62,6 @@ public class TipoUser {
 	public void setTipo_User(String tipo_User) {
 		this.tipo_User = tipo_User;
 	}
-	
-	
-	
+
 
 }

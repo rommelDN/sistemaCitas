@@ -1,6 +1,5 @@
 package com.healthylife.controller;
 
-import com.healthylife.service.UserApiService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
@@ -29,20 +28,24 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
-import com.healthylife.model.UserApi;
-import com.healthylife.model.ApiIP.API;
 
 import jakarta.validation.Valid;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.healthylife.model.TipoUser;
+import com.healthylife.model.Users;
+import com.healthylife.service.TipoUserService;
+import com.healthylife.service.UserService;
+
 @Controller
 @RequestMapping("/healthylife")
 public class LoginControlador {
-	// Cambiar ip de Internet si no funiona
-	API api = new API();
 
 	@Autowired
-	private UserApiService userApiService;
+	private UserService userService;
+	
+	@Autowired
+	private TipoUserService tipoUserService;
 
 	@Autowired
 	private AuthenticationManager authenticationManager;
@@ -133,12 +136,12 @@ public class LoginControlador {
 		}
 		model.addAttribute("title", "Registro");
 		model.addAttribute("content", "login/registro.html");
-		model.addAttribute("userapi", new UserApi());
+		model.addAttribute("userapi", new Users());
 		return "layout_login";
 	}
 	
 	@PostMapping("/registrar")
-	public String registerClient(@Validated @ModelAttribute("userapi") UserApi userapi,
+	public String registerClient(@Validated @ModelAttribute("users") Users users,
 			 @RequestParam("repeat_password") String r_password,
 			 BindingResult result,
 			 Model model,
@@ -147,61 +150,60 @@ public class LoginControlador {
 		try {
 
 			// Validar campos vacios
-			if (result.hasErrors() || isAnyFieldEmpty(userapi)) {
-				String firstEmptyField = getFirstEmptyField(userapi);
-				session.setAttribute("userapi", userapi);
+			if (result.hasErrors() || isAnyFieldEmpty(users)) {
+				String firstEmptyField = getFirstEmptyField(users);
+				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_field=" + firstEmptyField;
 			}
+			
+			TipoUser tipoUser = new TipoUser();
+			tipoUser.setId(3);
+			
+			String nombre = users.getNombre();
+			String apellido = users.getApellido();
+			Integer dni = users.getDni();
+			String email = users.getEmail();
+			String direccion = users.getDireccion();
+			Integer telefono = users.getTelefono();
+			String password = users.getPassword();
+			
+			
+			
+			Users newUser = new Users();
+			newUser.setNombre(nombre);
+			newUser.setApellido(apellido);
+			newUser.setDni(dni);
+			newUser.setEmail(email);
+			newUser.setDireccion(direccion);
+			newUser.setTelefono(telefono);
+			newUser.setPassword(password);
+			newUser.setId_tipouser(tipoUser);
 
-			RestTemplate restTemplate = new RestTemplate();
-			String apiUrl = api.getIP() + "/api/users/";
-
-			String nombre = userapi.getNombre();
-			String apellido = userapi.getApellido();
-			Integer dni = userapi.getDni();
-			String email = userapi.getEmail();
-			String direccion = userapi.getDireccion();
-			Integer telefono = userapi.getTelefono();
-			String password = userapi.getPassword();
-
-			JSONObject json = new JSONObject();
-			json.put("id_user", 3);
-			json.put("nombre", nombre);
-			json.put("apellido", apellido);
-			json.put("dni", dni);
-			json.put("email", email);
-			json.put("direccion", direccion);
-			json.put("telefono", telefono);
-			json.put("password", password);
-
+			
 			// Validar el número de teléfono
-			if (String.valueOf(userapi.getTelefono()).length() < 9) {
-				session.setAttribute("userapi", userapi);
+			if (String.valueOf(users.getTelefono()).length() < 9) {
+				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_phone";
 			}
 
 			// Validar el DNI
-			if (String.valueOf(userapi.getDni()).length() < 8) {
-				session.setAttribute("userapi", userapi);
+			if (String.valueOf(users.getDni()).length() < 8) {
+				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_dni";
 			}
 
 			// Validar contraseñas
-			if (!r_password.equals(userapi.getPassword())) {
-				session.setAttribute("userapi", userapi);
+			if (!r_password.equals(users.getPassword())) {
+				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_password";
 			}
-
-
-			HttpHeaders headers = new HttpHeaders();
-			headers.setContentType(MediaType.APPLICATION_JSON);
-			HttpEntity<String> requestEntity = new HttpEntity<>(json.toString(), headers);
-			ResponseEntity<String> responseEntity = restTemplate.exchange(apiUrl, HttpMethod.POST, requestEntity,String.class);
-
+			
+			
+			userService.create(newUser);
 
 			return "redirect:/healthylife/login?success";
 
@@ -210,11 +212,11 @@ public class LoginControlador {
 			// Validar dni y email unicos
 			String errorMessage = ex.getResponseBodyAsString();
 			if (errorMessage.contains("user with this dni already exists.")) {
-				session.setAttribute("userapi", userapi);
+				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_dni_unique";
 			} else if (errorMessage.contains("user with this email already exists.")) {
-				session.setAttribute("userapi", userapi);
+				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_email_unique";
 			} else {
@@ -224,30 +226,30 @@ public class LoginControlador {
 
 	}
 
-	private boolean isAnyFieldEmpty(UserApi userapi) {
-		return userapi.getNombre().isEmpty()
-				|| userapi.getApellido().isEmpty()
-				|| userapi.getEmail().isEmpty()
-				|| userapi.getDni() == null
-				|| userapi.getTelefono() == null
-				|| userapi.getDireccion().isEmpty()
-				|| userapi.getPassword().isEmpty();
+	private boolean isAnyFieldEmpty(Users users) {
+		return users.getNombre().isEmpty()
+				|| users.getApellido().isEmpty()
+				|| users.getEmail().isEmpty()
+				|| users.getDni() == null
+				|| users.getTelefono() == null
+				|| users.getDireccion().isEmpty()
+				|| users.getPassword().isEmpty();
 	}
 
-	private String getFirstEmptyField(UserApi userapi) {
-		if (userapi.getNombre().isEmpty()) {
+	private String getFirstEmptyField(Users users) {
+		if (users.getNombre().isEmpty()) {
 			return "nombre";
-		} else if (userapi.getApellido().isEmpty()) {
+		} else if (users.getApellido().isEmpty()) {
 			return "apellido";
-		} else if (userapi.getEmail().isEmpty()) {
+		} else if (users.getEmail().isEmpty()) {
 			return "email";
-		}  else if (null == userapi.getDni()) {
+		}  else if (null == users.getDni()) {
 			return "dni";
-		} else if (userapi.getTelefono() == null) {
+		} else if (users.getTelefono() == null) {
 			return "telefono";
-		} else if (userapi.getDireccion().isEmpty()) {
+		} else if (users.getDireccion().isEmpty()) {
 			return "direccion";
-		} else if (userapi.getPassword().isEmpty()) {
+		} else if (users.getPassword().isEmpty()) {
 			return "password";
 		}
 		return "";
