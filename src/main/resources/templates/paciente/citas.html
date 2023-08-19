@@ -112,7 +112,7 @@
 							</div>
 							<div class="col-auto" th:with="prevDoctorId=${null}">
 								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									th:if="${doctor.id} == ${cita.id_doctor}">
+									th:if="${doctor.id} == ${cita.id_doctor.id}">
 									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
 										<span th:text="${doctor.especialidad}"></span>
 										<span th:with="prevDoctorId=${doctor.id}"></span>
@@ -128,7 +128,7 @@
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevDoctorId=${null}">
 								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									 th:if="${doctor.id} == ${cita.id_doctor}">
+									 th:if="${doctor.id} == ${cita.id_doctor.id}">
 									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
 										<span th:text="${doctor.nombre + ' ' + doctor.apellido}"></span>
 										<span th:with="prevDoctorId=${doctor.id}"></span>
@@ -157,7 +157,7 @@
 						<div class="row justify-content-end">
 							<a href="" class="d-flex align-items-center col-auto btn btn-danger mr-1" data-bs-toggle="modal"
 										 th:if="${!cita.estado && !cita.triaje || !cita.estado && cita.triaje}"
-										 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id_cita}"
+										 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id}"
 								     th:classappend="${!cita.estado && cita.triaje} ? 'disabled' : ''">
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
 									<path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5Zm-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5ZM4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5Z"/>
@@ -166,7 +166,7 @@
 							</a>
 							<a href="" class="d-flex align-items-center col-auto btn btn-confirm-cita" data-bs-toggle="modal"
 								 th:if="${cita.estado && cita.triaje}"
-								 th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id_cita}">
+								 th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id}">
 								<svg width="16" height="16" viewBox="0 0 20 20" fill="white"
 										 xmlns="http://www.w3.org/2000/svg">
 									<g clip-path="url(#clip0_617_1635)">
@@ -192,7 +192,7 @@
 			</div>
 			
 			<!-- Modal recetas -->
-			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id_cita}"
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id}"
 				data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
 				aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog">
@@ -241,7 +241,7 @@
 								
 								<div class="row mb-2" th:with="prevRecetaId=${null}">			
 									<div class="col-12" th:each="receta : ${listaRecetas}"
-										th:if="${cita.id_cita} == ${receta.id_cita}">
+										th:if="${cita.id} == ${receta.id_cita.id}">
 										<div th:if="${prevRecetaId == null || prevRecetaId != receta.id_cita}">
 
 											<div class="mb-2">
@@ -284,7 +284,7 @@
 			</div>
 
 			<!-- Modal delete -->
-			<div class="modal fade" th:attr="id='staticBackdropDelete' + ${cita.id_cita}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal fade" th:attr="id='staticBackdropDelete' + ${cita.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog">
 
 					<div class="modal-content p-3">
@@ -314,7 +314,7 @@
 						<div class="row justify-content-end">
 							<div class="col-auto">
 								<form method="POST" action="/healthylife/paciente/eliminar-cita">
-									<input type="hidden" name="citaId" th:value="${cita.id_cita}" />
+									<input type="hidden" name="citaId" th:value="${cita.id}" />
 									<button type="submit" class="btn btn-sm btn-danger">
 										<p>Confirmar</p>
 									</button>

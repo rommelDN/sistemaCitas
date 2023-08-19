@@ -39,8 +39,11 @@ public class UserDetailServiceImpl  implements UserDetailsService {
                     role = "ASISTENTE";
                     break;
                 case 3:
-                default:
                     role = "PACIENTE";
+                    break;
+                case 4:
+                default:
+                	role = "ADMINISTRADOR";
                     break;
             }
             // Construir y devolver el objeto UserDetails

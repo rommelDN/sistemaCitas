@@ -28,8 +28,8 @@ public class DataInitializer implements ApplicationRunner {
             TipoUser doctor = new TipoUser(null, "100", "Doctor");
             TipoUser asistente = new TipoUser(null, "200", "Asistente");
             TipoUser paciente = new TipoUser(null, "300", "Paciente");
-
-            tipoUserRepository.saveAll(List.of(doctor, asistente, paciente));
+            TipoUser administrador = new TipoUser(null, "400", "Administrador");
+            tipoUserRepository.saveAll(List.of(doctor, asistente, paciente,administrador));
         }
 	}
 

@@ -1,0 +1,77 @@
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" style="margin-right: 5rem;">
+	<div class="row justify-content-end mt-5">
+
+		<div class="row justify-content-end mt-3 mb-3">
+			<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1" data-bs-toggle="modal"
+				th:attr="data-bs-target='&#35;staticBackdrop'">
+				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+					class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+					<path
+						d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+				</svg>
+				<p class="ml-3">Crear Enfermera</p>
+			</a>
+		</div>
+		
+		
+		<div class="modal fade" th:attr="id='staticBackdrop'" data-bs-backdrop="static" data-bs-keyboard="false"
+				tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog" style="max-width: 700px;">
+	
+					<div class="modal-content p-3">
+						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+							<div class="col-auto">
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+									style="width: 2rem; height: 2rem; background: none; border: none;">
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+										class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+										<path
+											d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+									</svg>
+								</button>
+							</div>
+						</div>
+						
+						<form th:action="@{/healthylife/crear-enfermera}" method="POST" th:object="${enfermera}">
+							
+						</form>
+		
+						
+					</div>
+	
+				</div>
+			</div>
+
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col">#</th>
+					<th scope="col">Apellido</th>
+					<th scope="col">Nombre</th>
+					<th scope="col">DNI</th>
+					<th scope="col">Telefono</th>
+					<th scope="col">Correo</th>
+					<th scope="col">Contraseña</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<th scope="row">1</th>
+					<td>Mark</td>
+					<td>Otto</td>
+					<td>@mdo</td>
+					<td>Mark</td>
+					<td>Otto</td>
+					<td>@mdo</td>
+				</tr>
+
+			</tbody>
+		</table>
+
+
+	</div>
+
+
+
+
+</div>

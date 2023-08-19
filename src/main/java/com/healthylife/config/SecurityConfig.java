@@ -54,6 +54,7 @@ public class SecurityConfig {
                         .requestMatchers("/healthylife/doctor/**").hasRole("DOCTOR")
                         .requestMatchers("/healthylife/asistente/**").hasRole("ASISTENTE")
                         .requestMatchers("/healthylife/paciente/**").hasRole("PACIENTE")
+                        .requestMatchers("/healthylife/administrador/**").hasRole("ADMINISTRADOR")
                         .requestMatchers("/healthylife/login", "/healthylife/registro").anonymous()
 
                         // MUY IMPORTANTE
@@ -121,7 +122,9 @@ public class SecurityConfig {
                 response.sendRedirect("/healthylife/asistente");
             } else if (role.equals("ROLE_PACIENTE")) {
                 response.sendRedirect("/healthylife/paciente");
-            } else {
+            } else if(role.equals("ROLE_ADMINISTRADOR")) {
+            	response.sendRedirect("/healthylife/administrador");
+            }else {
                 response.sendRedirect("/healthylife/login?rol_unknown");
             }
         }
@@ -158,7 +161,9 @@ public class SecurityConfig {
                     response.sendRedirect("/healthylife/asistente");
                 } else if (role.equals("ROLE_PACIENTE")) {
                     response.sendRedirect("/healthylife/paciente");
-                } else {
+                }  else if(role.equals("ROLE_ADMINISTRADOR")) {
+                	response.sendRedirect("/healthylife/administrador");
+                }else {
                     response.sendRedirect("/healthylife"); // Redirigir a la página principal por defecto
                 }
 

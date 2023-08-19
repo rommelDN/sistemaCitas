@@ -37,6 +37,7 @@ import com.healthylife.model.Receta;
 import com.healthylife.model.Triaje;
 import com.healthylife.model.Users;
 import com.healthylife.service.CitaService;
+import com.healthylife.service.RecetaService;
 import com.healthylife.service.TriajeService;
 import com.healthylife.service.UserService;
 
@@ -51,6 +52,8 @@ public class DoctorControlador {
 	private TriajeService triajeService;
 	@Autowired
 	private UserService userService;
+	@Autowired
+	private RecetaService recetaService;
 
 	@GetMapping("/doctor")
     public String home(Cita citaapi, Model model, HttpServletRequest request, Authentication authentication,
@@ -213,7 +216,7 @@ public class DoctorControlador {
         model.addAttribute("subtitle", "Inicio");
         model.addAttribute("nombreUsuario", nombreUsuario);
         model.addAttribute("currentUrl", currentUrl);
-        model.addAttribute("sidebar", "doctor/sidebar.html");
+        model.addAttribute("sidebar", "doctor/sidebar.html"); 
         model.addAttribute("content", "doctor/index.html");
 		return "layout";
 	}
@@ -236,10 +239,14 @@ public class DoctorControlador {
     	newReceta.setIndicaciones(indicaciones);
     	newReceta.setRecomendacion(recomendacion);
     	
+    	recetaService.create(newReceta);
+    	
     	Integer idCitaInt = id_cita.getId();
         Cita citaUpdate = citaService.FindCitaById(idCitaInt); //Id de la cita para actualizar el estado
         if(citaUpdate!=null) {
         	citaUpdate.setEstado(true);
+        	citaService.create(citaUpdate);
+        	
         }
     	
     	return "redirect:/healthylife/doctor?recet_success";

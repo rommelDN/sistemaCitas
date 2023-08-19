@@ -72,10 +72,10 @@
 					<div class="col-10">
 					
 						<div class="row mb-3" th:with="prevCitaId=${null}">
-							<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id_cita} == ${receta.id_cita}">
-								<div th:if="${prevCitaId == null || prevCitaId != cita.id_cita}">
+							<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
+								<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
 									<p class="tx-small tx-bold" style="margin-top: 2px !important;" th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
-									<span th:with="prevCitaId=${cita.id_cita}"></span>
+									<span th:with="prevCitaId=${cita.id}"></span>
 								</div>
 							</div>
 						</div>
@@ -86,18 +86,18 @@
 								<p class="fw-bold text-secondary tx-medium">Doctor:</p>
 							</div>
 							<div th:with="prevCitaId=${null}">
-								<div class="col-12" th:each="cita : ${listaCitas}" th:if="${cita.id_cita} == ${receta.id_cita}">
+								<div class="col-12" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
 									
-									<div th:if="${prevCitaId == null || prevCitaId != cita.id_cita}">
+									<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
 											<div th:with="prevDoctorId=${null}">
-												<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor}">
-													<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor}">
+												<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor.id}">
+													<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
 														<p class="tx-black tx-medium" style="margin-top: 2px !important;" th:text="${doctor.nombre + ' ' + doctor.apellido}"></p>
 														<span th:with="prevDoctorId=${doctor.id}"></span>
 													</div>
 												</div>
 											</div>
-										<span th:with="prevCitaId=${cita.id_cita}"></span>
+										<span th:with="prevCitaId=${cita.id}"></span>
 									</div>
 								</div>
 							</div>
@@ -109,18 +109,18 @@
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
 							<div th:with="prevCitaId=${null}">
-								<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id_cita} == ${receta.id_cita}">
+								<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
 									
-									<div th:if="${prevCitaId == null || prevCitaId != cita.id_cita}">
+									<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
 											<div th:with="prevDoctorId=${null}">
-												<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor}">
-													<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor}">
+												<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor.id}">
+													<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
 														<p class="tx-black tx-medium" style="margin-top: 2px !important;" th:text="${doctor.especialidad}"></p>
 														<span th:with="prevDoctorId=${doctor.id}"></span>
 													</div>
 												</div>
 											</div>
-										<span th:with="prevCitaId=${cita.id_cita}"></span>
+										<span th:with="prevCitaId=${cita.id}"></span>
 									</div>
 								</div>
 							</div>
@@ -201,18 +201,18 @@
 										<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 									</div>
 									<div th:with="prevCitaId=${null}">
-										<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id_cita} == ${receta.id_cita}">
+										<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
 											
-											<div th:if="${prevCitaId == null || prevCitaId != cita.id_cita}">
+											<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
 													<div th:with="prevDoctorId=${null}">
-														<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor}">
-															<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor}">
+														<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor.id}">
+															<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
 																<p class="tx-black tx-medium" style="margin-top: 2px !important;" th:text="${doctor.especialidad}"></p>
 																<span th:with="prevDoctorId=${doctor.id}"></span>
 															</div>
 														</div>
 													</div>
-												<span th:with="prevCitaId=${cita.id_cita}"></span>
+												<span th:with="prevCitaId=${cita.id}"></span>
 											</div>
 										</div>
 									</div>

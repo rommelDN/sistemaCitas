@@ -57,7 +57,7 @@
 							<input type="text" class="form-control shadow-form" th:value="${user.telefono}" name="telefono" oninput="limitDigits(this, 9)" required>
 						</div>
 						<input type="hidden" th:value="${user.especialidad}" name="especialidad">
-						<input type="hidden" th:value="${user.id_tipouser}" name="id_tipouser">
+						<input type="hidden" th:value="${user.id_tipouser.id}" name="id_tipouser">
 					</div>
 					<div class="row mb-4 justify-content-center">
 						<div class="col-auto p-0">

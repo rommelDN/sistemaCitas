@@ -78,7 +78,7 @@
 							</div>
 							<div class="col-auto" th:with="prevPacienteId=${null}">
 								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente}">
+									th:if="${paciente.id} == ${cita.id_paciente.id}">
 									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 										<span th:text="${paciente.dni}"></span>
 										<span th:with="prevPacienteId=${paciente.id}"></span>
@@ -96,7 +96,7 @@
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevPacienteId=${null}">
 								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente}">
+									th:if="${paciente.id} == ${cita.id_paciente.id}">
 									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 										<span th:text="${paciente.nombre + ' ' + paciente.apellido}"></span>
 										<span th:with="prevPacienteId=${paciente.id}"></span>
@@ -131,7 +131,7 @@
 						<div class="row justify-content-end mt-3">
 							<a href="" class="d-flex align-items-center col-auto btn btn-danger mr-1 disabled" data-bs-toggle="modal"
 								 th:if="${cita.estado}"
-								 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id_cita}"
+								 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id}"
 								 th:classappend="${!cita.estado && cita.triaje} ? 'disabled' : ''">
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
 									<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
@@ -140,7 +140,7 @@
 							</a>
 							<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1" data-bs-toggle="modal"
 							  th:if="${!cita.estado}"
-								th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id_cita}">
+								th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id}">
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
 									<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"/>
 								</svg>
@@ -152,7 +152,7 @@
 				</div>
 			</div>
 			<!-- Modal triaje -->
-			<div class="modal fade" th:attr="id='staticBackdrop2' + ${cita.id_paciente}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal fade" th:attr="id='staticBackdrop2' + ${cita.id_paciente.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog" style="max-width: 700px;">
 					<div class="modal-content p-3">
 						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
@@ -187,7 +187,7 @@
 									<h5 class="text-secondary  tx-bold">Triajes</h5>
 									<div th:with="prevPacienteId=${null}">
 										<p th:each="paciente : ${listaPacientes}"
-											th:if="${paciente.id} == ${cita.id_paciente}">
+											th:if="${paciente.id} == ${cita.id_paciente.id}">
 											<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 												<span> Lista de triajes del paciente <span class="tx-bold text-secondary" th:text="${paciente.nombre + ' ' + paciente.apellido}"></span> ordenados por mas recientes.</span>
 												<span th:with="prevPacienteId=${paciente.id}"></span>
@@ -213,12 +213,12 @@
 											</tr>
 										</thead>
 										<tbody>
-											<tr th:each="triaje : ${listaTriajes}" th:if="${triaje.id_user} == ${cita.id_paciente}">
+											<tr th:each="triaje : ${listaTriajes}" th:if="${triaje.id_user.id} == ${cita.id_paciente.id}">
 												<td th:text="${#dates.format(triaje.fecha, 'dd/MM/yyyy')}"></td>
 												<td th:text="${triaje.edad}"></td>
 												<td th:text="${triaje.peso}"></td>
 												<td th:text="${triaje.talla}"></td>
-												<td th:text="${triaje.calcularIMC()}"></td>
+												<td th:text="${triaje.imc}"></td>
 												<td th:text="${triaje.presion_arterial}"></td>
 												
 											</tr>
@@ -239,7 +239,7 @@
 			
 			
 			<!-- Modal citas -->
-			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id_cita}" data-bs-backdrop="static" data-bs-keyboard="false"
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id}" data-bs-backdrop="static" data-bs-keyboard="false"
 				tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog" style="max-width: 700px;">
 	
@@ -273,7 +273,7 @@
 									</div>		
 									<div class="row mb-2 justify-content-between aling-items-end">
 										<div class="col-auto d-flex">
-											<input type="hidden" name="id_cita"  th:value="${cita.id_cita}" />
+											<input type="hidden" name="id_cita"  th:value="${cita.id}" />
 											<p class="fw-bold text-secondary tx-medium">Fecha:</p>
 											<p class="tx-black tx-medium ml-2" th:text="${#dates.format(cita.fecha_de_cita, 'hh:mm a')}"></p>
 										</div>
@@ -283,7 +283,7 @@
 											<p class="fw-bold text-secondary tx-medium">Nombres y Apellidos:</p>
 											<div class="col-auto d-flex"  th:with="prevPacienteId=${null}">
 												<p class="tx-black tx-medium"  th:each="paciente : ${listaPacientes}"
-													th:if="${paciente.id} == ${cita.id_paciente}">
+													th:if="${paciente.id} == ${cita.id_paciente.id}">
 													<span
 														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 														<span name="nombre" th:text="${paciente.nombre +' '+ paciente.apellido}"></span>
@@ -299,7 +299,7 @@
 											<p class="fw-bold text-secondary tx-medium">Direccion:</p>
 											<div class="col-auto " th:with="prevPacienteId=${null}">
 												<p class="tx-black tx-medium" name="dni" th:each="paciente : ${listaPacientes}"
-													th:if="${paciente.id} == ${cita.id_paciente}">
+													th:if="${paciente.id} == ${cita.id_paciente.id}">
 													<span
 														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 														<span th:text="${paciente.direccion}"></span>
@@ -316,7 +316,7 @@
 											<p class="fw-bold text-secondary tx-medium ">DNI:</p>
 											<div class="col-auto " th:with="prevPacienteId=${null}">
 												<p class="tx-black tx-medium" name="dni" th:each="paciente : ${listaPacientes}"
-													th:if="${paciente.id} == ${cita.id_paciente}">
+													th:if="${paciente.id} == ${cita.id_paciente.id}">
 													<span
 														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 														<span th:text="${paciente.dni}"></span>

@@ -75,7 +75,6 @@ public class AsistenteControlador {
 			Integer doctorId = doctor.getId();
 			doctorIds.add(doctorId);
 			
-
 		}
 		Set<Integer> pacienteIds = new HashSet<>(); // Almacena los IDs únicos de los pacientes
 

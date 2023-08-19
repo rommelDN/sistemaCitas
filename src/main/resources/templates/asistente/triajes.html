@@ -125,7 +125,8 @@
 															<p class="fw-bold text-secondary tx-medium">IMC:</p>
 														</div>
 														<div class="col-auto">
-															<p class="tx-black tx-medium" th:text="${item.calcularIMC()}"></p>
+															<!--th:text="${item.calcularIMC()}"-->
+															<p class="tx-black tx-medium" th:text="${item.imc}"></p>
 														</div>
 													</div>
 												</div>
@@ -189,7 +190,7 @@
 															<div class="col-auto" th:with="prevPacienteId=${null}">
 																<p class="tx-black tx-medium"
 																	th:each="paciente : ${listaPacientes}"
-																	th:if="${paciente.id} == ${item.id_user}">
+																	th:if="${paciente.id} == ${item.id_user.id}">
 																	<span
 																		th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 																		<span th:text="${paciente.nombre + ' ' + paciente.apellido} "></span>
@@ -206,7 +207,7 @@
 															<div class="col-auto" th:with="prevPacienteId=${null}">
 																<p class="tx-black tx-medium"
 																	th:each="paciente : ${listaPacientes}"
-																	th:if="${paciente.id} == ${item.id_user}">
+																	th:if="${paciente.id} == ${item.id_user.id}">
 																	<span
 																		th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 																		<span th:text="${paciente.dni} "></span>

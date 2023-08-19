@@ -180,7 +180,8 @@ public class PacienteControlador {
 			return "redirect:/healthylife/paciente?error_date";
 		}
 
-		Users doctorId = cita.getId_doctor();
+		Users IdDOC = cita.getId_doctor();
+		Integer doctorId = IdDOC.getId();
 		Date citaDateTime = cita.getFecha_de_cita();
 		session.setAttribute("doctorId", doctorId);
 		session.setAttribute("citaDateTime", citaDateTime);
@@ -569,10 +570,12 @@ public class PacienteControlador {
 	//MODIFICAR POSIBLEMENTE
 	@PostMapping("/paciente/update/{id}")
 	public String UpdateUser(@PathVariable Integer id, @ModelAttribute Users user) {
+		
+		
 		if (String.valueOf(user.getTelefono()).length() < 9) {
 			return "redirect:/healthylife/paciente/cuenta?number_error";
 		}
-		user = new Users();
+		
 		Optional<Users>optionalUser=userService.getOptional(id);
 		user = optionalUser.get();
 		userService.Update(user);

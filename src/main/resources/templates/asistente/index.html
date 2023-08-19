@@ -81,7 +81,7 @@
 							</div>
 							<div class="col-auto" th:with="prevPacienteId=${null}">
 								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente}">
+									th:if="${paciente.id} == ${cita.id_paciente.id}">
 									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 										<span th:text="${paciente.dni}"></span>
 										<span th:with="prevPacienteId=${paciente.id}"></span>
@@ -97,7 +97,7 @@
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevPacienteId=${null}">
 								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente}">
+									th:if="${paciente.id} == ${cita.id_paciente.id}">
 									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 										<span th:text="${paciente.nombre + ' ' + paciente.apellido}"></span>
 										<span th:with="prevPacienteId=${paciente.id}"></span>
@@ -113,7 +113,7 @@
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevDoctorId=${null}">
 								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									th:if="${doctor.id} == ${cita.id_doctor}">
+									th:if="${doctor.id} == ${cita.id_doctor.id}">
 									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
 										<span th:text="${doctor.nombre + ' ' + doctor.apellido}"></span>
 										<span th:with="prevDoctorId=${doctor.id}"></span>
@@ -127,7 +127,7 @@
 							</div>
 							<div class="col-auto" th:with="prevDoctorId=${null}">
 								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									th:if="${doctor.id} == ${cita.id_doctor}">
+									th:if="${doctor.id} == ${cita.id_doctor.id}">
 									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
 										<span th:text="${doctor.especialidad}"></span>
 										<span th:with="prevDoctorId=${doctor.id}"></span>
@@ -156,7 +156,7 @@
 						<div class="row justify-content-end mt-3">
 							<a href="" class="d-flex align-items-center col-auto btn btn-danger mr-1 disabled" data-bs-toggle="modal"
 								 th:if="${cita.triaje}"
-								 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id_cita}">
+								 th:attr="data-bs-target='&#35;staticBackdropDelete' + ${cita.id}">
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
 									<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
 								</svg>
@@ -164,7 +164,7 @@
 							</a>
 							<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1" data-bs-toggle="modal"
 							  th:if="${!cita.triaje}"
-								th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id_cita}">
+								th:attr="data-bs-target='&#35;staticBackdrop' + ${cita.id}">
 								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
 									<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"/>
 								</svg>
@@ -177,7 +177,7 @@
 
 
 			<!-- Modal citas -->
-			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id_cita}" data-bs-backdrop="static"
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id}" data-bs-backdrop="static"
 				data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog" style="max-width: 700px;">
 					<div class="modal-content p-3">
@@ -196,7 +196,7 @@
 						</div>
 						
 						
-						<form th:action="@{/healthylife/guardar-triaje}" method="POST" th:object="${triajeapi}">
+						<form th:action="@{/healthylife/guardar-triaje}" method="POST" th:object="${triaje}">
 							<div class="row m-0 justify-content-between">
 								<div class="col-12">
 									<div class="row mb-4 justify-content-center">
@@ -213,12 +213,12 @@
 									</div>
 									<div class="row mb-2">
 										<div class="col-auto d-flex">
-											<input type="hidden" name="id_user"  th:value="${cita.id_paciente}" />
+											<input type="hidden" name="id_user"  th:value="${cita.id_paciente.id}" />
 											
 											<p class="fw-bold text-secondary tx-medium">Nombres y Apellidos:</p>
 											<div class="col-auto d-flex"  th:with="prevPacienteId=${null}">
 												<p class="tx-black tx-medium"  th:each="paciente : ${listaPacientes}"
-													th:if="${paciente.id} == ${cita.id_paciente}">
+													th:if="${paciente.id} == ${cita.id_paciente.id}">
 													<span
 														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 														<span name="nombre" th:text="${paciente.nombre + ' ' + paciente.apellido}"></span>
@@ -236,7 +236,7 @@
 											<p class="fw-bold text-secondary tx-medium">DNI:</p>
 											<div class="col-auto " th:with="prevPacienteId=${null}">
 												<p class="tx-black tx-medium" name="dni" th:each="paciente : ${listaPacientes}"
-													th:if="${paciente.id} == ${cita.id_paciente}">
+													th:if="${paciente.id} == ${cita.id_paciente.id}">
 													<span
 														th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
 														<span th:text="${paciente.dni}"></span>
@@ -259,11 +259,11 @@
 									</div>
 									<div class="row mb-3">
 										<div class="col-6">
-											<input type="text" class="form-control"  th:id="'talla-' + ${cita.id_cita}" th:oninput="calcularIMC([[${cita.id_cita}]])" name="talla"
+											<input type="text" class="form-control"  th:id="'talla-' + ${cita.id}" th:oninput="calcularIMC([[${cita.id}]])" name="talla"
 												placeholder="Talla (m)" required/>
 										</div>
 										<div class="col-6">
-											<input type="text" class="form-control" th:id="'peso-' + ${cita.id_cita}" th:oninput="calcularIMC([[${cita.id_cita}]])" name="peso"
+											<input type="text" class="form-control" th:id="'peso-' + ${cita.id}" th:oninput="calcularIMC([[${cita.id}]])" name="peso"
 											  placeholder="Peso (kg)" required/>
 										</div>
 									</div>
@@ -277,7 +277,7 @@
 											</div>
 											<div class="row mb-2">
 												<div class="col">
-													<input class="form-control" th:id="'imc-' + ${cita.id_cita}" name="IMC" readonly="readonly" required/>
+													<input class="form-control" th:id="'imc-' + ${cita.id}" name="imc" readonly="readonly" required/>
 												</div>
 											</div>
 
@@ -341,7 +341,7 @@
 
 									<div class="row mb-2 justify-content-end">
 										<div class="col-auto">
-											<input type="hidden" name="id_cita" th:value="${cita.id_cita}">
+											<input type="hidden" name="id_cita" th:value="${cita.id}">
 											<button class="btn btn-confirm-cita btn-sm" type="submit" id="botonSubmit1">Agregar triaje</button>
 										</div>
 									</div>
