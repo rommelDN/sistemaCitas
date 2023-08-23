@@ -24,8 +24,8 @@ public class UserDetailServiceImpl  implements UserDetailsService {
         	Users user = userService.getUserByEmail(email);
 
             // Codificar la contraseña utilizando BCryptPasswordEncoder
-            BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-            String encodedPassword = passwordEncoder.encode(user.getPassword());
+            //BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+            //String encodedPassword = passwordEncoder.encode(user.getPassword());
 
             // Obtener el rol del usuario según el valor de getId_user()
             String role;
@@ -48,7 +48,7 @@ public class UserDetailServiceImpl  implements UserDetailsService {
             }
             // Construir y devolver el objeto UserDetails
             return User.withUsername(user.getEmail())
-                    .password(encodedPassword)
+                    .password(user.getPassword())
                     // Agregar los roles o autoridades si corresponde
                     .roles(role)
                     .build();

@@ -15,6 +15,9 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 1")
 	List<Users> findAllDoctors();
 	
+	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 2")
+	List<Users> findAllEnferm();
+	
 	@Query("SELECT u FROM Users u WHERE u.dni = :dni")
 	List<Users> findByDni(@Param("dni") Integer dni);
 	
@@ -23,6 +26,17 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	
 	@Query("SELECT u FROM Users u WHERE u.especialidad = :especialidad")
 	List<Users> findByEspecialidad(@Param("especialidad") String especialidad);
+	
+	@Query("SELECT u FROM Users u WHERE " +
+	           "(u.dni LIKE %:searchTerm% OR " +
+	           "u.especialidad LIKE %:searchTerm% OR " +
+	           "u.nombre LIKE %:searchTerm% OR " +
+	           "u.apellido LIKE %:searchTerm% OR " +
+	           "u.telefono LIKE %:searchTerm% OR " +
+	           "u.email LIKE %:searchTerm%) AND "+
+	           "u.id_tipouser.id = 1")
+	List<Users>searchUsersDoc(@Param("searchTerm")String searchTerm);
+	
 	
 
 }

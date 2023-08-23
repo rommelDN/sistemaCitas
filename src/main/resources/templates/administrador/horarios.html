@@ -1,2 +1,176 @@
-<div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org" style="margin-right: 11rem;">
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" xmlns:util="urn:java:com.example.MyUtils">
+	<div class="row justify-content-end mt-5">
+
+		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
+			<nav class="navbar bg-body-tertiary">
+				<div class="container-fluid">
+					<form class="d-flex" role="search" method="post">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+
+			<div class="row justify-content-end mt-3 mb-3">
+				<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1"
+					data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop'">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+						class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+						<path
+							d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+					</svg>
+					<p class="ml-3">Crear Horario</p>
+				</a>
+			</div>
+
+
+		</div>
+
+		<div class="modal fade" th:attr="id='staticBackdrop'" data-bs-backdrop="static" data-bs-keyboard="false"
+			tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal-dialog" style="max-width: 600px;">
+
+				<div class="modal-content p-2">
+					<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+						<div class="col-auto">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+								style="width: 2rem; height: 2rem; background: none; border: none;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+									class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+									<path
+										d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+								</svg>
+							</button>
+						</div>
+					</div>
+
+					<form th:action="@{/healthylife/administrador/crear-horario}" method="POST" th:object="${hora}"
+						xmlns:sec="http://www.springframework.org/security/tags">
+						<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
+							th:text="${mensaje}" class="alert text-center">
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Doctor:</p>
+								<input name="nombre" type="text" class="form-control input-class" id="inputNombres"
+									placeholder="Ingrese Nombre">
+							</div>
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Lista:</p>
+								<select class="form-control input-class" name="id_doctor" onchange="actualizarEnlace()">
+									<option>Selecionar</option>
+									<option th:each="doctor : ${listadoctores}" th:value="${doctor.id}"
+										th:text="${doctor.nombre} + ' ' + ${doctor.apellido}"></option>
+								</select>
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Hora Entrada:</p>
+								<input name="horario_entrada" type="text" class="form-control input-class"
+									id="inputH_Entrada" placeholder="Ingrese hora de Ingreso">
+							</div>
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Hora Salida:</p>
+								<input name="horario_salida" type="text" class="form-control input-class" id="inputDni"
+									placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
+									th:value="${session.users != null ? session.users.dni : ''}">
+							</div>
+						</div>
+
+						<div class="row mb-4 justify-content-center">
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Turno:</p>
+								<input name="turno" type="text" class="form-control input-class" id="inputTurno"
+									placeholder="Ingrese la Especialidad">
+							</div>
+
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Dia:</p>
+								<input name="dia" type="date" class="form-control input-class" id="inputDia"
+									placeholder="Ingrese el dia">
+
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-auto p-0">
+								<button class="btn btn-confirm-cita shadow-form" type="submit">Guardar</button>
+							</div>
+						</div>
+
+
+					</form>
+
+
+				</div>
+
+			</div>
+		</div>
+
+		<table class="table">
+			<thead>
+				<tr>
+					<th scope="col">#</th>
+					<th scope="col">Nombre</th>
+					<th scope="col">Apellido</th>
+					<th scope="col">Especialidad</th>
+					<th scope="col">H.Entrada</th>
+					<th scope="col">H.Salida</th>
+					<th scope="col">Turno</th>
+					<th scope="col">Dia</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="listaHoraUsers, rowStat : ${listaHoraUsers}">
+					<th scope="row" th:text="${rowStat.index + 1}"></th>
+					<td th:text="${listaHoraUsers.id_doctor.nombre}"></td>
+					<td th:text="${listaHoraUsers.id_doctor.apellido}"></td>
+					<td th:text="${listaHoraUsers.id_doctor.especialidad}"></td>
+					<td>
+						<span th:text="${listaHoraUsers.horario_entrada}"></span>
+						<span
+							th:text="${T(com.healthylife.model.applicationRuner.MyUtilis).getAmPm(listaHoraUsers.horario_entrada)}"></span>
+					</td>
+					<td>
+						<span th:text="${listaHoraUsers.horario_salida}"></span>
+						<span
+							th:text="${T(com.healthylife.model.applicationRuner.MyUtilis).getAmPm(listaHoraUsers.horario_salida)}"></span>
+					</td>
+					<td th:text="${listaHoraUsers.turno}"></td>
+					<!--<td th:text="${listaHoraUsers.dia}" th:attr="title=${#temporals.format(listaHoraUsers.dia, 'EEEE, d')}" data-toggle="tooltip"></td> -->
+					<td th:text="${listaHoraUsers.dia}"></td>
+				</tr>
+
+			</tbody>
+		</table>
+
+
+	</div>
+
+	<!-- Alerta -->
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationSuccess}" style="background-color: #36d300;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<!--<script th:inline="javascript">
+		$(document).ready(function () {
+			$('[data-toggle="tooltip"]').tooltip();
+		});
+	</script>-->
+
 </div>

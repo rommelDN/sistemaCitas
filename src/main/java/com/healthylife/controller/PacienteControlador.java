@@ -191,35 +191,41 @@ public class PacienteControlador {
 
 	@PostMapping("/guardar-cita")
 	public String guardarCita(@ModelAttribute("cita") @Validated Cita cita,
-		  @RequestParam("date_cita") String dateCita, Model model) {
+		  @RequestParam("date_cita") String dateCita, Model model, Authentication authentication) {
 
 		List<Users> listaDoctores = userService.ListarUserDoc();
 		model.addAttribute("doctores", listaDoctores);
 
+		
+		Users user = userService.getUserByEmail(authentication.getName());
+		Integer idUser = user.getId();
 		Users id_paciente = cita.getId_paciente();
 		Users id_doctor = cita.getId_doctor();
 		
-		Cita newCita = new Cita();
-		
-		newCita.setId_paciente(id_paciente);
-		newCita.setId_doctor(id_doctor);
-		newCita.setEstado(false);
-		newCita.setFecha_cita_creada(new Date());
-		
-		
-		SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-		//String fechaCreacionString = dateFormat.format(fechaCreacion);
-		try {
-			newCita.setFecha_de_cita(dateFormat.parse(dateCita));
-	    } catch (ParseException e) {
-	        e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
-	    }
-		
-		newCita.setTriaje(false);
+		if(idUser == id_paciente.getId()) {
+			Cita newCita = new Cita();
+			newCita.setId_paciente(id_paciente);
+			newCita.setId_doctor(id_doctor);
+			newCita.setEstado(false);
+			newCita.setFecha_cita_creada(new Date());
 
-		citaService.create(newCita);
+			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+			// String fechaCreacionString = dateFormat.format(fechaCreacion);
+			try {
+				newCita.setFecha_de_cita(dateFormat.parse(dateCita));
+			} catch (ParseException e) {
+				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
+			}
+
+			newCita.setTriaje(false);
+
+			citaService.create(newCita);
+			return "redirect:/healthylife/paciente/citas?create_success";
+			
+		}else {
+			return "redirect:/healthylife/paciente/citas";
+		}
 		
-		return "redirect:/healthylife/paciente/citas?create_success";
 	}
 
 	@GetMapping("/paciente/citas")

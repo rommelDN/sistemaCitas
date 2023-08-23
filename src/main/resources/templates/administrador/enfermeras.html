@@ -1,4 +1,4 @@
-<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" style="margin-right: 5rem;">
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" >
 	<div class="row justify-content-end mt-5">
 
 		<div class="row justify-content-end mt-3 mb-3">
@@ -12,37 +12,108 @@
 				<p class="ml-3">Crear Enfermera</p>
 			</a>
 		</div>
-		
-		
+
+
 		<div class="modal fade" th:attr="id='staticBackdrop'" data-bs-backdrop="static" data-bs-keyboard="false"
-				tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-				<div class="modal-dialog" style="max-width: 700px;">
-	
-					<div class="modal-content p-3">
-						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
-							<div class="col-auto">
-								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
-									style="width: 2rem; height: 2rem; background: none; border: none;">
-									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-										class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
-										<path
-											d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-									</svg>
-								</button>
+			tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal-dialog" style="max-width: 600px;">
+
+				<div class="modal-content p-2">
+					<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+						<div class="col-auto">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+								style="width: 2rem; height: 2rem; background: none; border: none;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+									class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+									<path
+										d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+								</svg>
+							</button>
+						</div>
+					</div>
+
+					<form th:action="@{/healthylife/administrador/crear-enfermera}" method="POST" th:object="${users}"
+						xmlns:sec="http://www.springframework.org/security/tags">
+						<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
+							th:text="${mensaje}" class="alert text-center">
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Nombre:</p>
+								<input name="nombre" type="text" class="form-control input-class" id="inputNombres"
+									placeholder="Ingrese tu nombre"
+									th:value="${session.users != null ? session.users.nombre : ''}">
+							</div>
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Apellido:</p>
+								<input name="apellido" type="text" class="form-control input-class" id="inputApellidos"
+									placeholder="Ingrese tu apellido"
+									th:value="${session.users != null ? session.users.apellido : ''}">
 							</div>
 						</div>
-						
-						<form th:action="@{/healthylife/crear-enfermera}" method="POST" th:object="${enfermera}">
-							
-						</form>
-		
-						
-					</div>
-	
-				</div>
-			</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">DNI:</p>
+								<input name="dni" type="text" class="form-control input-class" id="inputDni"
+									placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
+									th:value="${session.users != null ? session.users.dni : ''}">
+							</div>
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Telefono:</p>
+								<input name="telefono" type="number" class="form-control input-class"
+									placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
+									th:value="${session.users != null ? session.users.telefono : ''}">
+							</div>
 
-		<table class="table">
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-10">
+								<p class="t-sub-form mb-2 text-dark">Correo:</p>
+								<input name="email" type="email" class="form-control input-class" id="inputUsuario"
+									placeholder="Ingrese su email o usuario"
+									th:value="${session.users != null ? session.users.email : ''}"
+									autocomplete="new-email">
+							</div>
+						</div>
+						<div class="row mb-4 justify-content-center">
+							<div class="col-10">
+								<p class="t-sub-form mb-2 text-dark">Direccion:</p>
+								<input name="direccion" type="text" class="form-control input-class"
+									placeholder="Ingrese su direccion"
+									th:value="${session.users != null ? session.users.direccion : ''}">
+							</div>
+						</div>
+
+						<div class="row mb-4 justify-content-center">
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Contraseña:</p>
+								<input name="password" type="password" class="form-control input-class"
+									placeholder="Ingrese su contraseña"
+									th:value="${session.users != null ? session.users.password : ''}"
+									autocomplete="new-password">
+							</div>
+
+							<div class="col-5">
+								<p class="t-sub-form mb-2 text-dark">Repetir Contraseña:</p>
+								<input name="repeat_password" type="password" class="form-control input-class"
+									id="inputPassword" placeholder="Repita su contraseña"
+									th:value="${session.r_password != null ? session.r_password : ''}">
+							</div>
+						</div>
+
+						<div class="row mb-4 justify-content-center">
+							<div class="col-auto p-0">
+								<button class="btn btn-confirm-cita shadow-form" type="submit">Guardar</button>
+							</div>
+						</div>
+					</form>
+
+
+				</div>
+
+			</div>
+		</div>
+		<table class="table justify-content-center">
 			<thead>
 				<tr>
 					<th scope="col">#</th>
@@ -51,22 +122,22 @@
 					<th scope="col">DNI</th>
 					<th scope="col">Telefono</th>
 					<th scope="col">Correo</th>
-					<th scope="col">Contraseña</th>
 				</tr>
 			</thead>
 			<tbody>
-				<tr>
-					<th scope="row">1</th>
-					<td>Mark</td>
-					<td>Otto</td>
-					<td>@mdo</td>
-					<td>Mark</td>
-					<td>Otto</td>
-					<td>@mdo</td>
+				<tr th:each="ListaUserEfr, rowStat : ${ListaUserEfr}">
+					<th scope="row" th:text="${rowStat.index + 1}"></th>
+					<td th:text="${ListaUserEfr.apellido}"></td>
+					<td th:text="${ListaUserEfr.nombre}"></td>
+					<td th:text="${ListaUserEfr.dni}"></td>
+					<td th:text="${ListaUserEfr.telefono}"></td>
+					<td th:text="${ListaUserEfr.email}"></td>
 				</tr>
 
 			</tbody>
 		</table>
+
+
 
 
 	</div>

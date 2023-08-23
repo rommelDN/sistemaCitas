@@ -19,6 +19,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -27,7 +28,6 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
-
 
 import jakarta.validation.Valid;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -43,7 +43,7 @@ public class LoginControlador {
 
 	@Autowired
 	private UserService userService;
-	
+
 	@Autowired
 	private TipoUserService tipoUserService;
 
@@ -65,49 +65,43 @@ public class LoginControlador {
 
 	@PreAuthorize("isAnonymous()")
 	@GetMapping("/login")
-	public String login(
-			@RequestParam(required = false) String logout,
-			@RequestParam(required = false) String error,
+	public String login(@RequestParam(required = false) String logout, @RequestParam(required = false) String error,
 			@RequestParam(required = false) String rol_unknown,
 			@RequestParam(required = false) String authentication_failed,
-			@RequestParam(required = false) String success,
-			Model model) {
+			@RequestParam(required = false) String success, Model model) {
 
-			if (logout != null) {
-				model.addAttribute("showNotificationWarning", true);
-				model.addAttribute("notificationMessage", "Sesión cerrada correctamente");
-			}
-			if (error != null) {
-				model.addAttribute("showNotificationDanger", true);
-				model.addAttribute("notificationMessage", "Credenciales inválidas. Por favor, inténtalo nuevamente.");
-			}
-			if (rol_unknown != null) {
-				model.addAttribute("showNotificationDanger", true);
-				model.addAttribute("notificationMessage", "Rol desconocido");
-			}
-			if (authentication_failed != null) {
-				model.addAttribute("showNotificationDanger", true);
-				model.addAttribute("notificationMessage", "Fallo en la autenticación, intentalo de nuevo");
-			}
-			if (success != null) {
-				model.addAttribute("showNotificationSuccess", true);
-				model.addAttribute("notificationMessage", "Usuario creado correctamente");
-			}
-			model.addAttribute("title", "Login");
-			model.addAttribute("content", "login/login.html");
-			return "layout_login";
+		if (logout != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "Sesión cerrada correctamente");
+		}
+		if (error != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Credenciales inválidas. Por favor, inténtalo nuevamente.");
+		}
+		if (rol_unknown != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Rol desconocido");
+		}
+		if (authentication_failed != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Fallo en la autenticación, intentalo de nuevo");
+		}
+		if (success != null) {
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Usuario creado correctamente");
+		}
+		model.addAttribute("title", "Login");
+		model.addAttribute("content", "login/login.html");
+		return "layout_login";
 
 	}
 
 	@PreAuthorize("isAnonymous()")
 	@GetMapping("/registro")
-	public String registro(
-			@RequestParam(required = false) String error_field,
+	public String registro(@RequestParam(required = false) String error_field,
 			@RequestParam(required = false) String error_email_unique,
-			@RequestParam(required = false) String error_dni_unique,
-			@RequestParam(required = false) String error_dni,
-			@RequestParam(required = false) String error_phone,
-			@RequestParam(required = false) String error_password,
+			@RequestParam(required = false) String error_dni_unique, @RequestParam(required = false) String error_dni,
+			@RequestParam(required = false) String error_phone, @RequestParam(required = false) String error_password,
 			Model model) {
 
 		if (error_field != null) {
@@ -139,13 +133,11 @@ public class LoginControlador {
 		model.addAttribute("userapi", new Users());
 		return "layout_login";
 	}
-	
+
 	@PostMapping("/registrar")
 	public String registerClient(@Validated @ModelAttribute("users") Users users,
-			 @RequestParam("repeat_password") String r_password,
-			 BindingResult result,
-			 Model model,
-			 HttpSession session) {
+			@RequestParam("repeat_password") String r_password, BindingResult result, Model model,
+			HttpSession session) {
 
 		try {
 
@@ -156,10 +148,10 @@ public class LoginControlador {
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_field=" + firstEmptyField;
 			}
-			
+
 			TipoUser tipoUser = new TipoUser();
 			tipoUser.setId(3);
-			
+
 			String nombre = users.getNombre();
 			String apellido = users.getApellido();
 			Integer dni = users.getDni();
@@ -167,9 +159,13 @@ public class LoginControlador {
 			String direccion = users.getDireccion();
 			Integer telefono = users.getTelefono();
 			String password = users.getPassword();
-			
-			
-			
+
+			// Crear un encriptador BCrypt
+			BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
+			// Encriptar la contraseña
+			String encryptedPassword = passwordEncoder.encode(password);
+
 			Users newUser = new Users();
 			newUser.setNombre(nombre);
 			newUser.setApellido(apellido);
@@ -177,10 +173,9 @@ public class LoginControlador {
 			newUser.setEmail(email);
 			newUser.setDireccion(direccion);
 			newUser.setTelefono(telefono);
-			newUser.setPassword(password);
+			newUser.setPassword(encryptedPassword);
 			newUser.setId_tipouser(tipoUser);
 
-			
 			// Validar el número de teléfono
 			if (String.valueOf(users.getTelefono()).length() < 9) {
 				session.setAttribute("userapi", users);
@@ -201,8 +196,7 @@ public class LoginControlador {
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_password";
 			}
-			
-			
+
 			userService.create(newUser);
 
 			return "redirect:/healthylife/login?success";
@@ -227,12 +221,8 @@ public class LoginControlador {
 	}
 
 	private boolean isAnyFieldEmpty(Users users) {
-		return users.getNombre().isEmpty()
-				|| users.getApellido().isEmpty()
-				|| users.getEmail().isEmpty()
-				|| users.getDni() == null
-				|| users.getTelefono() == null
-				|| users.getDireccion().isEmpty()
+		return users.getNombre().isEmpty() || users.getApellido().isEmpty() || users.getEmail().isEmpty()
+				|| users.getDni() == null || users.getTelefono() == null || users.getDireccion().isEmpty()
 				|| users.getPassword().isEmpty();
 	}
 
@@ -243,7 +233,7 @@ public class LoginControlador {
 			return "apellido";
 		} else if (users.getEmail().isEmpty()) {
 			return "email";
-		}  else if (null == users.getDni()) {
+		} else if (null == users.getDni()) {
 			return "dni";
 		} else if (users.getTelefono() == null) {
 			return "telefono";
@@ -255,4 +245,3 @@ public class LoginControlador {
 		return "";
 	}
 }
-

@@ -1,5 +1,9 @@
 package com.healthylife.model;
 
+import java.time.LocalDate;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,14 +35,15 @@ public class Horarios {
 	@Column(name="turno")
 	private String turno;
 	
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	@Column(name="dia")
-	private String dia;
+	private LocalDate dia;
 
 	public Horarios() {
 	}
 
 	public Horarios(Integer id, Users id_doctor, String horario_entrada, String horario_salida, String turno,
-			String dia) {
+			LocalDate dia) {
 		super();
 		this.id = id;
 		this.id_doctor = id_doctor;
@@ -88,13 +93,15 @@ public class Horarios {
 		this.turno = turno;
 	}
 
-	public String getDia() {
+	public LocalDate getDia() {
 		return dia;
 	}
 
-	public void setDia(String dia) {
+	public void setDia(LocalDate dia) {
 		this.dia = dia;
 	}
+
+	
 	
 	
 }

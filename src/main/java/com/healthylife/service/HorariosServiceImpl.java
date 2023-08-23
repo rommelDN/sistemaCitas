@@ -22,7 +22,7 @@ public class HorariosServiceImpl implements HorariosService{
 		Users doctor = horarios.getId_doctor();
 		
 		// Verificar que el usuario tenga id_tipouser = 100 ".getId()"
-        if (doctor != null && doctor.getId_tipouser() != null && doctor.getId_tipouser().equals(100)) {
+        if (doctor != null && doctor.getId_tipouser() != null && doctor.getId_tipouser().getId().equals(1)) {
             // Lógica adicional si es necesario antes de guardar el horario
             return horariosRepository.save(horarios);
         } else {

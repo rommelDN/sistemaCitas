@@ -1,169 +1,188 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeLeaf.org">
+
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-    
-    <title th:text="${title}"></title>
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="http://code.jquery.com/jquery-latest.js"></script>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="description" content="">
+	<meta name="author" content="">
+	<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 
-    <!-- Custom fonts for this template-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+	<title th:text="${title}"></title>
+	<script src="https://unpkg.com/scrollreveal"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="http://code.jquery.com/jquery-latest.js"></script>
 
-    <!-- Custom styles for this template-->
-    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
-    <link rel="stylesheet" type="text/css" th:href="@{/css/content_pac.css}">
-    <link rel="stylesheet" type="text/css" th:href="@{/css/sidebar.css}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+	<!-- Custom fonts for this template-->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+	<!-- Custom styles for this template-->
+	<link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/content_pac.css}">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/sidebar.css}">
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 
 </head>
 
 <body id="page-top">
-    
-    <!-- Page Wrapper responsive -->
-    <!-- <div th:include="paciente/responsive/sidebar_responsive"></div> -->
 
-    <!-- Page Wrapper -->
-    <div id="wrapper">
+	<!-- Page Wrapper responsive -->
+	<!-- <div th:include="paciente/responsive/sidebar_responsive"></div> -->
 
-        <!-- Sidebar -->
-        <ul class="navbar-nav bg-primary-solid sidebar sidebar-dark accordion d-flex" id="accordionSidebar">
+	<!-- Page Wrapper -->
+	<div id="wrapper">
 
-            <!-- Sidebar Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center fixed-title" href="">
-                <div class="row justify-content-start">
-                    <div class="col-3 center-content-grid">
-                        <svg width="32" height="30" viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M31 15H25L20.5 29L11.5 1L7 15H1" stroke="#FF4343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>                        
-                    </div>
-                    <div class="col center-content-grid">
-                        <p class="m-0">Healthy life</p>
-                    </div>
-                </div>
-            </a>
+		<!-- Sidebar -->
+		<ul class="navbar-nav bg-primary-solid sidebar sidebar-dark accordion d-flex" id="accordionSidebar">
 
-            <!-- Side content -->
-            <div th:replace="~{${sidebar}}"></div>
+			<!-- Sidebar Brand -->
+			<a class="sidebar-brand d-flex align-items-center justify-content-center fixed-title" href="">
+				<div class="row justify-content-start">
+					<div class="col-3 center-content-grid">
+						<svg width="32" height="30" viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M31 15H25L20.5 29L11.5 1L7 15H1" stroke="#FF4343" stroke-width="2"
+								stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</div>
+					<div class="col center-content-grid">
+						<p class="m-0">Healthy life</p>
+					</div>
+				</div>
+			</a>
 
-            <!-- Exit (logout) -->
-            <li class="nav-item last-item d-flex">
-                <a data-bs-toggle="modal" data-bs-target="#staticBackdropLogout" class="nav-link nav-hover" th:href="@{/logout}">
-					
-					  <!-- Icono y titulo -->
-                    <div class="row justify-content-start">
-                        <div class="col-auto center-content-grid">
-                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M13.75 2.75H17.4167C17.9029 2.75 18.3692 2.94315 18.713 3.28697C19.0568 3.63079 19.25 4.0971 19.25 4.58333V17.4167C19.25 17.9029 19.0568 18.3692 18.713 18.713C18.3692 19.0568 17.9029 19.25 17.4167 19.25H13.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M9.16669 15.5833L13.75 11L9.16669 6.41666" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M13.75 11H2.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>                                
-                        </div>
-                        <div class="col justify-start-content-grid">
-                            <p class="m-0">Salir</p>
-                        </div>
-                    </div>
+			<!-- Side content -->
+			<div th:replace="~{${sidebar}}"></div>
 
-                </a>
-            </li>
+			<!-- Exit (logout) -->
+			<li class="nav-item last-item d-flex">
+				<a data-bs-toggle="modal" data-bs-target="#staticBackdropLogout" class="nav-link nav-hover"
+					th:href="@{/logout}">
 
-        </ul>
-        <!-- End of Sidebar -->
+					<!-- Icono y titulo -->
+					<div class="row justify-content-start">
+						<div class="col-auto center-content-grid">
+							<svg width="22" height="22" viewBox="0 0 22 22" fill="none"
+								xmlns="http://www.w3.org/2000/svg">
+								<path
+									d="M13.75 2.75H17.4167C17.9029 2.75 18.3692 2.94315 18.713 3.28697C19.0568 3.63079 19.25 4.0971 19.25 4.58333V17.4167C19.25 17.9029 19.0568 18.3692 18.713 18.713C18.3692 19.0568 17.9029 19.25 17.4167 19.25H13.75"
+									stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+								<path d="M9.16669 15.5833L13.75 11L9.16669 6.41666" stroke="white" stroke-width="2"
+									stroke-linecap="round" stroke-linejoin="round" />
+								<path d="M13.75 11H2.75" stroke="white" stroke-width="2" stroke-linecap="round"
+									stroke-linejoin="round" />
+							</svg>
+						</div>
+						<div class="col justify-start-content-grid">
+							<p class="m-0">Salir</p>
+						</div>
+					</div>
 
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
+				</a>
+			</li>
 
-            <div class="container mt-3 mr-0">
-                <div class="row justify-content-end align-items-center">
+		</ul>
+		<!-- End of Sidebar -->
 
-                    <div class="col-auto title-section">
-                        <h2 class="mb-0" th:text="${subtitle}"></h2>
-                    </div>
+		<!-- Content Wrapper -->
+		<div id="content-wrapper" class="d-flex flex-column">
 
-                    <div class="col-auto name-user d-flex align-items-center ml-4">
-                        <p class="mb-0 mr-3" th:text="${nombreUsuario}"></p>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-                            <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
-                            <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
-                        </svg>
-                    </div>
+			<div class="container mt-3 mr-0">
+				<div class="row justify-content-end align-items-center">
 
-                </div>
-            </div>
+					<div class="col-auto title-section">
+						<h2 class="mb-0" th:text="${subtitle}"></h2>
+					</div>
 
-            <!-- Main Content -->
-            <div id="content">
+					<div class="col-auto name-user d-flex align-items-center ml-4">
+						<p class="mb-0 mr-3" th:text="${nombreUsuario}"></p>
+						<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+							class="bi bi-person-circle" viewBox="0 0 16 16">
+							<path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+							<path fill-rule="evenodd"
+								d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+						</svg>
+					</div>
 
-                <div th:replace="~{${content}}"></div>
+				</div>
+			</div>
 
-            </div>
+			<!-- Main Content -->
+			<div id="content">
 
-        </div>
+				<div th:replace="~{${content}}"></div>
 
-    </div>
+			</div>
 
-    <!-- Modal -->
-    <div class="modal fade" id="staticBackdropLogout" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog">
+		</div>
 
-            <div class="modal-content p-3">
-                <div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
-                    <div class="col-auto">
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="width: 2rem; height: 2rem; background: none; border: none;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
-                                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <div class="modal-body p-5">
-                    <div class="row">
-                        <div class="col-auto">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-exclamation-triangle-fill icon-warning-red" viewBox="0 0 16 16">
-                                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
-                            </svg>
-                        </div>
-                        <div class="col">
-                            <div style="padding: 0 0 0 3rem;">
-                                <span class="fs-3">¿Esta seguro que desea cerrar sesión?</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row justify-content-end">
-                    <div class="col-auto">
-                        <form method="POST" action="/logout">
-                            <button type="submit" class="btn btn-sm btn-danger">
-                                <p>Confirmar</p>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+	</div>
 
-        </div>
-    </div>
-    
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<!-- Modal -->
+	<div class="modal fade" id="staticBackdropLogout" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+		aria-labelledby="staticBackdropLabel" aria-hidden="true">
+		<div class="modal-dialog">
 
-    <script th:src="@{/js/imc.js}"></script>
-    <script th:src="@{/js/filter.js}"></script>
-    <script th:src="@{/js/exception.js}"></script>
+			<div class="modal-content p-3">
+				<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+					<div class="col-auto">
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+							style="width: 2rem; height: 2rem; background: none; border: none;">
+							<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+								class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+								<path
+									d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+							</svg>
+						</button>
+					</div>
+				</div>
+				<div class="modal-body p-5">
+					<div class="row">
+						<div class="col-auto">
+							<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+								class="bi bi-exclamation-triangle-fill icon-warning-red" viewBox="0 0 16 16">
+								<path
+									d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+							</svg>
+						</div>
+						<div class="col">
+							<div style="padding: 0 0 0 3rem;">
+								<span class="fs-3">¿Esta seguro que desea cerrar sesión?</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row justify-content-end">
+					<div class="col-auto">
+						<form method="POST" action="/logout">
+							<button type="submit" class="btn btn-sm btn-danger">
+								<p>Confirmar</p>
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
-        integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"
-        integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous">
-    </script>
+		</div>
+	</div>
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script th:src="@{/js/grafico1.js}"></script>
+	<script th:src="@{/js/imc.js}"></script>
+	<script th:src="@{/js/filter.js}"></script>
+	<script th:src="@{/js/exception.js}"></script>
+
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
+		integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous">
+		</script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"
+		integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous">
+		</script>
 
 </body>
 

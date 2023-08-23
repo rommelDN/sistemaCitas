@@ -98,6 +98,16 @@ public class UserServiceImpl implements UserService{
 	public Users create(Users users) {
 		return userRepository.save(users);
 	}
+
+	@Override
+	public List<Users> ListarUserEfr() {
+		return userRepository.findAllEnferm();
+	}
+
+	@Override
+	public List<Users> serchUsersDoc(String searchTerm) {
+		return userRepository.searchUsersDoc(searchTerm);
+	}
 	
 	
 

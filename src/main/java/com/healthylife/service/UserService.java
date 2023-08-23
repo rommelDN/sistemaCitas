@@ -10,6 +10,7 @@ import com.healthylife.model.Users;
 public interface UserService {
 	public List<Users> ListarAllUser();
 	public List<Users> ListarUserDoc();
+	public List<Users> ListarUserEfr();
 	List<Users> findByidIn(List<Integer> doctorIds);
 	public Users getUserByEmail(String email);
 	public Users findByid(Integer id);
@@ -23,5 +24,7 @@ public interface UserService {
 	public void Delete(Integer id);
 	
 	public Users create(Users users);
+	
+	public List<Users>serchUsersDoc(String searchTerm);
 
 }
