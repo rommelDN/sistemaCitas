@@ -32,6 +32,7 @@ function hiddenOptionEspecialidad() {
 
 }
 
+
 $(document).ready(function() {
     var columnsVisible = false;    
     var columnsVisibleOrder = false;

@@ -51,15 +51,20 @@
 						</div>
 						<div class="row mb-4 justify-content-center">
 							<div class="col-5">
-								<p class="t-sub-form mb-2 text-dark">Doctor:</p>
-								<input name="nombre" type="text" class="form-control input-class" id="inputNombres"
-									placeholder="Ingrese Nombre">
+								<p class="t-sub-form mb-2 text-dark">Especialidad:</p>
+								<select class="form-control" id="especialidadSelect"
+									onclick="hiddenOption()" onchange="hiddenOptionEspecialidad()">
+									<option>Seleccionar</option>
+									<option th:each="especialidad: ${yourSet}" th:value="${especialidad}"
+										th:text="${especialidad}"></option>
+								</select>
 							</div>
 							<div class="col-5">
-								<p class="t-sub-form mb-2 text-dark">Lista:</p>
-								<select class="form-control input-class" name="id_doctor" onchange="actualizarEnlace()">
-									<option>Selecionar</option>
-									<option th:each="doctor : ${listadoctores}" th:value="${doctor.id}"
+								<p class="t-sub-form mb-2 text-dark">Doctor:</p>
+								<select class="form-control" id="doctorSelect" name="id_doctor"
+									onchange="actualizarEnlace()" disabled>
+									<option>Seleccionar</option>
+									<option th:each="doctor : ${doctores}" th:value="${doctor.id}"
 										th:text="${doctor.nombre} + ' ' + ${doctor.apellido}"></option>
 								</select>
 							</div>
@@ -167,10 +172,41 @@
 		<span class="close-icon" onclick="closeNotification()">X</span>
 	</div>
 
-	<!--<script th:inline="javascript">
-		$(document).ready(function () {
-			$('[data-toggle="tooltip"]').tooltip();
-		});
-	</script>-->
+	<script th:inline="javascript">
+
+    /* Obtener los doctores desde Thymeleaf y convertirlos a JSON */
+    var doctores = /*[[${doctores}]]*/ 'null';
+
+    /* Manejar la actualización del select de doctores al cambiar la especialidad */
+    document.getElementById('especialidadSelect').addEventListener('change', function() {
+        var selectedEspecialidad = this.value;
+        var doctorSelect = document.getElementById('doctorSelect');
+
+        // Eliminar las opciones existentes en el select de doctores
+        while (doctorSelect.options.length > 0) {
+            doctorSelect.remove(0);
+        }
+
+        // Filtrar los doctores por especialidad y agregar las opciones correspondientes
+        if (doctores !== 'null') {
+            for (var i = 0; i < doctores.length; i++) {
+                var doctor = doctores[i];
+                if (doctor.especialidad === selectedEspecialidad) {
+                    var option = document.createElement('option');
+                    option.value = doctor.id;
+                    option.text = doctor.nombre + ' ' + doctor.apellido;
+                    doctorSelect.appendChild(option);
+                }
+            }
+        }
+
+        // Actualizar la URL del botón al seleccionar una especialidad
+        if (doctorSelect.options.length > 0) {
+            var selectedDoctorId = doctorSelect.options[0].value;
+        }
+
+    });
+	</script>
+
 
 </div>

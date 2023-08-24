@@ -1,24 +1,30 @@
 <div class="container mt-4" xmlns:th="http://www.thymeLeaf.org">
 
-	<div class="row justify-content-end">
-		<div class="col-4 mr-3">
+	<div class="row justify-content-end" style="align-items: center; ">
+		<div class="row justify-content-end mr-3" style="width: auto;">
+			<div class="d-flex">
+				<a th:href="@{/healthylife/administrador/doctores}" style="text-decoration: none;">
+					<div class="card mb-3 mr-3 shadow-form" style="max-width: 10rem;border: rgb(141, 171, 248) ;">
+						<div class="card-header" style="background-color: rgb(141, 171, 248);color: black;">Count. Doc
+						</div>
+						<div class="card-body">
+							<h5 class="card-title" style="color: #858796;text-align: center;" th:text="${cantDoc + ' Doc'}"></h5>
+						</div>
+					</div>
+				</a>
+				<a th:href="@{/healthylife/administrador/doctores}" style="text-decoration: none;">
+					<div class="card mb-3 mr-3 shadow-form" style="max-width: 10rem;border: rgb(141, 171, 248) ;">
+						<div class="card-header" style="background-color: rgb(141, 171, 248);color: black;">Count. Efer
+						</div>
+						<div class="card-body">
+							<h5 class="card-title " style="color: #858796; text-align: center;" th:text="${cantEfr + ' Efer'}"></h5>
+						</div>
+					</div>
+				</a>
 
-			<div id="chartContainer">
-				<canvas id="myChart"></canvas>
 			</div>
 
-		</div>
-		<div class="col-6 ml-3 mr-5 d-flex flex-column ">
-			<img class="img-center" th:src="@{/img/citas.png}" alt="citas">
-			<footer class="sticky-footer bg-white">
-				<div class="container my-auto">
-					<div class="copyright text-center my-auto">
-						<span>Copyright &copy; Your Website 2023</span>
-					</div>
-				</div>
-			</footer>
-		</div>
-	</div>
 
-	
-</div>
+		</div>
+
+	</div>

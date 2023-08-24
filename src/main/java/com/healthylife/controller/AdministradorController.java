@@ -1,7 +1,9 @@
 package com.healthylife.controller;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -52,7 +54,13 @@ public class AdministradorController {
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 
 		String currentUrl = request.getRequestURI();
-
+		
+		List<Users>listaDoc=userService.ListarUserDoc();
+		List<Users>listaEfer=userService.ListarUserEfr();
+		int cantEfr =contar(listaEfer);
+		int cantDoc = contar(listaDoc);
+		model.addAttribute("cantEfr", cantEfr);
+		model.addAttribute("cantDoc", cantDoc);
 		model.addAttribute("nombreUsuario", nombreUsuario);
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Inicio");
@@ -61,6 +69,10 @@ public class AdministradorController {
 		model.addAttribute("content", "administrador/index.html");
 		return "layout";
 
+	}
+	
+	public static int contar(List<Users>listaUser) {
+        return listaUser.size();
 	}
 
 	@GetMapping("/administrador/horario")
@@ -74,11 +86,16 @@ public class AdministradorController {
 		String currentUrl = request.getRequestURI();
 
 		List<Horarios> listaHoraUsers = horarioService.ListarAllHorario();
-		List<Users>listadoctores = userService.ListarUserDoc();
+		List<Users>doctores = userService.ListarUserDoc();
 		
-		
+		Set<String> yourSet = new HashSet<>();
+		List<Users> lista = userService.ListarUserDoc();
+		for (Users doctor : lista) {
+			yourSet.add(doctor.getEspecialidad());
+		}
+		model.addAttribute("yourSet", yourSet);
 		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("listadoctores", listadoctores);
+		model.addAttribute("doctores", doctores);
 		model.addAttribute("listaHoraUsers", listaHoraUsers);
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Horarios");
