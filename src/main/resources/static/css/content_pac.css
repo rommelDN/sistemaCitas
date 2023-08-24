@@ -37,7 +37,7 @@ select {
 .create-cita {
 	background-color: #7B80FF;
 	padding: 3rem;
-	height: 88.8vh;
+	height: 100%;
 }
 
 .btn-confirm-cita {
