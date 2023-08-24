@@ -26,7 +26,7 @@
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+	<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
 </head>
 
@@ -42,19 +42,24 @@
 		<ul class="navbar-nav bg-primary-solid sidebar sidebar-dark accordion d-flex" id="accordionSidebar">
 
 			<!-- Sidebar Brand -->
-			<a class="sidebar-brand d-flex align-items-center justify-content-center fixed-title" href="">
-				<div class="row justify-content-start">
-					<div class="col-3 center-content-grid">
+			<div class="sidebar-brand d-flex align-items-center justify-content-center fixed-title">
+				<div class="row">
+					<div class="col-3">
 						<svg width="32" height="30" viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M31 15H25L20.5 29L11.5 1L7 15H1" stroke="#FF4343" stroke-width="2"
 								stroke-linecap="round" stroke-linejoin="round" />
 						</svg>
 					</div>
-					<div class="col center-content-grid">
+					<div class="col-auto">
 						<p class="m-0">Healthy life</p>
 					</div>
+					<div class="close-menu col-auto" id="icon-close-sidebar">
+						<i class='bx bx-x'></i>
+					</div>
 				</div>
-			</a>
+				
+
+			</div>
 
 			<!-- Side content -->
 			<div th:replace="~{${sidebar}}"></div>
@@ -92,21 +97,26 @@
 		<!-- Content Wrapper -->
 		<div id="content-wrapper" class="d-flex flex-column">
 
-			<div class="container mt-3 mr-0">
+			<div class="container mt-3 mr-0 container-section-user">
 				<div class="row justify-content-end align-items-center">
-
-					<div class="col-auto title-section">
-						<h2 class="mb-0" th:text="${subtitle}"></h2>
+					<div class="open-menu" id="icon-open-sidebar">
+						<i class='bx bx-menu' ></i>
 					</div>
 
-					<div class="col-auto name-user d-flex align-items-center ml-4">
-						<p class="mb-0 mr-3" th:text="${nombreUsuario}"></p>
-						<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
-							class="bi bi-person-circle" viewBox="0 0 16 16">
-							<path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-							<path fill-rule="evenodd"
-								d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
-						</svg>
+					<div class="d-flex justify-content-end">
+						<div class="col-auto title-section">
+							<h2 class="mb-0" th:text="${subtitle}"></h2>
+						</div>
+	
+						<div class="col-auto name-user d-flex align-items-center ml-4">
+							<p class="mb-0 mr-3" th:text="${nombreUsuario}"></p>
+							<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+								class="bi bi-person-circle" viewBox="0 0 16 16">
+								<path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+								<path fill-rule="evenodd"
+									d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+							</svg>
+						</div>
 					</div>
 
 				</div>
@@ -183,6 +193,24 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"
 		integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous">
 		</script>
+
+	<script>
+		const openSidebar = document.querySelector("#icon-open-sidebar");
+		const closeSidebar = document.querySelector("#icon-close-sidebar");
+		const contentWrapper = document.querySelector("#content-wrapper");
+		const sidebar = document.querySelector(".sidebar");
+
+		openSidebar.addEventListener("click", () => {
+			sidebar.classList.add("visible");
+			contentWrapper.classList.add("filtro");
+		})
+
+		closeSidebar.addEventListener("click", () =>{
+			sidebar.classList.remove("visible");
+			contentWrapper.classList.remove("filtro");
+		})
+
+	</script>
 
 </body>
 
