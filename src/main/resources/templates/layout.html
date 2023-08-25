@@ -44,7 +44,7 @@
 			<!-- Sidebar Brand -->
 			<div class="sidebar-brand d-flex align-items-center justify-content-center fixed-title">
 				<div class="row">
-					<div class="col-3">
+					<div class="col-auto">
 						<svg width="32" height="30" viewBox="0 0 32 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 							<path d="M31 15H25L20.5 29L11.5 1L7 15H1" stroke="#FF4343" stroke-width="2"
 								stroke-linecap="round" stroke-linejoin="round" />
@@ -103,8 +103,8 @@
 						<i class='bx bx-menu' ></i>
 					</div>
 
-					<div class="d-flex justify-content-end">
-						<div class="col-auto title-section">
+					<div class="d-flex justify-content-end ">
+						<div class="col-auto title-section d-flex justify-content-end align-items-center">
 							<h2 class="mb-0" th:text="${subtitle}"></h2>
 						</div>
 	
@@ -167,7 +167,7 @@
 						</div>
 					</div>
 				</div>
-				<div class="row justify-content-end">
+				<div class="row modal-bottom justify-content-end">
 					<div class="col-auto">
 						<form method="POST" action="/logout">
 							<button type="submit" class="btn btn-sm btn-danger">
