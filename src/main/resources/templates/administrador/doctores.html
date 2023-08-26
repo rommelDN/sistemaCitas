@@ -4,10 +4,10 @@
 		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
 			<nav class="navbar bg-body-tertiary">
 				<div class="container-fluid">
-					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/search-doc}"
-						method="post">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/search}"
+						method="get">
 						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
-							name="search-doc">
+							name="searchDoc">
 						<button class="btn btn-outline-success" type="submit">Search</button>
 					</form>
 				</div>

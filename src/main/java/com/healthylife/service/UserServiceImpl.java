@@ -1,11 +1,14 @@
 package com.healthylife.service;
 
+import java.awt.print.Pageable;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.healthylife.model.Cita;
@@ -108,6 +111,13 @@ public class UserServiceImpl implements UserService{
 	public List<Users> serchUsersDoc(String searchTerm) {
 		return userRepository.searchUsersDoc(searchTerm);
 	}
+
+	@Override
+	public List<Users> serchUsersEfr(String searchTerm) {
+		return userRepository.searchUsersEfr(searchTerm);
+	}
+
+	
 	
 	
 

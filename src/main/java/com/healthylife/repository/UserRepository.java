@@ -1,8 +1,10 @@
 package com.healthylife.repository;
 
+import java.awt.print.Pageable;
 import java.util.List;
 
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -36,6 +38,15 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	           "u.email LIKE %:searchTerm%) AND "+
 	           "u.id_tipouser.id = 1")
 	List<Users>searchUsersDoc(@Param("searchTerm")String searchTerm);
+	
+	@Query("SELECT u FROM Users u WHERE " +
+	           "(u.dni LIKE %:searchTerm% OR " +
+	           "u.nombre LIKE %:searchTerm% OR " +
+	           "u.apellido LIKE %:searchTerm% OR " +
+	           "u.telefono LIKE %:searchTerm% OR " +
+	           "u.email LIKE %:searchTerm%) AND "+
+	           "u.id_tipouser.id = 2")
+	List<Users>searchUsersEfr(@Param("searchTerm")String searchTerm);
 	
 	
 

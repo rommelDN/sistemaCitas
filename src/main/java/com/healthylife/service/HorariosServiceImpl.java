@@ -1,5 +1,6 @@
 package com.healthylife.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,6 +41,18 @@ public class HorariosServiceImpl implements HorariosService{
 	@Override
 	public List<Horarios> ListarHorariosById(Integer id_doctor) {
 		return horariosRepository.findAllByDoctorId(id_doctor);
+	}
+
+
+	@Override
+	public List<Horarios> serchHora(String searchTerm) {
+		return horariosRepository.searchHoraDoc(searchTerm);
+	}
+
+
+	@Override
+	public List<Horarios> searchFecha(LocalDate searchTerm) {
+		return horariosRepository.searchHoraFeh(searchTerm);
 	}
 	
 

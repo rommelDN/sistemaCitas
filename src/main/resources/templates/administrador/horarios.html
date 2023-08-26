@@ -3,9 +3,19 @@
 
 		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
 			<nav class="navbar bg-body-tertiary">
+				<div>
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchHo}" method="get">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+							name="searchDocH">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+			<nav class="navbar bg-body-tertiary">
 				<div class="container-fluid">
-					<form class="d-flex" role="search" method="post">
-						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchHoFh}"
+						method="get">
+						<input class="form-control me-2" type="date" name="searchDocHFh">
 						<button class="btn btn-outline-success" type="submit">Search</button>
 					</form>
 				</div>
@@ -52,8 +62,8 @@
 						<div class="row mb-4 justify-content-center">
 							<div class="col-5">
 								<p class="t-sub-form mb-2 text-dark">Especialidad:</p>
-								<select class="form-control" id="especialidadSelect"
-									onclick="hiddenOption()" onchange="hiddenOptionEspecialidad()">
+								<select class="form-control" id="especialidadSelect" onclick="hiddenOption()"
+									onchange="hiddenOptionEspecialidad()">
 									<option>Seleccionar</option>
 									<option th:each="especialidad: ${yourSet}" th:value="${especialidad}"
 										th:text="${especialidad}"></option>
@@ -91,7 +101,7 @@
 							</div>
 
 							<div class="col-5">
-								<p class="t-sub-form mb-2 text-dark">Dia:</p>
+								<p class="t-sub-form mb-2 text-dark">Fecha:</p>
 								<input name="dia" type="date" class="form-control input-class" id="inputDia"
 									placeholder="Ingrese el dia">
 
@@ -122,7 +132,7 @@
 					<th scope="col">H.Entrada</th>
 					<th scope="col">H.Salida</th>
 					<th scope="col">Turno</th>
-					<th scope="col">Dia</th>
+					<th scope="col">Fecha</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -174,38 +184,38 @@
 
 	<script th:inline="javascript">
 
-    /* Obtener los doctores desde Thymeleaf y convertirlos a JSON */
-    var doctores = /*[[${doctores}]]*/ 'null';
+		/* Obtener los doctores desde Thymeleaf y convertirlos a JSON */
+		var doctores = /*[[${doctores}]]*/ 'null';
 
-    /* Manejar la actualización del select de doctores al cambiar la especialidad */
-    document.getElementById('especialidadSelect').addEventListener('change', function() {
-        var selectedEspecialidad = this.value;
-        var doctorSelect = document.getElementById('doctorSelect');
+		/* Manejar la actualización del select de doctores al cambiar la especialidad */
+		document.getElementById('especialidadSelect').addEventListener('change', function () {
+			var selectedEspecialidad = this.value;
+			var doctorSelect = document.getElementById('doctorSelect');
 
-        // Eliminar las opciones existentes en el select de doctores
-        while (doctorSelect.options.length > 0) {
-            doctorSelect.remove(0);
-        }
+			// Eliminar las opciones existentes en el select de doctores
+			while (doctorSelect.options.length > 0) {
+				doctorSelect.remove(0);
+			}
 
-        // Filtrar los doctores por especialidad y agregar las opciones correspondientes
-        if (doctores !== 'null') {
-            for (var i = 0; i < doctores.length; i++) {
-                var doctor = doctores[i];
-                if (doctor.especialidad === selectedEspecialidad) {
-                    var option = document.createElement('option');
-                    option.value = doctor.id;
-                    option.text = doctor.nombre + ' ' + doctor.apellido;
-                    doctorSelect.appendChild(option);
-                }
-            }
-        }
+			// Filtrar los doctores por especialidad y agregar las opciones correspondientes
+			if (doctores !== 'null') {
+				for (var i = 0; i < doctores.length; i++) {
+					var doctor = doctores[i];
+					if (doctor.especialidad === selectedEspecialidad) {
+						var option = document.createElement('option');
+						option.value = doctor.id;
+						option.text = doctor.nombre + ' ' + doctor.apellido;
+						doctorSelect.appendChild(option);
+					}
+				}
+			}
 
-        // Actualizar la URL del botón al seleccionar una especialidad
-        if (doctorSelect.options.length > 0) {
-            var selectedDoctorId = doctorSelect.options[0].value;
-        }
+			// Actualizar la URL del botón al seleccionar una especialidad
+			if (doctorSelect.options.length > 0) {
+				var selectedDoctorId = doctorSelect.options[0].value;
+			}
 
-    });
+		});
 	</script>
 
 

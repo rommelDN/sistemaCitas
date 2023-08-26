@@ -1,16 +1,27 @@
-<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" >
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org">
 	<div class="row justify-content-end mt-5">
 
 		<div class="row justify-content-end mt-3 mb-3">
-			<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1" data-bs-toggle="modal"
-				th:attr="data-bs-target='&#35;staticBackdrop'">
-				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-					class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
-					<path
-						d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
-				</svg>
-				<p class="ml-3">Crear Enfermera</p>
-			</a>
+			<nav class="navbar bg-body-tertiary">
+				<div class="container-fluid">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchEfr}" method="get">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+							name="searchEfr">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+			<div class="row justify-content-end mt-3 mb-3">
+				<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1"
+					data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop'">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+						class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+						<path
+							d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+					</svg>
+					<p class="ml-3">Crear Enfermera</p>
+				</a>
+			</div>
 		</div>
 
 
