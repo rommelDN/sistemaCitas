@@ -1,6 +1,6 @@
 <div class="container mt-4" xmlns:th="http://www.thymeLeaf.org">
 	<div class="row justify-content-center py-5">
-		<div class="col-6" id="container-form">
+		<div class="col-12 col-md-8 col-xl-6" id="container-form">
 			<div class="rounded-top rounded-4">
 				<form class="form-cita account-size" id="updateForm"
 					th:action="@{/healthylife/paciente/update/{id}(id=${user.id})}" th:object="${user}" method="POST">
@@ -17,48 +17,48 @@
 							</svg>
 						</div>
 					</div>
-					<div class="row mb-4 justify-content-center">
-						<div class="col-5">
+					<div class="row justify-content-center">
+						<div class="col-10 col-md-5 col-xl-5 mb-4">
 							<input type="hidden" class="form-control shadow-form" th:value="${user.id}" name="id" />
 							<p class="t-sub-form mb-2 text-dark">Nombre:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.nombre}" name="nombre"
 								readonly="readonly" />
 						</div>
-						<div class="col-5">
+						<div class="col-10 col-md-5 col-xl-5 mb-4">
 							<p class="t-sub-form mb-2 text-dark">Apellido:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.apellido}"
 								name="apellido" readonly="readonly">
 						</div>
 					</div>
-					<div class="row mb-4 justify-content-center">
-						<div class="col-5">
+					<div class="row justify-content-center">
+						<div class="col-10 col-md-5 col-xl-5 mb-4">
 							<p class="t-sub-form mb-2 text-dark">DNI:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.dni}" name="dni"
 								readonly="readonly">
 						</div>
 
-						<div class="col-5">
+						<div class="col-10 col-md-5 col-xl-5 mb-4">
 							<p class="t-sub-form mb-2 text-dark">Correo:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.email}" name="email"
 								readonly="readonly">
 						</div>
 					</div>
-					<div class="row mb-4 justify-content-center">
-						<div class="col-10">
+					<div class="row justify-content-center">
+						<div class="col-10 col-md-10 col-xl-10 mb-4">
 							<p class="t-sub-form mb-2 text-dark">Direccion:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.direccion}"
 								name="direccion" required>
 						</div>
 					</div>
 
-					<div class="row mb-4 justify-content-center">
-						<div class="col-5">
+					<div class="row justify-content-center">
+						<div class="col-10 col-md-5 col-xl-5 mb-4">
 							<p class="t-sub-form mb-2 text-dark">Contraseña:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.password}"
 								name="password" required>
 						</div>
 
-						<div class="col-5">
+						<div class="col-10 col-md-5 col-xl-5 mb-4">
 							<p class="t-sub-form mb-2 text-dark">Telefono:</p>
 							<input type="text" class="form-control shadow-form" th:value="${user.telefono}"
 								name="telefono" oninput="limitDigits(this, 9)" required>
@@ -147,15 +147,17 @@
 			</div>
 
 		</div>
-		<div class="col-6 d-flex flex-column" id="container-img">
-			<img class="img-center" th:src="@{/img/citas.png}" alt="citas" style="width: 100%;">
-			<footer class="sticky-footer bg-white">
-				<div class="container my-auto">
-					<div class="copyright text-center my-auto">
-						<span>Copyright &copy; Your Website 2023</span>
+		<div class="col-12 col-md-4 col-xl-6 d-flex flex-column">
+			<div style="margin: auto;">
+				<img class="img-center" th:src="@{/img/citas.png}" alt="citas" style="width: 100%;">
+				<footer class="sticky-footer bg-white">
+					<div class="container my-auto">
+						<div class="copyright text-center my-auto">
+							<span>Copyright &copy; Your Website 2023</span>
+						</div>
 					</div>
-				</div>
-			</footer>
+				</footer>
+			</div>
 		</div>
 
 

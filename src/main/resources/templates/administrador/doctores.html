@@ -139,31 +139,33 @@
 			</div>
 		</div>
 
-		<table class="table">
-			<thead>
-				<tr>
-					<th scope="col">#</th>
-					<th scope="col">Apellido</th>
-					<th scope="col">Nombre</th>
-					<th scope="col">Especialidad</th>
-					<th scope="col">DNI</th>
-					<th scope="col">Telefono</th>
-					<th scope="col">Correo</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="listaUsers, rowStat : ${listaUsers}">
-					<th scope="row" th:text="${rowStat.index + 1}"></th>
-					<td th:text="${listaUsers.apellido}"></td>
-					<td th:text="${listaUsers.nombre}"></td>
-					<td th:text="${listaUsers.especialidad}"></td>
-					<td th:text="${listaUsers.dni}"></td>
-					<td th:text="${listaUsers.telefono}"></td>
-					<td th:text="${listaUsers.email}"></td>
-				</tr>
-
-			</tbody>
-		</table>
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Apellido</th>
+						<th scope="col">Nombre</th>
+						<th scope="col">Especialidad</th>
+						<th scope="col">DNI</th>
+						<th scope="col">Telefono</th>
+						<th scope="col">Correo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="listaUsers, rowStat : ${listaUsers}">
+						<th scope="row" th:text="${rowStat.index + 1}"></th>
+						<td th:text="${listaUsers.apellido}"></td>
+						<td th:text="${listaUsers.nombre}"></td>
+						<td th:text="${listaUsers.especialidad}"></td>
+						<td th:text="${listaUsers.dni}"></td>
+						<td th:text="${listaUsers.telefono}"></td>
+						<td th:text="${listaUsers.email}"></td>
+					</tr>
+	
+				</tbody>
+			</table>
+		</div>
 
 
 	</div>

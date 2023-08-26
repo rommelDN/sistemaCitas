@@ -12286,13 +12286,21 @@ body.sidebar-toggled footer.sticky-footer {
 .sidebar-links{
 	flex-direction: column !important;
 }
+
+.table-responsive{
+	overflow: auto;
+}
+
+#create-cita-doctor-info{
+	height: 83.2vh;
+} 
+
 /* Smartphone */
 @media screen and (max-width: 767px) {
 	.container{
 		padding-left: 0 !important;
 		padding-right: 0 !important;
 	}
-
 
 	/* SIDEBAR */
 	.sidebar{
@@ -12342,17 +12350,25 @@ body.sidebar-toggled footer.sticky-footer {
 
 	/* objeto cita - cards */
 	#lista.column-3{
-		grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr)) !important;
+		grid-template-columns: repeat(auto-fit, minmax(50%, 1fr)) !important;
 		grid-column-gap: 0 !important;
 	}
 
-	#container-form.col-6{
-		flex: 100% !important;
-		max-width: 100% !important;
+	
+
+	/* CREATE CITA*/
+	#create-cita-doctor-info{
+		height: auto;
+	} 
+	#create-cita-doctor-info.create-cita{
+		padding: 1rem !important;
+		border-radius: 7px !important;
 	}
-	#container-img.col-6{
-		display: none !important;
+	#create-cita-doctor-info.create-cita h2{
+		font-size: 14px !important;
 	}
+
+	
 }
 
 @media screen and (max-width: 480px) {
@@ -12372,19 +12388,6 @@ body.sidebar-toggled footer.sticky-footer {
 		font-size: 17px !important;
 	}
 
-	/* form cuenta paciente */
-	
-	.account-size .row.mb-4{
-		margin-bottom: 0 !important;
-	}
-	.account-size .row .col-5{
-		flex: 83.33333% !important;
-		max-width: 83.33333% !important;
-		margin-bottom: 1.5rem !important;
-	}
-	.account-size .row .col-10{
-		margin-bottom: 1.5rem !important;
-	}
 
 	/* modal */
 	.modal-body.p-5{
@@ -12404,6 +12407,12 @@ body.sidebar-toggled footer.sticky-footer {
 	.modal-bottom.justify-content-end{
 		justify-content: center !important;
 	}
+
+	/* objeto cita - cards */
+	#lista.column-3{
+		grid-template-columns: repeat(auto-fit, minmax(100%, 1fr)) !important;
+		grid-column-gap: 0 !important;
+	}
 }
 
 /* Tablets */
@@ -12412,8 +12421,6 @@ body.sidebar-toggled footer.sticky-footer {
 		padding-left: 0 !important;
 		padding-right: 0 !important;
 	}
-
-
 	/* SIDEBAR */
 	.sidebar{
 		display: none !important;
@@ -12452,22 +12459,19 @@ body.sidebar-toggled footer.sticky-footer {
 	}
 
 	/* INDEX PACIENTE */
-	
 	.container-index-paciente .row .col-4{
 		max-width: 100% !important;
 	}
-	/* .container-index-paciente .row .col-6{
-		display: none !important;
-	} */
 
 	/* objeto cita - cards */
 	#lista.column-3{
 		grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr)) !important;
 		grid-column-gap: 0 !important;
+		
 	}
 }
 
 /* Desktop */
-@media screen and (min-width: 1024px){
+/* @media screen and (min-width: 1024px){
 
-}
+} */

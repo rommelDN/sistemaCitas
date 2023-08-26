@@ -1,6 +1,6 @@
 <div class="container mt-4 container-index-paciente" xmlns:th="http://www.thymeLeaf.org">
 	<div class="row justify-content-center">
-		<div class="col-4 ">
+		<div class="col-9 col-md-6 col-xl-4">
 			<div class="create-cita rounded-top rounded-4">
 				<form action="/healthylife/paciente/redirect-horario" method="POST" th:object="${cita}">
 					<div class="row mb-4">
@@ -40,7 +40,7 @@
 
 			</div>
 		</div>
-		<div class="col-6  d-flex flex-column ">
+		<div class="col-6 d-flex flex-column ">
 			<img class="img-center" th:src="@{/img/citas.png}" alt="citas">
 			<footer class="sticky-footer bg-white">
 				<div class="container my-auto">
