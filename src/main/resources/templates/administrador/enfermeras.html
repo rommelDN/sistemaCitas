@@ -124,29 +124,32 @@
 
 			</div>
 		</div>
-		<table class="table justify-content-center">
-			<thead>
-				<tr>
-					<th scope="col">#</th>
-					<th scope="col">Apellido</th>
-					<th scope="col">Nombre</th>
-					<th scope="col">DNI</th>
-					<th scope="col">Telefono</th>
-					<th scope="col">Correo</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="ListaUserEfr, rowStat : ${ListaUserEfr}">
-					<th scope="row" th:text="${rowStat.index + 1}"></th>
-					<td th:text="${ListaUserEfr.apellido}"></td>
-					<td th:text="${ListaUserEfr.nombre}"></td>
-					<td th:text="${ListaUserEfr.dni}"></td>
-					<td th:text="${ListaUserEfr.telefono}"></td>
-					<td th:text="${ListaUserEfr.email}"></td>
-				</tr>
 
-			</tbody>
-		</table>
+		<div class="table-responsive">
+			<table class="table justify-content-center">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Apellido</th>
+						<th scope="col">Nombre</th>
+						<th scope="col">DNI</th>
+						<th scope="col">Telefono</th>
+						<th scope="col">Correo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="ListaUserEfr, rowStat : ${ListaUserEfr}">
+						<th scope="row" th:text="${rowStat.index + 1}"></th>
+						<td th:text="${ListaUserEfr.apellido}"></td>
+						<td th:text="${ListaUserEfr.nombre}"></td>
+						<td th:text="${ListaUserEfr.dni}"></td>
+						<td th:text="${ListaUserEfr.telefono}"></td>
+						<td th:text="${ListaUserEfr.email}"></td>
+					</tr>
+	
+				</tbody>
+			</table>
+		</div>
 
 
 

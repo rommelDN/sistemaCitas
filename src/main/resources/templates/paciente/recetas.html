@@ -1,19 +1,19 @@
-<div class="container mt-5 config-fixed"
-	xmlns:th="http://www.thymeLeaf.org">
+<div class="container mt-5" xmlns:th="http://www.thymeLeaf.org">
 
 	<div class="row justify-content-end">
 		<div class="col-auto">
 			<div class="row m-0">
-				<a type="button" id="filter-button" class="col-auto"> <img
-					th:src="@{/img/filter.png}" alt="filter" class="filter-img-size">
+				<a type="button" id="filter-button" class="col-auto"> <img th:src="@{/img/filter.png}" alt="filter"
+						class="filter-img-size">
 				</a>
 				<div class="col-auto filter-column">
-					<form id="filtroFormEspecialidad" th:action="@{/healthylife/paciente/filtrar-receta-especialidad}" method="POST">
-						<select id="filtroSelectEspecialidad" class="form-control filter-election" name="especialidad"  onclick="hiddenOption()">
+					<form id="filtroFormEspecialidad" th:action="@{/healthylife/paciente/filtrar-receta-especialidad}"
+						method="POST">
+						<select id="filtroSelectEspecialidad" class="form-control filter-election" name="especialidad"
+							onclick="hiddenOption()">
 							<option disabled selected hidden>Especialidad</option>
-							<option th:each="especialidad: ${yourSet}"
-											th:value="${especialidad}"
-											th:text="${especialidad}"></option>
+							<option th:each="especialidad: ${yourSet}" th:value="${especialidad}"
+								th:text="${especialidad}"></option>
 						</select>
 						<button type="submit" style="display: none;"></button>
 					</form>
@@ -24,9 +24,8 @@
 		<div class="col-auto">
 			<div class="row m-0">
 				<div class="col-auto">
-					<a type="button" id="filter-button-order"
-						class="input-group-append"> <img th:src="@{/img/order.png}"
-						alt="filter" class="filter-img-size">
+					<a type="button" id="filter-button-order" class="input-group-append"> <img
+							th:src="@{/img/order.png}" alt="filter" class="filter-img-size">
 					</a>
 				</div>
 				<div class="col-auto filter-column-order">
@@ -43,90 +42,106 @@
 			</div>
 		</div>
 	</div>
-	
+
 	<div class="notification show-notification" th:if="${listaRecetas.isEmpty()}" style="background-color: #D89C39;">
-    	<span><strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span></strong> No se encontraron recetas.</span>
+		<span><strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span></strong> No se encontraron
+			recetas.</span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
-  	</div>
-	
-	<div class="column-3 mt-3">
-	
+	</div>
+
+	<div class="column-3 mt-3" id="lista">
+
 		<div th:each="receta : ${listaRecetas}">
-		
-			<div class="cita-content">
-			
+
+			<!-- Objeto de receta -->
+			<div class="cita-content" style="margin: auto;">
+
 				<div class="row m-0 justify-content-between">
 					<div class="col-auto align-item-start">
-						<svg width="18" height="18" viewBox="0 0 20 20" fill="none"
-							xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_617_1635)">
-                			<path d="M1.875 2.5C1.37772 2.5 0.900805 2.69754 0.549175 3.04917C0.197544 3.40081 0 3.87772 0 4.375L0 6.875H7.5C7.66576 6.875 7.82473 6.94085 7.94194 7.05806C8.05915 7.17527 8.125 7.33424 8.125 7.5C8.125 7.81625 8.225 8.305 8.5075 8.6975C8.76625 9.0575 9.20375 9.375 10 9.375C10.7963 9.375 11.2338 9.0575 11.4925 8.6975C11.775 8.305 11.875 7.81625 11.875 7.5C11.875 7.33424 11.9408 7.17527 12.0581 7.05806C12.1753 6.94085 12.3342 6.875 12.5 6.875H20V4.375C20 3.87772 19.8025 3.40081 19.4508 3.04917C19.0992 2.69754 18.6223 2.5 18.125 2.5H1.875Z" fill="#3498DB" />
-                			<path d="M20 8.125H13.0613C12.9716 8.59367 12.7828 9.03776 12.5075 9.4275C12.0162 10.11 11.2037 10.625 10 10.625C8.79625 10.625 7.98375 10.11 7.4925 9.4275C7.21723 9.03774 7.02843 8.59366 6.93875 8.125H0V15.625C0 16.1223 0.197544 16.5992 0.549175 16.9508C0.900805 17.3025 1.37772 17.5 1.875 17.5H18.125C18.6223 17.5 19.0992 17.3025 19.4508 16.9508C19.8025 16.5992 20 16.1223 20 15.625V8.125Z" fill="#3498DB" />
-              			</g>
-			              <defs>
-			                <clipPath id="clip0_617_1635">
-			                  <rect width="20" height="20" fill="white" />
-			                </clipPath>
-			              </defs>
-            			</svg>
+						<svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<g clip-path="url(#clip0_617_1635)">
+								<path
+									d="M1.875 2.5C1.37772 2.5 0.900805 2.69754 0.549175 3.04917C0.197544 3.40081 0 3.87772 0 4.375L0 6.875H7.5C7.66576 6.875 7.82473 6.94085 7.94194 7.05806C8.05915 7.17527 8.125 7.33424 8.125 7.5C8.125 7.81625 8.225 8.305 8.5075 8.6975C8.76625 9.0575 9.20375 9.375 10 9.375C10.7963 9.375 11.2338 9.0575 11.4925 8.6975C11.775 8.305 11.875 7.81625 11.875 7.5C11.875 7.33424 11.9408 7.17527 12.0581 7.05806C12.1753 6.94085 12.3342 6.875 12.5 6.875H20V4.375C20 3.87772 19.8025 3.40081 19.4508 3.04917C19.0992 2.69754 18.6223 2.5 18.125 2.5H1.875Z"
+									fill="#3498DB" />
+								<path
+									d="M20 8.125H13.0613C12.9716 8.59367 12.7828 9.03776 12.5075 9.4275C12.0162 10.11 11.2037 10.625 10 10.625C8.79625 10.625 7.98375 10.11 7.4925 9.4275C7.21723 9.03774 7.02843 8.59366 6.93875 8.125H0V15.625C0 16.1223 0.197544 16.5992 0.549175 16.9508C0.900805 17.3025 1.37772 17.5 1.875 17.5H18.125C18.6223 17.5 19.0992 17.3025 19.4508 16.9508C19.8025 16.5992 20 16.1223 20 15.625V8.125Z"
+									fill="#3498DB" />
+							</g>
+							<defs>
+								<clipPath id="clip0_617_1635">
+									<rect width="20" height="20" fill="white" />
+								</clipPath>
+							</defs>
+						</svg>
 					</div>
 					<div class="col-10">
-					
+
 						<div class="row mb-3" th:with="prevCitaId=${null}">
-							<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
+							<div class="col-auto" th:each="cita : ${listaCitas}"
+								th:if="${cita.id} == ${receta.id_cita.id}">
 								<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-									<p class="tx-small tx-bold" style="margin-top: 2px !important;" th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
+									<p class="tx-small tx-bold" style="margin-top: 2px !important;"
+										th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
 									<span th:with="prevCitaId=${cita.id}"></span>
 								</div>
 							</div>
 						</div>
-					
-						
+
+
 						<div class="row mb-2">
 							<div class="col-12">
 								<p class="fw-bold text-secondary tx-medium">Doctor:</p>
 							</div>
 							<div th:with="prevCitaId=${null}">
-								<div class="col-12" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
-									
+								<div class="col-12" th:each="cita : ${listaCitas}"
+									th:if="${cita.id} == ${receta.id_cita.id}">
+
 									<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-											<div th:with="prevDoctorId=${null}">
-												<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor.id}">
-													<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
-														<p class="tx-black tx-medium" style="margin-top: 2px !important;" th:text="${doctor.nombre + ' ' + doctor.apellido}"></p>
-														<span th:with="prevDoctorId=${doctor.id}"></span>
-													</div>
+										<div th:with="prevDoctorId=${null}">
+											<div th:each="doctor : ${doctores}"
+												th:if="${doctor.id} == ${cita.id_doctor.id}">
+												<div
+													th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
+													<p class="tx-black tx-medium" style="margin-top: 2px !important;"
+														th:text="${doctor.nombre + ' ' + doctor.apellido}"></p>
+													<span th:with="prevDoctorId=${doctor.id}"></span>
 												</div>
 											</div>
+										</div>
 										<span th:with="prevCitaId=${cita.id}"></span>
 									</div>
 								</div>
 							</div>
-							
+
 						</div>
-						
+
 						<div class="row mb-2">
 							<div class="col-auto">
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
 							<div th:with="prevCitaId=${null}">
-								<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
-									
+								<div class="col-auto" th:each="cita : ${listaCitas}"
+									th:if="${cita.id} == ${receta.id_cita.id}">
+
 									<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-											<div th:with="prevDoctorId=${null}">
-												<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor.id}">
-													<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
-														<p class="tx-black tx-medium" style="margin-top: 2px !important;" th:text="${doctor.especialidad}"></p>
-														<span th:with="prevDoctorId=${doctor.id}"></span>
-													</div>
+										<div th:with="prevDoctorId=${null}">
+											<div th:each="doctor : ${doctores}"
+												th:if="${doctor.id} == ${cita.id_doctor.id}">
+												<div
+													th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
+													<p class="tx-black tx-medium" style="margin-top: 2px !important;"
+														th:text="${doctor.especialidad}"></p>
+													<span th:with="prevDoctorId=${doctor.id}"></span>
 												</div>
 											</div>
+										</div>
 										<span th:with="prevCitaId=${cita.id}"></span>
 									</div>
 								</div>
 							</div>
-							
+
 						</div>
-					
+
 						<div class="row mb-2">
 							<div class="col-12">
 								<p class="fw-bold text-secondary tx-medium">Diagnostico:</p>
@@ -137,11 +152,12 @@
 						</div>
 						<div class="row justify-content-end mt-3">
 							<a href="" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1"
-								data-bs-toggle="modal"
-								th:attr="data-bs-target='&#35;staticBackdrop' + ${receta.id}">
-								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" class="bi bi-eye-fill" viewBox="0 0 16 16">
-									<path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z"/>
-									<path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/>
+								data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop' + ${receta.id}">
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white"
+									class="bi bi-eye-fill" viewBox="0 0 16 16">
+									<path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
+									<path
+										d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8zm8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
 								</svg>
 								<p class="ml-3">Ver mas</p>
 							</a>
@@ -151,25 +167,21 @@
 			</div>
 
 			<!-- Modal recetas -->
-			<div class="modal fade" th:attr="id='staticBackdrop' + ${receta.id}"
-				data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-				aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${receta.id}" data-bs-backdrop="static"
+				data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog">
 
 					<div class="modal-content p-3">
 
-						<div class="row justify-content-end"
-							style="padding-right: 0.6rem; padding-top: 0.5rem;">
+						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
 							<div class="col-auto">
-								<button type="button" class="btn-close" data-bs-dismiss="modal"
-									aria-label="Close"
+								<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
 									style="width: 2rem; height: 2rem; background: none; border: none;">
-									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-										fill="currentColor" class="bi bi-x-lg"
-										style="font-size: 1.5rem" viewBox="0 0 16 16">
-                    				<path
+									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+										class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+										<path
 											d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-                  					</svg>
+									</svg>
 								</button>
 							</div>
 						</div>
@@ -180,20 +192,20 @@
 									<div class="col-auto">
 										<svg width="30" height="30" viewBox="0 0 20 20" fill="none"
 											xmlns="http://www.w3.org/2000/svg">
-                      						<g clip-path="url(#clip0_617_1635)">
-                        					<path
-												d="M1.875 2.5C1.37772 2.5 0.900805 2.69754 0.549175 3.04917C0.197544 3.40081 0 3.87772 0 4.375L0 6.875H7.5C7.66576 6.875 7.82473 6.94085 7.94194 7.05806C8.05915 7.17527 8.125 7.33424 8.125 7.5C8.125 7.81625 8.225 8.305 8.5075 8.6975C8.76625 9.0575 9.20375 9.375 10 9.375C10.7963 9.375 11.2338 9.0575 11.4925 8.6975C11.775 8.305 11.875 7.81625 11.875 7.5C11.875 7.33424 11.9408 7.17527 12.0581 7.05806C12.1753 6.94085 12.3342 6.875 12.5 6.875H20V4.375C20 3.87772 19.8025 3.40081 19.4508 3.04917C19.0992 2.69754 18.6223 2.5 18.125 2.5H1.875Z"
-												fill="#3498DB" />
-                        					<path
-												d="M20 8.125H13.0613C12.9716 8.59367 12.7828 9.03776 12.5075 9.4275C12.0162 10.11 11.2037 10.625 10 10.625C8.79625 10.625 7.98375 10.11 7.4925 9.4275C7.21723 9.03774 7.02843 8.59366 6.93875 8.125H0V15.625C0 16.1223 0.197544 16.5992 0.549175 16.9508C0.900805 17.3025 1.37772 17.5 1.875 17.5H18.125C18.6223 17.5 19.0992 17.3025 19.4508 16.9508C19.8025 16.5992 20 16.1223 20 15.625V8.125Z"
-												fill="#3498DB" />
-							                      </g>
-							                      <defs>
-							                        <clipPath id="clip0_617_1635">
-							                          <rect width="20" height="20" fill="white" />
-							                        </clipPath>
-							                      </defs>
-							                    </svg>
+											<g clip-path="url(#clip0_617_1635)">
+												<path
+													d="M1.875 2.5C1.37772 2.5 0.900805 2.69754 0.549175 3.04917C0.197544 3.40081 0 3.87772 0 4.375L0 6.875H7.5C7.66576 6.875 7.82473 6.94085 7.94194 7.05806C8.05915 7.17527 8.125 7.33424 8.125 7.5C8.125 7.81625 8.225 8.305 8.5075 8.6975C8.76625 9.0575 9.20375 9.375 10 9.375C10.7963 9.375 11.2338 9.0575 11.4925 8.6975C11.775 8.305 11.875 7.81625 11.875 7.5C11.875 7.33424 11.9408 7.17527 12.0581 7.05806C12.1753 6.94085 12.3342 6.875 12.5 6.875H20V4.375C20 3.87772 19.8025 3.40081 19.4508 3.04917C19.0992 2.69754 18.6223 2.5 18.125 2.5H1.875Z"
+													fill="#3498DB" />
+												<path
+													d="M20 8.125H13.0613C12.9716 8.59367 12.7828 9.03776 12.5075 9.4275C12.0162 10.11 11.2037 10.625 10 10.625C8.79625 10.625 7.98375 10.11 7.4925 9.4275C7.21723 9.03774 7.02843 8.59366 6.93875 8.125H0V15.625C0 16.1223 0.197544 16.5992 0.549175 16.9508C0.900805 17.3025 1.37772 17.5 1.875 17.5H18.125C18.6223 17.5 19.0992 17.3025 19.4508 16.9508C19.8025 16.5992 20 16.1223 20 15.625V8.125Z"
+													fill="#3498DB" />
+											</g>
+											<defs>
+												<clipPath id="clip0_617_1635">
+													<rect width="20" height="20" fill="white" />
+												</clipPath>
+											</defs>
+										</svg>
 									</div>
 								</div>
 								<div class="row mb-2">
@@ -201,22 +213,27 @@
 										<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 									</div>
 									<div th:with="prevCitaId=${null}">
-										<div class="col-auto" th:each="cita : ${listaCitas}" th:if="${cita.id} == ${receta.id_cita.id}">
-											
+										<div class="col-auto" th:each="cita : ${listaCitas}"
+											th:if="${cita.id} == ${receta.id_cita.id}">
+
 											<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-													<div th:with="prevDoctorId=${null}">
-														<div th:each="doctor : ${doctores}" th:if="${doctor.id} == ${cita.id_doctor.id}">
-															<div th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
-																<p class="tx-black tx-medium" style="margin-top: 2px !important;" th:text="${doctor.especialidad}"></p>
-																<span th:with="prevDoctorId=${doctor.id}"></span>
-															</div>
+												<div th:with="prevDoctorId=${null}">
+													<div th:each="doctor : ${doctores}"
+														th:if="${doctor.id} == ${cita.id_doctor.id}">
+														<div
+															th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
+															<p class="tx-black tx-medium"
+																style="margin-top: 2px !important;"
+																th:text="${doctor.especialidad}"></p>
+															<span th:with="prevDoctorId=${doctor.id}"></span>
 														</div>
 													</div>
+												</div>
 												<span th:with="prevCitaId=${cita.id}"></span>
 											</div>
 										</div>
 									</div>
-							
+
 								</div>
 								<div class="row mb-2">
 									<div class="col-auto">
@@ -225,8 +242,8 @@
 								</div>
 								<div class="row mb-2">
 									<div class="col-12">
-										<textarea class="form-control" name="indicaciones" id=""
-											cols="30" rows="4" disabled th:text="${receta.indicaciones}"></textarea>
+										<textarea class="form-control" name="indicaciones" id="" cols="30" rows="4"
+											disabled th:text="${receta.indicaciones}"></textarea>
 									</div>
 								</div>
 								<div class="row mb-2">
@@ -236,8 +253,8 @@
 								</div>
 								<div class="row mb-2">
 									<div class="col-12">
-										<textarea class="form-control" name="indicaciones" cols="30"
-											rows="4" disabled th:text="${receta.recomendacion}"></textarea>
+										<textarea class="form-control" name="indicaciones" cols="30" rows="4" disabled
+											th:text="${receta.recomendacion}"></textarea>
 									</div>
 								</div>
 							</div>
@@ -248,21 +265,19 @@
 			</div>
 		</div>
 
-
-		<div></div>
 	</div>
 
 	<!-- Script -->
 	<script th:src="@{/js/filter.js}"></script>
 
 	<script>
-	  document.getElementById("filtroSelectEspecialidad").addEventListener("change", function() {
-	    document.getElementById("filtroFormEspecialidad").submit();
-	  });
+		document.getElementById("filtroSelectEspecialidad").addEventListener("change", function () {
+			document.getElementById("filtroFormEspecialidad").submit();
+		});
 	</script>
 	<script>
-	  document.getElementById("filtroSelectOrden").addEventListener("change", function() {
-	    document.getElementById("filtroFormOrden").submit();
-	  });
+		document.getElementById("filtroSelectOrden").addEventListener("change", function () {
+			document.getElementById("filtroFormOrden").submit();
+		});
 	</script>
 </div>

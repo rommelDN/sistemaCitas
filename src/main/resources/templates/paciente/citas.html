@@ -89,7 +89,7 @@
 		<div th:if="${listaCitas}" th:each="cita : ${listaCitas}">
 
 			<!-- Objeto de cita -->
-			<div class="cita-content" style="margin: auto;">
+			<div class="cita-content">
 
 				<div class="row m-0 justify-content-between">
 					<div class="col-auto align-item-start">
@@ -311,7 +311,7 @@
 								</div>
 							</div>
 						</div>
-						<div class="row justify-content-end">
+						<div class="row modal-bottom justify-content-end">
 							<div class="col-auto">
 								<form method="POST" action="/healthylife/paciente/eliminar-cita">
 									<input type="hidden" name="citaId" th:value="${cita.id}" />

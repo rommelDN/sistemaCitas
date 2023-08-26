@@ -41,10 +41,10 @@
 		</div>
 	</div>
 
-	<div class="column-3 mt-3">
+	<div class="column-3 mt-3" id="lista">
 
 		<!-- (citas) -->
-		<div th:each="cita : ${listarCitas}" th:if="${cita.triaje}">
+		<div th:each="cita : ${listarCitas}" th:if="${cita.triaje}" >
 
 			<!-- Objeto de cita -->
 			<div class="cita-content">

@@ -12283,12 +12283,24 @@ body.sidebar-toggled footer.sticky-footer {
 	height: 100% !important;
 }
 
+.sidebar-links{
+	flex-direction: column !important;
+}
+
+.table-responsive{
+	overflow: auto;
+}
+
+#create-cita-doctor-info{
+	height: 83.2vh;
+} 
+
+/* Smartphone */
 @media screen and (max-width: 767px) {
 	.container{
 		padding-left: 0 !important;
 		padding-right: 0 !important;
 	}
-
 
 	/* SIDEBAR */
 	.sidebar{
@@ -12338,8 +12350,128 @@ body.sidebar-toggled footer.sticky-footer {
 
 	/* objeto cita - cards */
 	#lista.column-3{
-		grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr)) !important;
+		grid-template-columns: repeat(auto-fit, minmax(50%, 1fr)) !important;
 		grid-column-gap: 0 !important;
 	}
 
+	
+
+	/* CREATE CITA*/
+	#create-cita-doctor-info{
+		height: auto;
+	} 
+	#create-cita-doctor-info.create-cita{
+		padding: 1rem !important;
+		border-radius: 7px !important;
+	}
+	#create-cita-doctor-info.create-cita h2{
+		font-size: 14px !important;
+	}
+
+	
 }
+
+@media screen and (max-width: 480px) {
+    /* Estilos para celulares pequeños */
+
+	/* top section user*/
+    .name-user p{
+        display: none !important;
+    }
+	.name-user.ml-4{
+		margin-left: 0 !important;
+	}
+	.title-section{
+		border-right: 0 !important;
+	}
+	.title-section h2{
+		font-size: 17px !important;
+	}
+
+
+	/* modal */
+	.modal-body.p-5{
+		padding: 1rem 0 !important;
+	}
+	.modal-body .row{
+		flex-direction: column !important;
+	}
+	.modal-body .row .col-auto{
+		display: flex !important;
+		justify-content: center !important;
+		align-items: center !important;
+	}
+	.modal-body .row .col{
+		padding: 1rem !important;
+	}
+	.modal-bottom.justify-content-end{
+		justify-content: center !important;
+	}
+
+	/* objeto cita - cards */
+	#lista.column-3{
+		grid-template-columns: repeat(auto-fit, minmax(100%, 1fr)) !important;
+		grid-column-gap: 0 !important;
+	}
+}
+
+/* Tablets */
+@media screen and (min-width: 767px) and (max-width: 1023px) {
+	.container{
+		padding-left: 0 !important;
+		padding-right: 0 !important;
+	}
+	/* SIDEBAR */
+	.sidebar{
+		display: none !important;
+	}
+	.sidebar.visible{
+		display: flex !important;
+		flex-direction: column !important;
+	}
+	.sidebar .sidebar-brand p{
+		font-size: 14px !important;
+	}
+
+	/* ICONOS MENU*/
+	.close-menu{
+		display: block !important;
+	}
+	.open-menu{
+		padding: 1rem !important;
+		display: block !important;
+	}
+
+	/* SECTION USER*/
+	.container-section-user .justify-content-end{
+		justify-content: space-between !important;
+	}
+
+	/* WRAPPER */
+
+	#wrapper #content-wrapper {
+		margin-left: 0 !important;
+	}
+	#wrapper #content-wrapper.filtro{
+		background-color: rgba(0, 0, 0, 0.2);
+		filter: blur(1px) !important; 
+		z-index: -1 !important;
+	}
+
+	/* INDEX PACIENTE */
+	.container-index-paciente .row .col-4{
+		max-width: 100% !important;
+	}
+
+	/* objeto cita - cards */
+	#lista.column-3{
+		grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr)) !important;
+		grid-column-gap: 0 !important;
+		
+	}
+}
+
+/* Desktop */
+/* @media screen and (min-width: 1024px){
+
+} */
