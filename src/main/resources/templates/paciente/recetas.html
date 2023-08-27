@@ -51,7 +51,7 @@
 
 	<div class="column-3 mt-3" id="lista">
 
-		<div th:each="receta : ${listaRecetas}">
+		<div th:each="receta : ${RecetaPage}">
 
 			<!-- Objeto de receta -->
 			<div class="cita-content" style="margin: auto;">
@@ -89,55 +89,20 @@
 
 
 						<div class="row mb-2">
-							<div class="col-12">
+							<div class="col-auto">
 								<p class="fw-bold text-secondary tx-medium">Doctor:</p>
 							</div>
-							<div th:with="prevCitaId=${null}">
-								<div class="col-12" th:each="cita : ${listaCitas}"
-									th:if="${cita.id} == ${receta.id_cita.id}">
-
-									<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-										<div th:with="prevDoctorId=${null}">
-											<div th:each="doctor : ${doctores}"
-												th:if="${doctor.id} == ${cita.id_doctor.id}">
-												<div
-													th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
-													<p class="tx-black tx-medium" style="margin-top: 2px !important;"
-														th:text="${doctor.nombre + ' ' + doctor.apellido}"></p>
-													<span th:with="prevDoctorId=${doctor.id}"></span>
-												</div>
-											</div>
-										</div>
-										<span th:with="prevCitaId=${cita.id}"></span>
-									</div>
-								</div>
+							<div class="col-auto">
+								<p style="margin-top: 2px !important;" class="tx-black tx-medium" th:text="${receta.id_cita.id_doctor.nombre + ' ' + receta.id_cita.id_doctor.apellido}"></p>
 							</div>
-
 						</div>
 
 						<div class="row mb-2">
-							<div class="col-auto">
+							<div class="col-12">
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
-							<div th:with="prevCitaId=${null}">
-								<div class="col-auto" th:each="cita : ${listaCitas}"
-									th:if="${cita.id} == ${receta.id_cita.id}">
-
-									<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-										<div th:with="prevDoctorId=${null}">
-											<div th:each="doctor : ${doctores}"
-												th:if="${doctor.id} == ${cita.id_doctor.id}">
-												<div
-													th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
-													<p class="tx-black tx-medium" style="margin-top: 2px !important;"
-														th:text="${doctor.especialidad}"></p>
-													<span th:with="prevDoctorId=${doctor.id}"></span>
-												</div>
-											</div>
-										</div>
-										<span th:with="prevCitaId=${cita.id}"></span>
-									</div>
-								</div>
+							<div class="col-12">
+								<p style="margin-top: 2px !important;" class="tx-black tx-medium" th:text="${receta.id_cita.id_doctor.especialidad}"></p>
 							</div>
 
 						</div>
@@ -266,6 +231,13 @@
 		</div>
 
 	</div>
+	<nav aria-label="Page navigation example" th:if="${RecetaPage.totalPages > 1}" class="py-4">
+		 <ul class="pagination justify-content-center">
+		      <li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, RecetaPage.totalPages - 1)}">
+		      	<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+		      </li>
+		</ul>
+    </nav>
 
 	<!-- Script -->
 	<script th:src="@{/js/filter.js}"></script>

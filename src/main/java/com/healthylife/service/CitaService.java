@@ -3,6 +3,9 @@ package com.healthylife.service;
 import java.util.Date;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.healthylife.model.Cita;
 
 public interface CitaService {
@@ -18,4 +21,6 @@ public interface CitaService {
 	
 	public List<Cita>searchCita(String searchTerm);
 	public List<Cita>searchCitaFech(Date searchDate);
+	
+	public Page<Cita> ListarByIdPaciente(Integer id, Pageable pageable);
 }

@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.healthylife.model.Cita;
@@ -97,6 +99,11 @@ public class CitaServiceImpl implements CitaService{
 	@Override
 	public List<Cita> searchCitaFech(Date searchDate) {
 		return citaRepository.searchCitaDate(searchDate);
+	}
+
+	@Override
+	public Page<Cita> ListarByIdPaciente(Integer id_paciente, Pageable pageable) {
+		return citaRepository.findByIdPaciente(id_paciente, pageable);
 	}
 
 	

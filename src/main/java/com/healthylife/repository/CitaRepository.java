@@ -3,13 +3,14 @@ package com.healthylife.repository;
 import java.util.Date;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.healthylife.model.Cita;
-import com.healthylife.model.Users;
 
 @Repository
 public interface CitaRepository  extends JpaRepository<Cita, Integer>{
@@ -34,5 +35,8 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 			"c.fecha_cita_creada =:searchDate OR "+
 			"c.fecha_de_cita =:searchDate ")
 	List<Cita>searchCitaDate(@Param("searchDate")Date searchDate);
+
+	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente")
+	Page<Cita> findByIdPaciente(Integer id_paciente, Pageable pageable);
 
 }

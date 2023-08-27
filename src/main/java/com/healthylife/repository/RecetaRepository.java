@@ -2,6 +2,8 @@ package com.healthylife.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -18,6 +20,8 @@ public interface RecetaRepository  extends JpaRepository<Receta, Integer> {
 	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente")
 	List<Receta> findByPacienteId(@Param("id_paciente")Integer id_paciente);
 	
-	
+	/* Page Receta */
+	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente")
+	Page<Receta> findAllByIdPaciente(Integer id_paciente, Pageable pageable);
 
 }

@@ -18,6 +18,9 @@ import java.util.Optional;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -231,7 +234,9 @@ public class PacienteControlador {
 	@GetMapping("/paciente/citas")
 	public String citas(Model model, HttpServletRequest request, Authentication authentication,
 		@RequestParam(required = false) String create_success,
-		@RequestParam(required = false) String delete_success) {
+		@RequestParam(required = false) String delete_success,
+		@RequestParam(name = "page", defaultValue = "0") int page,
+        @RequestParam(name = "size", defaultValue = "6") int size) {
 
 		if (create_success != null) {
 			model.addAttribute("showNotificationSuccess", true);
@@ -250,19 +255,18 @@ public class PacienteControlador {
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 
 		// Listar citas por ID
+		Pageable pageable = PageRequest.of(page, size); 
+		Page<Cita> citaPage = citaService.ListarByIdPaciente(user.getId(), pageable);
+		model.addAttribute("citaPage", citaPage);
+		
+		/* lista para modal de recetas */
 		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
-		listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
-
-		// Obtener lista de doctores por ID
-		Set<Integer> doctorIds = userService.espCita(listaCitas);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-
+		//listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
 		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
+		
 		model.addAttribute("listaRecetas", listaRecetas);
 		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("yourSet", yourSet);
+		//model.addAttribute("yourSet", yourSet);
 
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mis citas");
@@ -275,7 +279,9 @@ public class PacienteControlador {
 	}
 
 	@GetMapping("/paciente/recetas")
-	public String recetas(Receta receta, Model model, HttpServletRequest request, Authentication authentication) {
+	public String recetas(Receta receta, Model model, HttpServletRequest request, Authentication authentication,
+			@RequestParam(name = "page", defaultValue = "0") int page,
+	        @RequestParam(name = "size", defaultValue = "6") int size) {
 		String currentUrl = request.getRequestURI();
 		Users user = userService.getUserByEmail(authentication.getName());
 		String apellidoUser = user.getApellido();
@@ -283,6 +289,12 @@ public class PacienteControlador {
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 
 		//lista recetas
+		/* Page */
+		Pageable pageable = PageRequest.of(page, size);
+		Page<Receta> RecetaPage = recetaService.ListarByIdPaciente(user.getId(), pageable);
+		model.addAttribute("RecetaPage", RecetaPage);
+		
+		
 		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
 		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
 		List<Users> doctores = userService.ListarUserDoc();

@@ -79,14 +79,14 @@
 				</div>
 			</div>
 		</div>-->
-	<div class="notification show-notification" th:if="${listaCitas.isEmpty()}" style="background-color: #D89C39;">
+	<div class="notification show-notification" th:if="${citaPage.isEmpty()}" style="background-color: #D89C39;">
     	<span><strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span></strong> No se encontraron citas.</span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
   	</div>
 
 	<div class="column-3 mt-3" id="lista">
 
-		<div th:if="${listaCitas}" th:each="cita : ${listaCitas}">
+		<div th:if="${citaPage}" th:each="cita : ${citaPage}">
 
 			<!-- Objeto de cita -->
 			<div class="cita-content">
@@ -110,14 +110,8 @@
 							<div class="col-auto">
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
-							<div class="col-auto" th:with="prevDoctorId=${null}">
-								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									th:if="${doctor.id} == ${cita.id_doctor.id}">
-									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
-										<span th:text="${doctor.especialidad}"></span>
-										<span th:with="prevDoctorId=${doctor.id}"></span>
-									</span>
-								</p>
+							<div class="col-auto">
+								<p class="tx-black tx-medium" th:text="${cita.id_doctor.especialidad}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -127,13 +121,7 @@
 						</div>
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevDoctorId=${null}">
-								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									 th:if="${doctor.id} == ${cita.id_doctor.id}">
-									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
-										<span th:text="${doctor.nombre + ' ' + doctor.apellido}"></span>
-										<span th:with="prevDoctorId=${doctor.id}"></span>
-									</span>
-								</p>
+								<p class="tx-black tx-medium" th:text="${cita.id_doctor.nombre + ' ' +  cita.id_doctor.apellido}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -191,7 +179,7 @@
 
 			</div>
 			
-			<!-- Modal recetas -->
+			<!-- Modal recetas-->
 			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id}"
 				data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
 				aria-labelledby="staticBackdropLabel" aria-hidden="true">
@@ -239,6 +227,8 @@
 								</div>
 								
 								
+								
+								
 								<div class="row mb-2" th:with="prevRecetaId=${null}">			
 									<div class="col-12" th:each="receta : ${listaRecetas}"
 										th:if="${cita.id} == ${receta.id_cita.id}">
@@ -250,6 +240,8 @@
 														<p class="fw-bold text-secondary tx-medium">Diagnostico:</p>
 													</div>
 												</div>
+											
+												
 												<input class="form-control" name="Diagnostico" id=""
 												cols="30" rows="4" disabled th:value="${receta.diagnostico}" style="resize: none;"></input>
 											</div>
@@ -281,7 +273,7 @@
 					</div>
 
 				</div>
-			</div>
+			</div> 
 
 			<!-- Modal delete -->
 			<div class="modal fade" th:attr="id='staticBackdropDelete' + ${cita.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
@@ -329,6 +321,16 @@
 		</div>
 
 	</div>
+	
+	
+    
+    <nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+	     <ul class="pagination justify-content-center">
+	         <li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}">
+	             <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+	         </li>
+	     </ul>
+    </nav>
 	
 	<!-- Alerta -->
 	<div class="notification notification-left-21 show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
