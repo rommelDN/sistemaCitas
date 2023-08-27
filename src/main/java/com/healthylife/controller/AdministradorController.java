@@ -2,6 +2,7 @@ package com.healthylife.controller;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.HttpClientErrorException;
 
+import com.healthylife.model.Cita;
 import com.healthylife.model.Horarios;
 import com.healthylife.model.TipoUser;
 import com.healthylife.model.Users;
@@ -152,7 +154,96 @@ public class AdministradorController {
 		model.addAttribute("content", "administrador/doctores.html");
 		return "layout";
 	}
+	
+	@GetMapping("/administrador/pacientes")
+	public String pacienite(Model model, HttpServletRequest request, Authentication authentication) {
 
+		Users user = userService.getUserByEmail(authentication.getName());
+		String apellidoUser = user.getApellido();
+		String nombreUser = user.getNombre();
+		String nombreUsuario = nombreUser + " " + apellidoUser;
+
+		List<Users> listaUsers = userService.ListarUserPac();
+		
+
+		String currentUrl = request.getRequestURI();
+		model.addAttribute("listaUsers", listaUsers);
+		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("title", "Administrador");
+		model.addAttribute("subtitle", "Pacientes");
+		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("sidebar", "administrador/sidebar.html");
+		model.addAttribute("content", "administrador/pacientes.html");
+		return "layout";
+	}
+	
+	@GetMapping("/administrador/searchpac")
+	public String searchUsersP(@RequestParam("searchPac") String searchTerm, Model model,
+			Authentication authentication) {
+		Users user = userService.getUserByEmail(authentication.getName());
+		String apellidoUser = user.getApellido();
+		String nombreUser = user.getNombre();
+		String nombreUsuario = nombreUser + " " + apellidoUser;
+
+		List<Users> listaUsers = userService.serchUsersPac(searchTerm);
+		if (listaUsers.isEmpty()) {
+			return "redirect:/healthylife/administrador/pacientes";
+		} else {
+			model.addAttribute("listaUsers", listaUsers);
+		}
+
+		model.addAttribute("subtitle", "Doctores");
+		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("sidebar", "administrador/sidebar.html");
+		model.addAttribute("content", "administrador/pacientes.html");
+		return "layout";
+	}
+	@GetMapping("/administrador/citas")
+	public String listCita(Model model, HttpServletRequest request, Authentication authentication) {
+
+		Users user = userService.getUserByEmail(authentication.getName());
+		String apellidoUser = user.getApellido();
+		String nombreUser = user.getNombre();
+		String nombreUsuario = nombreUser + " " + apellidoUser;
+
+		List<Cita> listaUsers = citaService.ListarAllCita();
+		
+		String currentUrl = request.getRequestURI();
+		model.addAttribute("listaUsers", listaUsers);
+		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("title", "Administrador");
+		model.addAttribute("subtitle", "His.Citas");
+		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("sidebar", "administrador/sidebar.html");
+		model.addAttribute("content", "administrador/hisCitas.html");
+		return "layout";
+	}
+
+	@GetMapping("/administrador/searchcita")
+	public String searchCita(@RequestParam("searchCita") String searchTerm, Model model,
+			Authentication authentication) {
+		Users user = userService.getUserByEmail(authentication.getName());
+		String apellidoUser = user.getApellido();
+		String nombreUser = user.getNombre();
+		String nombreUsuario = nombreUser + " " + apellidoUser;
+
+		List<Cita> listasUser = citaService.searchCita(searchTerm);
+		if (listasUser.isEmpty()) {
+			return "redirect:/healthylife/administrador/citas";
+		} else {
+			model.addAttribute("listaUsers", listasUser);
+		}
+
+		model.addAttribute("subtitle", "His.Citas");
+		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("sidebar", "administrador/sidebar.html");
+		model.addAttribute("content", "administrador/hisCitas.html");
+		return "layout";
+	}
+	
+	
+	
+	
 	@GetMapping("/administrador/search")
 	public String searchUsersD(@RequestParam("searchDoc") String searchTerm, Model model,
 			Authentication authentication) {
@@ -251,6 +342,7 @@ public class AdministradorController {
 		return "layout";
 	}
 	
+	
 
 	@PreAuthorize("isAnonymous()")
 	@GetMapping("/administrador/registrar")
@@ -337,6 +429,7 @@ public class AdministradorController {
 			newUser.setDireccion(direccion);
 			newUser.setEspecialidad(especialidad);
 			newUser.setTelefono(telefono);
+			newUser.setFecha_registro(new Date());
 			newUser.setPassword(encryptedPassword);
 			newUser.setId_tipouser(tipoUser);
 
@@ -489,6 +582,7 @@ public class AdministradorController {
 			newUser.setEmail(email);
 			newUser.setDireccion(direccion);
 			newUser.setTelefono(telefono);
+			newUser.setFecha_registro(new Date());
 			newUser.setPassword(encryptedPassword);
 			newUser.setId_tipouser(tipoUser);
 

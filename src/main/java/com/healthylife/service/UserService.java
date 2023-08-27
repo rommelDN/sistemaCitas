@@ -32,4 +32,7 @@ public interface UserService {
 	public List<Users>serchUsersDoc(String searchTerm);
 	
 	public List<Users>serchUsersEfr(String searchTerm);
+	
+	public List<Users>serchUsersPac(String searchTerm);
+	public List<Users> ListarUserPac();
 }

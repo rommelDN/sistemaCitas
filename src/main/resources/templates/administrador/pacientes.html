@@ -1,0 +1,69 @@
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org">
+	<div class="row justify-content-end mt-5">
+
+		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
+			<nav class="navbar bg-body-tertiary">
+				<div class="container-fluid">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchpac}" method="get">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+							name="searchPac">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+
+		</div>
+
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Apellido</th>
+						<th scope="col">Nombre</th>
+						<th scope="col">Especialidad</th>
+						<th scope="col">DNI</th>
+						<th scope="col">Telefono</th>
+						<th scope="col">Correo</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="listaUsers, rowStat : ${listaUsers}">
+						<th scope="row" th:text="${rowStat.index + 1}"></th>
+						<td th:text="${listaUsers.apellido}"></td>
+						<td th:text="${listaUsers.nombre}"></td>
+						<td th:text="${listaUsers.dni}"></td>
+						<td th:text="${listaUsers.telefono}"></td>
+						<td th:text="${listaUsers.email}"></td>
+						<td th:text="${listaUsers.direccion}"></td>
+					</tr>
+
+				</tbody>
+			</table>
+		</div>
+
+
+	</div>
+
+	<!-- Alerta -->
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationSuccess}" style="background-color: #36d300;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+
+</div>

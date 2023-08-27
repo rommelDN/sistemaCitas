@@ -116,7 +116,7 @@
                     </div>
                     <div class="col">
                       <div style="padding: 0 0 0 3rem;">
-                        <span class="fs-3">¿Desea crear la cita para el <strong th:text="${citaDateTimeString} + ' a las ' + ${horario.horario_entrada}"></strong> ?</span>
+                        <span class="fs-3">¿Desea crear la cita para el <strong th:text="${horario.dia} + ' a las ' + ${horario.horario_entrada}"></strong> ?</span>
                       </div>
                     </div>
                   </div>
@@ -127,7 +127,7 @@
                       <input type="hidden" class="form-control shadow-form" name="id_paciente" th:value="${idPaciente}">
                       <input type="hidden" class="form-control shadow-form" name="id_doctor" th:value="${doctor.id}">
                       <input type="hidden" class="form-control shadow-form" name="especialidad" th:value="${doctor.especialidad}">
-                      <input type="hidden" class="form-control shadow-form" name="date_cita" th:with="fechaCita=${citaDateTimeString} + ' ' + ${horario.horario_entrada}" th:value="${fechaCita}">
+                      <input type="hidden" class="form-control shadow-form" name="date_cita" th:with="fechaCita=${horario.dia} + ' ' + ${horario.horario_entrada}" th:value="${fechaCita}">
                       <button type="submit" class="btn btn-sm btn-warning">
                         <p>Confirmar</p>
                       </button>

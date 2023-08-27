@@ -1,5 +1,6 @@
 package com.healthylife.service;
 
+import java.util.Date;
 import java.util.List;
 
 import com.healthylife.model.Cita;
@@ -14,4 +15,7 @@ public interface CitaService {
 	public List<Cita> CitasByEspecialidadAndPaciente(String especialidad, Integer id_paciente);
 	public void delete(Integer citaId);
 	public Cita FindCitaById(Integer id_cita);
+	
+	public List<Cita>searchCita(String searchTerm);
+	public List<Cita>searchCitaFech(Date searchDate);
 }

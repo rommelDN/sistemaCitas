@@ -1,7 +1,10 @@
 package com.healthylife.model;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -49,6 +52,9 @@ public class Users {
 	@Column(name = "especialidad",nullable = true,length = 200)
     private String especialidad;
 	
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	private  Date fecha_registro ;
+	
 	@OneToMany(mappedBy = "id_user")
 	private List<Triaje> trijaes;
 	
@@ -59,10 +65,10 @@ public class Users {
 	public Users() {
 	}
 
-	
-	
+
 	public Users(Integer id, TipoUser id_tipouser, String nombre, String apellido, Integer dni, String email,
-			String direccion, Integer telefono, String password, String especialidad) {
+			String direccion, Integer telefono, String password, String especialidad, Date fecha_registro,
+			List<Triaje> trijaes, List<Cita> citas) {
 		super();
 		this.id = id;
 		this.id_tipouser = id_tipouser;
@@ -74,8 +80,10 @@ public class Users {
 		this.telefono = telefono;
 		this.password = password;
 		this.especialidad = especialidad;
+		this.fecha_registro = fecha_registro;
+		this.trijaes = trijaes;
+		this.citas = citas;
 	}
-
 
 
 	public Integer getId() {
@@ -83,11 +91,9 @@ public class Users {
 	}
 
 
-
 	public void setId(Integer id) {
 		this.id = id;
 	}
-
 
 
 	public TipoUser getId_tipouser() {
@@ -95,11 +101,9 @@ public class Users {
 	}
 
 
-
 	public void setId_tipouser(TipoUser id_tipouser) {
 		this.id_tipouser = id_tipouser;
 	}
-
 
 
 	public String getNombre() {
@@ -107,11 +111,9 @@ public class Users {
 	}
 
 
-
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
-
 
 
 	public String getApellido() {
@@ -119,11 +121,9 @@ public class Users {
 	}
 
 
-
 	public void setApellido(String apellido) {
 		this.apellido = apellido;
 	}
-
 
 
 	public Integer getDni() {
@@ -131,11 +131,9 @@ public class Users {
 	}
 
 
-
 	public void setDni(Integer dni) {
 		this.dni = dni;
 	}
-
 
 
 	public String getEmail() {
@@ -143,11 +141,9 @@ public class Users {
 	}
 
 
-
 	public void setEmail(String email) {
 		this.email = email;
 	}
-
 
 
 	public String getDireccion() {
@@ -155,11 +151,9 @@ public class Users {
 	}
 
 
-
 	public void setDireccion(String direccion) {
 		this.direccion = direccion;
 	}
-
 
 
 	public Integer getTelefono() {
@@ -167,11 +161,9 @@ public class Users {
 	}
 
 
-
 	public void setTelefono(Integer telefono) {
 		this.telefono = telefono;
 	}
-
 
 
 	public String getPassword() {
@@ -179,11 +171,9 @@ public class Users {
 	}
 
 
-
 	public void setPassword(String password) {
 		this.password = password;
 	}
-
 
 
 	public String getEspecialidad() {
@@ -191,10 +181,43 @@ public class Users {
 	}
 
 
-
 	public void setEspecialidad(String especialidad) {
 		this.especialidad = especialidad;
 	}
+
+
+	public Date getFecha_registro() {
+		return fecha_registro;
+	}
+
+
+	public void setFecha_registro(Date fecha_registro) {
+		this.fecha_registro = fecha_registro;
+	}
+
+
+	public List<Triaje> getTrijaes() {
+		return trijaes;
+	}
+
+
+	public void setTrijaes(List<Triaje> trijaes) {
+		this.trijaes = trijaes;
+	}
+
+
+	public List<Cita> getCitas() {
+		return citas;
+	}
+
+
+	public void setCitas(List<Cita> citas) {
+		this.citas = citas;
+	}
+
+	
+	
+	
 
 
 }

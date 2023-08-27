@@ -3,6 +3,7 @@ package com.healthylife.controller;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import org.json.JSONObject;
@@ -173,6 +174,7 @@ public class LoginControlador {
 			newUser.setEmail(email);
 			newUser.setDireccion(direccion);
 			newUser.setTelefono(telefono);
+			newUser.setFecha_registro(new Date());
 			newUser.setPassword(encryptedPassword);
 			newUser.setId_tipouser(tipoUser);
 

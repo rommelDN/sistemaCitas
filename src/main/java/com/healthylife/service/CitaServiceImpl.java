@@ -1,6 +1,7 @@
 package com.healthylife.service;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -88,4 +89,15 @@ public class CitaServiceImpl implements CitaService{
 		return citaOptional.orElse(null);
 	}
 
+	@Override
+	public List<Cita> searchCita(String searchTerm) {
+		return citaRepository.searchCita(searchTerm);
+	}
+
+	@Override
+	public List<Cita> searchCitaFech(Date searchDate) {
+		return citaRepository.searchCitaDate(searchDate);
+	}
+
+	
 }

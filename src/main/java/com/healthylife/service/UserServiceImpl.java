@@ -117,6 +117,16 @@ public class UserServiceImpl implements UserService{
 		return userRepository.searchUsersEfr(searchTerm);
 	}
 
+	@Override
+	public List<Users> serchUsersPac(String searchTerm) {
+		return userRepository.searchUsersPac(searchTerm);
+	}
+
+	@Override
+	public List<Users> ListarUserPac() {
+		return userRepository.findAllPac();
+	}
+
 	
 	
 	

@@ -1,5 +1,6 @@
 package com.healthylife.repository;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -8,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.healthylife.model.Cita;
+import com.healthylife.model.Users;
 
 @Repository
 public interface CitaRepository  extends JpaRepository<Cita, Integer>{
@@ -17,5 +19,20 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 	
 	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor")
 	List<Cita> findAllByIdDoctor(@Param("id_doctor") Integer id_doctor);
+	
+	
+	@Query("SELECT c FROM Cita c WHERE "+
+			"c.id_paciente.nombre LIKE %:searchTerm% OR "+
+			"c.id_paciente.apellido LIKE %:searchTerm% OR "+
+			"c.id_doctor.nombre LIKE %:searchTerm% OR "+
+			"c.id_doctor.apellido LIKE %:searchTerm% OR "+
+			"c.id_doctor.especialidad LIKE %:searchTerm%")
+	List<Cita>searchCita(@Param("searchTerm")String searchTerm);
+	
+	
+	@Query("SELECT c FROM Cita c WHERE "+
+			"c.fecha_cita_creada =:searchDate OR "+
+			"c.fecha_de_cita =:searchDate ")
+	List<Cita>searchCitaDate(@Param("searchDate")Date searchDate);
 
 }

@@ -1,5 +1,6 @@
 package com.healthylife.model.applicationRuner;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.boot.ApplicationArguments;
@@ -50,6 +51,7 @@ public class DataInitializer implements ApplicationRunner {
 			admin.setEmail("Admin#$2E@gmail.com");
 			admin.setNombre("Admin");
 			admin.setPassword(encryptedPassword);
+			admin.setFecha_registro(new Date());
 			admin.setTelefono(232323232);
 			admin.setId_tipouser(tipoUser);
 
