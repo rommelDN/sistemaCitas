@@ -233,9 +233,15 @@
 	</div>
 	<nav aria-label="Page navigation example" th:if="${RecetaPage.totalPages > 1}" class="py-4">
 		 <ul class="pagination justify-content-center">
-		      <li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, RecetaPage.totalPages - 1)}" th:classappend="${pageNumber == RecetaPage.number ? 'active' : ''}">
+		    <li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=0)}">&laquo; Inicio</a>
+			</li>
+			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, RecetaPage.totalPages - 1)}" th:classappend="${pageNumber == RecetaPage.number ? 'active' : ''}">
 		      	<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
-		      </li>
+		    </li>
+			<li class="page-item">
+				<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=${RecetaPage.totalPages - 1})}">Fin &raquo;</a>
+			</li>
 		</ul>
     </nav>
 

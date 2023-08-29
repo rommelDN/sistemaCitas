@@ -335,9 +335,15 @@
 	
 	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
 	     <ul class="pagination justify-content-center">
-	         <li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+	        <li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/asistente(page=0)}">&laquo; Inicio</a>
+			</li>
+			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
 	             <a class="page-link" th:href="@{/healthylife/asistente(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
-	         </li>
+	        </li>
+			<li class="page-item">
+				<a class="page-link" th:href="@{/healthylife/asistente(page=${citaPage.totalPages - 1})}">Fin &raquo;</a>
+			</li>
 	     </ul>
     </nav>
 

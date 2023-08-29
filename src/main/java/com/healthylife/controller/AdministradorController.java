@@ -10,6 +10,7 @@ import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.query.Param;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -135,17 +136,35 @@ public class AdministradorController {
 	}
 
 	@GetMapping("/administrador/doctores")
-	public String doctor(Model model, HttpServletRequest request, Authentication authentication) {
+	public String doctor(Model model, HttpServletRequest request, Authentication authentication,
+			@RequestParam(value = "searchTerm", required = false) String searchTerm,
+			@RequestParam(name = "page", defaultValue = "0") int page,
+	        @RequestParam(name = "size", defaultValue = "10") int size) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		String apellidoUser = user.getApellido();
 		String nombreUser = user.getNombre();
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 
-		List<Users> listaUsers = userService.ListarUserDoc();
+		Pageable pageable = PageRequest.of(page, size);
+		Page<Users> listaUsers;
+		
+		if(searchTerm == null) {
+			
+			listaUsers = userService.PageUserDoc(pageable);
+			model.addAttribute("listaUsers", listaUsers);
+		}else {
+			listaUsers = userService.serchUsersDoc(searchTerm, pageable);
+			model.addAttribute("listaUsers", listaUsers);
+		}
+		
+		model.addAttribute("searchTerm", searchTerm);
+		
+		/* Page<Users> listasUser = userService.serchUsersDoc(searchTerm, pageable); */
+		/* List<Users> listaUsers = userService.ListarUserDoc(); */
 
 		String currentUrl = request.getRequestURI();
-		model.addAttribute("listaUsers", listaUsers);
+		
 		model.addAttribute("nombreUsuario", nombreUsuario);
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Doctores");
@@ -246,13 +265,16 @@ public class AdministradorController {
 	
 	@GetMapping("/administrador/search")
 	public String searchUsersD(@RequestParam("searchDoc") String searchTerm, Model model,
-			Authentication authentication) {
+			Authentication authentication,
+			@RequestParam(name = "page", defaultValue = "0") int page,
+	        @RequestParam(name = "size", defaultValue = "1") int size) {
 		Users user = userService.getUserByEmail(authentication.getName());
 		String apellidoUser = user.getApellido();
 		String nombreUser = user.getNombre();
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 
-		List<Users> listasUser = userService.serchUsersDoc(searchTerm);
+		Pageable pageable = PageRequest.of(page, size); 
+		Page<Users> listasUser = userService.serchUsersDoc(searchTerm, pageable);
 		if (listasUser.isEmpty()) {
 			return "redirect:/healthylife/administrador/doctores";
 		} else {
@@ -263,6 +285,7 @@ public class AdministradorController {
 		model.addAttribute("nombreUsuario", nombreUsuario);
 		model.addAttribute("sidebar", "administrador/sidebar.html");
 		model.addAttribute("content", "administrador/doctores.html");
+		model.addAttribute("searchTerm", searchTerm);
 		return "layout";
 	}
 	

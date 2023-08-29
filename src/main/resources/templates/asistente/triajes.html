@@ -247,8 +247,14 @@
 
 			<nav th:if="${triajePage.totalPages > 1}" aria-label="Page navigation example" class="py-3">
 				<ul class="pagination justify-content-center">
+					<li class="page-item" >
+						<a class="page-link" th:href="@{/healthylife/asistente/triajes/DNI(dni=${dni}, page=0)}">&laquo; Inicio</a>
+					</li>
 					<li class="page-item" th:each="i : ${#numbers.sequence(0, triajePage.totalPages - 1)}" th:classappend="${i == triajePage.number ? 'active' : ''}">
 						<a class="page-link" th:href="@{/healthylife/asistente/triajes/DNI(dni=${dni}, page=${i})}" th:text="${i} + 1"></a>
+					</li>
+					<li class="page-item">
+						<a class="page-link" th:href="@{/healthylife/asistente/triajes/DNI(dni=${dni}, page=${triajePage.totalPages - 1})}">Fin &raquo;</a>
 					</li>
 				</ul>
 			</nav>		
