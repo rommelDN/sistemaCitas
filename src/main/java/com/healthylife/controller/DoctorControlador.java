@@ -2,35 +2,37 @@ package com.healthylife.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import org.json.JSONObject;
+// import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+// import org.springframework.http.HttpEntity;
+// import org.springframework.http.HttpHeaders;
+// import org.springframework.http.HttpMethod;
+// import org.springframework.http.MediaType;
+// import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
+// import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
-import java.util.Date;
-import java.util.HashMap;
+// import java.util.Date;
+// import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+// import java.util.Map;
 import java.util.Set;
 
-import org.springframework.beans.factory.annotation.Autowired;
+// import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.BindingResult;
+// import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
 
 import com.healthylife.model.Cita;
 import com.healthylife.model.Receta;
@@ -57,7 +59,9 @@ public class DoctorControlador {
 
 	@GetMapping("/doctor")
     public String home(Cita citaapi, Model model, HttpServletRequest request, Authentication authentication,
-	   @RequestParam(required = false) String recet_success) {
+	   	@RequestParam(required = false) String recet_success,
+	   	@RequestParam(name = "page", defaultValue = "0") int page,
+    	@RequestParam(name = "size", defaultValue = "6") int size) {
 
 		if (recet_success != null) {
 			model.addAttribute("showNotificationSuccess", true);
@@ -72,13 +76,18 @@ public class DoctorControlador {
         
         List<Cita> listarCitas = citaService.ListarCitasByDoctor(user.getId());
 		listarCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
+
+		// PAGE
+		Pageable pageable = PageRequest.of(page, size); 
+		Page<Cita> citaPage = citaService.ListarByIdDoctor(user.getId(), pageable);
+		model.addAttribute("citaPage", citaPage);
         
-        Set<Integer> doctorIds = new HashSet<>();
-        for (Cita cita : listarCitas) {
-			Users doctor = cita.getId_doctor();
-			Integer doctorId = doctor.getId();
-			doctorIds.add(doctorId);
-		}
+        // Set<Integer> doctorIds = new HashSet<>();
+        // for (Cita cita : listarCitas) {
+		// 	Users doctor = cita.getId_doctor();
+		// 	Integer doctorId = doctor.getId();
+		// 	doctorIds.add(doctorId);
+		// }
         Set<Integer> pacienteIds = new HashSet<>();
         for (Cita cita : listarCitas) {
 			Users paciente = cita.getId_paciente();
@@ -90,10 +99,10 @@ public class DoctorControlador {
         
         model.addAttribute("listaTriajes", listaTriajes);
         List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
+		//List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
 		//atributos de la lista de citas, doctores y pacientes
 		model.addAttribute("listarCitas", listarCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
+		
 		model.addAttribute("listaPacientes", listaPacientes);
         
         String currentUrl = request.getRequestURI();

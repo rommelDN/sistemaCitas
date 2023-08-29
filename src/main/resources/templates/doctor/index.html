@@ -44,7 +44,7 @@
 	<div class="column-3 mt-3" id="lista">
 
 		<!-- (citas) -->
-		<div th:each="cita : ${listarCitas}" th:if="${cita.triaje}" >
+		<div th:each="cita : ${citaPage}" th:if="${cita.triaje}" >
 
 			<!-- Objeto de cita -->
 			<div class="cita-content">
@@ -76,14 +76,9 @@
 							<div class="col-auto">
 								<p class="fw-bold text-secondary tx-medium">DNI:</p>
 							</div>
-							<div class="col-auto" th:with="prevPacienteId=${null}">
-								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente.id}">
-									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-										<span th:text="${paciente.dni}"></span>
-										<span th:with="prevPacienteId=${paciente.id}"></span>
-									</span>
-								</p>
+							<div class="col-auto">
+								<p class="tx-black tx-medium" th:text="${cita.id_paciente.dni}"></p>
+								
 							</div>
 						</div>
 
@@ -94,14 +89,8 @@
 						</div>
 
 						<div class="row mb-2">
-							<div class="col-auto" th:with="prevPacienteId=${null}">
-								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente.id}">
-									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-										<span th:text="${paciente.nombre + ' ' + paciente.apellido}"></span>
-										<span th:with="prevPacienteId=${paciente.id}"></span>
-									</span>
-								</p>
+							<div class="col-auto">
+								<p class="tx-black tx-medium" th:text="${cita.id_paciente.nombre + ' ' +cita.id_paciente.apellido}"></p>
 							</div>
 						</div>
 						
@@ -124,7 +113,7 @@
 								<p class="fw-bold text-secondary tx-medium">Triaje:</p>
 							</div>
 							<div class="col-auto">
-								<a type="button" class="tx-medium" data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop2' + ${cita.id_paciente}">Ver Triajes</a>
+								<a type="button" class="tx-medium" data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop2' + ${cita.id}">Ver Triajes</a>
 							</div>
 						</div>
 						
@@ -152,8 +141,8 @@
 				</div>
 			</div>
 			<!-- Modal triaje -->
-			<div class="modal fade" th:attr="id='staticBackdrop2' + ${cita.id_paciente.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-				<div class="modal-dialog" style="max-width: 700px;">
+			<div class="modal fade" th:attr="id='staticBackdrop2' + ${cita.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+				<div class="modal-dialog" style="max-width: 900px;">
 					<div class="modal-content p-3">
 						<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
 							<div class="col-auto">
@@ -180,16 +169,13 @@
 									</div>				
 								</div>
 								
-								
-								
-								
 								<div class="col my-4">
 									<h5 class="text-secondary  tx-bold">Triajes</h5>
 									<div th:with="prevPacienteId=${null}">
 										<p th:each="paciente : ${listaPacientes}"
 											th:if="${paciente.id} == ${cita.id_paciente.id}">
 											<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-												<span> Lista de triajes del paciente <span class="tx-bold text-secondary" th:text="${paciente.nombre + ' ' + paciente.apellido}"></span> ordenados por mas recientes.</span>
+												<span> Lista de triajes del paciente <span class="tx-bold text-secondary" th:text="${paciente.nombre + ' ' + paciente.apellido}"></span> ordenados por más recientes.</span>
 												<span th:with="prevPacienteId=${paciente.id}"></span>
 											</span>
 										</p>
@@ -200,38 +186,43 @@
 								
 								<div class="col-auto">
 								
-									<table class="table table-hover">
-										<thead class="table-secondary">
-											<tr>
-												<th>Fecha</th>
-												<th>Edad</th>
-												<th>Peso</th>
-												<th>Talla</th>
-												<th>IMC</th>
-												<th>Presion</th>
-												
-											</tr>
-										</thead>
-										<tbody>
-											<tr th:each="triaje : ${listaTriajes}" th:if="${triaje.id_user.id} == ${cita.id_paciente.id}">
-												<td th:text="${#dates.format(triaje.fecha, 'dd/MM/yyyy')}"></td>
-												<td th:text="${triaje.edad}"></td>
-												<td th:text="${triaje.peso}"></td>
-												<td th:text="${triaje.talla}"></td>
-												<td th:text="${triaje.imc}"></td>
-												<td th:text="${triaje.presion_arterial}"></td>
-												
-											</tr>
-										</tbody>
-									</table>
-
-									
-									
+									<div class="table-responsive">
+										<table class="table table-hover">
+											<thead class="table-secondary">
+												<tr>
+													<th>Fecha realizada</th>
+													<th>Edad</th>
+													<!-- <th>Peso</th>
+													<th>Talla</th> -->
+													<th>IMC</th>
+													<th scope="col" style="width: 40%;">Motivo</th>
+													<th>Presion</th>
+													
+												</tr>
+											</thead>
+											<tbody>
+												<tr th:each="triaje : ${listaTriajes}" th:if="${triaje.id_user.id} == ${cita.id_paciente.id}">
+													<td th:text="${#dates.format(triaje.fecha, 'HH:mm a - dd/MM/yyyy')}"></td>
+													<td th:text="${triaje.edad}"></td>
+													<!-- <td th:text="${triaje.peso}"></td>
+													<td th:text="${triaje.talla}"></td> -->
+													<td th:text="${triaje.imc}"></td>
+													<td>
+														<textarea class="form-control" rows="3" th:text="${triaje.motivo}" readonly style="resize: none;"></textarea>
+													</td>
+													<td>
+														<div th:classappend="${triaje.presion_arterial > 130 ? 'text-danger' : (triaje.presion_arterial > 120 ? 'text-warning' : 'text-success')}">
+															<p th:text="${triaje.presion_arterial}" style="text-align: center;"></p>
+														</div>
+													</td>
+													
+												</tr>
+											</tbody>
+										</table>
+									</div>					
 								</div>
 							</div>
-							
-							
-							
+						
 						</div>
 					</div>
 				</div>
@@ -239,8 +230,7 @@
 			
 			
 			<!-- Modal citas -->
-			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id}" data-bs-backdrop="static" data-bs-keyboard="false"
-				tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal fade" th:attr="id='staticBackdrop' + ${cita.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
 				<div class="modal-dialog" style="max-width: 700px;">
 	
 					<div class="modal-content p-3">
@@ -372,6 +362,14 @@
 	
 		</div>
 	</div>
+
+	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+		<ul class="pagination justify-content-center">
+			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+				<a class="page-link" th:href="@{/healthylife/doctor(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+			</li>
+		</ul>
+   </nav>
 
 	<div class="notification alert alert-warning show-notification" th:if="${listarCitas.isEmpty()}" >
 		<span class="tx-black">Bienvenido <span class="tx-bold" th:text="${nombreUsuario + '!'}"></span> No tienes citas disponibles</span>

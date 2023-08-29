@@ -6,7 +6,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
+import org.springframework.data.domain.*;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -106,5 +107,16 @@ public class CitaServiceImpl implements CitaService{
 		return citaRepository.findByIdPaciente(id_paciente, pageable);
 	}
 
+	@Override
+	public Page<Cita> ListarByIdDoctor(Integer id_doctor, Pageable pageable){
+		return citaRepository.findByIdDoctor(id_doctor, pageable);
+	}
+
+	@Override
+	public Page<Cita> ListarAllCitas(Pageable pageable) {
+		return citaRepository.findAll(pageable);
+	}
+	
+	
 	
 }

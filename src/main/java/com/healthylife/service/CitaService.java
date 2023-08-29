@@ -22,5 +22,9 @@ public interface CitaService {
 	public List<Cita>searchCita(String searchTerm);
 	public List<Cita>searchCitaFech(Date searchDate);
 	
+	public Page<Cita> ListarAllCitas(Pageable pageable);
 	public Page<Cita> ListarByIdPaciente(Integer id, Pageable pageable);
+	public Page<Cita> ListarByIdDoctor(Integer id, Pageable pageable);
+	
+	
 }

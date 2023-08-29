@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.healthylife.model.Triaje;
@@ -47,6 +49,17 @@ public class TriajeServiceImpl implements TriajeService{
 		}
 		return triajesPorDni;
 	}
-	
 
+	@Override
+	public Page<Triaje> PageAllTriaje(Pageable pageable) {
+		return triajeRepository.findAll(pageable);
+	}
+
+	@Override
+	public Page<Triaje> PageTriajesDNI(Integer dni, Pageable pageable) {
+		return triajeRepository.findAllTriajesDNI(dni, pageable);
+	}
+
+	
+	
 }

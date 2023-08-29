@@ -2,14 +2,14 @@ package com.healthylife.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import jakarta.validation.Valid;
+// import jakarta.validation.Valid;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HashSet;
 
-import java.util.Arrays;
+// import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
@@ -26,27 +26,27 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 
-import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.web.servlet.ModelAndView;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.util.LinkedMultiValueMap;
+// import org.springframework.web.client.HttpClientErrorException;
+// import org.springframework.web.client.RestTemplate;
+// import org.springframework.web.servlet.ModelAndView;
+// import org.springframework.http.HttpStatus;
+// import org.springframework.http.MediaType;
+// import org.springframework.http.ResponseEntity;
+// import org.springframework.util.LinkedMultiValueMap;
 
-import org.springframework.util.MultiValueMap;
+// import org.springframework.util.MultiValueMap;
 
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpEntity;
+// import org.springframework.http.HttpHeaders;
+// import org.springframework.http.HttpMethod;
+// import org.springframework.http.HttpEntity;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+// import com.fasterxml.jackson.core.JsonProcessingException;
+// import com.fasterxml.jackson.databind.ObjectMapper;
 import com.healthylife.model.Cita;
 import com.healthylife.model.Horarios;
 import com.healthylife.model.Receta;
@@ -57,11 +57,11 @@ import com.healthylife.service.HorariosService;
 import com.healthylife.service.RecetaService;
 import com.healthylife.service.UserService;
 
-import org.json.JSONObject;
+// import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Set;
-import java.util.logging.Logger;
+// import java.util.logging.Logger;
 
 @Controller
 

@@ -1,33 +1,36 @@
 package com.healthylife.controller;
 
-import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
+//import java.math.BigDecimal;
+//import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
+//import java.util.HashMap;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+//import java.util.Map;
+//import java.util.Optional;
 import java.util.Set;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import org.json.JSONObject;
+//import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.*;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+//import org.springframework.http.HttpEntity;
+//import org.springframework.http.HttpHeaders;
+//import org.springframework.http.HttpMethod;
+//import org.springframework.http.MediaType;
+//import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.validation.annotation.Validated;
+//import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
+//import org.springframework.web.client.RestTemplate;
 
 import com.healthylife.model.Cita;
 import com.healthylife.model.Triaje;
@@ -53,7 +56,9 @@ public class AsistenteControlador {
 
 	@GetMapping("/asistente")
 	public String home(Cita cita, Model model, HttpServletRequest request, Authentication authentication,
-	   @RequestParam(required = false) String triaje_success) {
+	   @RequestParam(required = false) String triaje_success,
+	   @RequestParam(name = "page", defaultValue = "0") int page,
+       @RequestParam(name = "size", defaultValue = "6") int size) {
 
 		if (triaje_success != null) {
 			model.addAttribute("showNotificationSuccess", true);
@@ -64,6 +69,11 @@ public class AsistenteControlador {
 		String apellidoUser = user.getApellido();
         String nombreUser = user.getNombre();
 		String nombreUsuario = nombreUser + " " + apellidoUser;
+		
+		// PAGE
+		Pageable pageable = PageRequest.of(page, size); 
+		Page<Cita> citaPage = citaService.ListarAllCitas(pageable);
+		model.addAttribute("citaPage", citaPage);
 		
 		// Listar citas por ID
 		List<Cita> listarCitas = citaService.ListarAllCita();
@@ -102,6 +112,7 @@ public class AsistenteControlador {
 		return "layout";
 	}
 
+	/*
 	@GetMapping("/asistente/triajes")
 	public String Pacientes(Model model, HttpServletRequest request, Authentication authentication) {
 
@@ -120,6 +131,7 @@ public class AsistenteControlador {
 		model.addAttribute("content", "asistente/triajes.html");
 		return "layout";
 	}
+	*/
 
 	@PostMapping("/asistente/filtrar-cita-triaje")
 	public String CitasPorTriaje(@RequestParam("triaje") String triaje, Model model, HttpServletRequest request, Authentication authentication) {
@@ -297,36 +309,32 @@ public class AsistenteControlador {
 
 	}
 
-	@PostMapping("/asistente/triajeDNI")
-	public String TriajeDNI(@RequestParam("dni") Integer dni, Model model, HttpServletRequest request,  Authentication authentication) {
+	@GetMapping("asistente/triajes/DNI")
+	public String TriajeByDNI(@RequestParam(value = "dni", required = false) Integer dni,
+			Model model, 
+			HttpServletRequest request,
+			Authentication authentication,
+			@RequestParam(name = "page", defaultValue = "0") int page,
+		    @RequestParam(name = "size", defaultValue = "3") int size) {
+		
 		Users user = userService.getUserByEmail(authentication.getName());
-    	
     	String apellidoUser = user.getApellido();
         String nombreUser = user.getNombre();
         String nombreUsuario = nombreUser + " " + apellidoUser;
-        // Listar citas por ID
-		List<Cita> listarCitas = citaService.ListarAllCita();
-
-		Set<Integer> pacienteIds = new HashSet<>(); // Almacena los IDs únicos de los pacientes
-
-		for (Cita cita : listarCitas) {
-			Users paciente = cita.getId_paciente();
-			Integer pacienteId = paciente.getId();
-			pacienteIds.add(pacienteId);
-		}
-		List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
-		List<Triaje> listaTriajes = triajeService.ListarByDNIAlltriaje(dni);
-		List<Triaje> listaTriajesAll = triajeService.ListarAllTriajes();
-		Collections.sort(listaTriajes, Comparator.comparing(Triaje::getFecha).reversed());
-
-		String currentUrl = request.getRequestURI();
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("listaTriajes", listaTriajes);
-		model.addAttribute("listaPacientes", listaPacientes);
+        String currentUrl = request.getRequestURI();
+        
+        // Page Triaje
+        Pageable pageable = PageRequest.of(page, size); 
+		Page<Triaje> triajePage = triajeService.PageTriajesDNI(dni, pageable);
+		
+		model.addAttribute("triajePage",triajePage);
+        model.addAttribute("nombreUsuario", nombreUsuario);
 		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("title", "Asistente");
 		model.addAttribute("subtitle", "Triajes");
 		model.addAttribute("sidebar", "asistente/sidebar.html");
 		model.addAttribute("content", "asistente/triajes.html");
+		model.addAttribute("dni", dni);
 		return "layout";
 	}
 

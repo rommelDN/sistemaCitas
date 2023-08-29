@@ -36,7 +36,15 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 			"c.fecha_de_cita =:searchDate ")
 	List<Cita>searchCitaDate(@Param("searchDate")Date searchDate);
 
-	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente")
+	/* PAGE */
+	@Query("SELECT c FROM Cita c ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> findAll(Pageable pageable);
+	
+	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente ORDER BY c.fecha_de_cita DESC")
 	Page<Cita> findByIdPaciente(Integer id_paciente, Pageable pageable);
 
+	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> findByIdDoctor(@Param("id_doctor") Integer id_doctor, Pageable pageable);
+	
+	
 }

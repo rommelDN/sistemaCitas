@@ -56,7 +56,7 @@
 	<div class="column-3 mt-3" id="lista">
 
 		<!-- (Lista de Citas) -->
-		<div th:each="cita : ${listarCitas}">
+		<div th:each="cita : ${citaPage}">
 
 			<!-- Objeto de cita -->
 			<div class="cita-content">
@@ -72,21 +72,15 @@
 						<div class="row mb-3">
 							<div class="col-auto">
 								<p class="tx-small tx-bold" style="margin-top: 2px !important;"
-									th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
+									th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm a - dd/MM/yyyy')}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
 							<div class="col-auto">
 								<p class="fw-bold text-secondary tx-medium">DNI:</p>
 							</div>
-							<div class="col-auto" th:with="prevPacienteId=${null}">
-								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente.id}">
-									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-										<span th:text="${paciente.dni}"></span>
-										<span th:with="prevPacienteId=${paciente.id}"></span>
-									</span>
-								</p>
+							<div class="col-auto">
+								<p class="tx-black tx-medium" th:text="${cita.id_paciente.dni}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -96,13 +90,7 @@
 						</div>
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevPacienteId=${null}">
-								<p class="tx-black tx-medium" th:each="paciente : ${listaPacientes}"
-									th:if="${paciente.id} == ${cita.id_paciente.id}">
-									<span th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-										<span th:text="${paciente.nombre + ' ' + paciente.apellido}"></span>
-										<span th:with="prevPacienteId=${paciente.id}"></span>
-									</span>
-								</p>
+								<p class="tx-black tx-medium" th:text="${cita.id_paciente.nombre +' '+cita.id_paciente.apellido}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -112,13 +100,7 @@
 						</div>
 						<div class="row mb-2">
 							<div class="col-auto" th:with="prevDoctorId=${null}">
-								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									th:if="${doctor.id} == ${cita.id_doctor.id}">
-									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
-										<span th:text="${doctor.nombre + ' ' + doctor.apellido}"></span>
-										<span th:with="prevDoctorId=${doctor.id}"></span>
-									</span>
-								</p>
+								<p class="tx-black tx-medium" th:text="${cita.id_doctor.nombre +' '+cita.id_doctor.apellido}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -126,13 +108,7 @@
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
 							<div class="col-auto" th:with="prevDoctorId=${null}">
-								<p class="tx-black tx-medium" th:each="doctor : ${listaDoctores}"
-									th:if="${doctor.id} == ${cita.id_doctor.id}">
-									<span th:if="${prevDoctorId == null || prevDoctorId != doctor.id}">
-										<span th:text="${doctor.especialidad}"></span>
-										<span th:with="prevDoctorId=${doctor.id}"></span>
-									</span>
-								</p>
+								<p class="tx-black tx-medium" th:text="${cita.id_doctor.especialidad}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -356,6 +332,14 @@
 		</div>
 
 	</div>
+	
+	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+	     <ul class="pagination justify-content-center">
+	         <li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+	             <a class="page-link" th:href="@{/healthylife/asistente(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+	         </li>
+	     </ul>
+    </nav>
 
 	<!-- Alerta -->
 	<div class="notification notification-left-21 show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">

@@ -21,7 +21,7 @@ public interface RecetaRepository  extends JpaRepository<Receta, Integer> {
 	List<Receta> findByPacienteId(@Param("id_paciente")Integer id_paciente);
 	
 	/* Page Receta */
-	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente")
+	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente ORDER BY r.id_cita DESC")
 	Page<Receta> findAllByIdPaciente(Integer id_paciente, Pageable pageable);
 
 }

@@ -32,9 +32,11 @@ public class Cita {
 	@Column(name = "estado")
 	private boolean estado;
 	
+	@Column
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date fecha_cita_creada;
 	
+	@Column
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date fecha_de_cita;
 	
