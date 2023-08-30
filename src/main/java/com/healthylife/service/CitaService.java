@@ -19,7 +19,7 @@ public interface CitaService {
 	public void delete(Integer citaId);
 	public Cita FindCitaById(Integer id_cita);
 	
-	public List<Cita>searchCita(String searchTerm);
+	public Page<Cita> searchCita(String searchTerm, Pageable pageable);
 	public List<Cita>searchCitaFech(Date searchDate);
 	
 	public Page<Cita> ListarAllCitas(Pageable pageable);

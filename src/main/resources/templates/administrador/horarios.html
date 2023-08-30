@@ -1,27 +1,27 @@
 <div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" xmlns:util="urn:java:com.example.MyUtils">
 	<div class="row justify-content-end mt-5">
 
-		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
-			<nav class="navbar bg-body-tertiary">
+		<div class="mt-2 mb-2 row justify-content-end">
+			<nav class="navbar bg-body-tertiary row justify-content-end col-auto col-md-auto col-xl-auto">
 				<div>
-					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchHo}" method="get">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/horario}" method="get">
 						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
-							name="searchDocH">
+							name="searchHorario" th:value="${searchHorario}">
 						<button class="btn btn-outline-success" type="submit">Search</button>
 					</form>
 				</div>
 			</nav>
-			<nav class="navbar bg-body-tertiary">
-				<div class="container-fluid">
-					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchHoFh}"
+			<nav class="navbar bg-body-tertiary row justify-content-end col-auto col-md-auto col-xl-auto">
+				<div>
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/horario}"
 						method="get">
-						<input class="form-control me-2" type="date" name="searchDocHFh">
+						<input class="form-control me-2" type="date" name="searchDocHFh" th:value="${searchDocHFh}">
 						<button class="btn btn-outline-success" type="submit">Search</button>
 					</form>
 				</div>
 			</nav>
 
-			<div class="row justify-content-end mt-3 mb-3">
+			<div class="row justify-content-end mt-3 mb-3 col-auto col-md-auto col-xl-auto">
 				<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1"
 					data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop'">
 					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
@@ -59,8 +59,8 @@
 						<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
 							th:text="${mensaje}" class="alert text-center">
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-5">
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Especialidad:</p>
 								<select class="form-control" id="especialidadSelect" onclick="hiddenOption()"
 									onchange="hiddenOptionEspecialidad()">
@@ -69,7 +69,7 @@
 										th:text="${especialidad}"></option>
 								</select>
 							</div>
-							<div class="col-5">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Doctor:</p>
 								<select class="form-control" id="doctorSelect" name="id_doctor"
 									onchange="actualizarEnlace()" disabled>
@@ -79,13 +79,13 @@
 								</select>
 							</div>
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-5">
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Hora Entrada:</p>
 								<input name="horario_entrada" type="text" class="form-control input-class"
 									id="inputH_Entrada" placeholder="Ingrese hora de Ingreso">
 							</div>
-							<div class="col-5">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Hora Salida:</p>
 								<input name="horario_salida" type="text" class="form-control input-class" id="inputDni"
 									placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
@@ -93,22 +93,22 @@
 							</div>
 						</div>
 
-						<div class="row mb-4 justify-content-center">
-							<div class="col-5">
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Turno:</p>
 								<input name="turno" type="text" class="form-control input-class" id="inputTurno"
 									placeholder="Ingrese la Especialidad">
 							</div>
 
-							<div class="col-5">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Fecha:</p>
 								<input name="dia" type="date" class="form-control input-class" id="inputDia"
 									placeholder="Ingrese el dia">
 
 							</div>
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-auto p-0">
+						<div class="row justify-content-center">
+							<div class="col-auto p-0 mb-4">
 								<button class="btn btn-confirm-cita shadow-form" type="submit">Guardar</button>
 							</div>
 						</div>
@@ -163,6 +163,20 @@
 
 
 	</div>
+
+	<nav aria-label="Page navigation example" th:if="${listaHoraUsers.totalPages > 1}" class="py-4">
+		<ul class="pagination justify-content-center">
+			<li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=0)}">&laquo; Inicio</a>
+			</li>
+			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaHoraUsers.totalPages - 1)}" th:classappend="${pageNumber == listaHoraUsers.number ? 'active' : ''}">
+				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+			</li>
+			<li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=${listaHoraUsers.totalPages - 1})}">Fin &raquo;</a>
+			</li>
+		</ul>
+   </nav>
 
 	<!-- Alerta -->
 	<div th:if="${searchError}" class="notification show-notification alert alert-warning">

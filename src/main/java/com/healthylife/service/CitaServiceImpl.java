@@ -93,8 +93,8 @@ public class CitaServiceImpl implements CitaService{
 	}
 
 	@Override
-	public List<Cita> searchCita(String searchTerm) {
-		return citaRepository.searchCita(searchTerm);
+	public Page<Cita> searchCita(String searchTerm, Pageable pageable) {
+		return citaRepository.searchCita(searchTerm, pageable);
 	}
 
 	@Override

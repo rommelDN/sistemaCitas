@@ -28,7 +28,7 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 			"c.id_doctor.nombre LIKE %:searchTerm% OR "+
 			"c.id_doctor.apellido LIKE %:searchTerm% OR "+
 			"c.id_doctor.especialidad LIKE %:searchTerm%")
-	List<Cita>searchCita(@Param("searchTerm")String searchTerm);
+	Page<Cita>searchCita(@Param("searchTerm")String searchTerm, Pageable pageable);
 	
 	
 	@Query("SELECT c FROM Cita c WHERE "+

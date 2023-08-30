@@ -4,9 +4,9 @@
 		<div class="row justify-content-end mt-3 mb-3">
 			<nav class="navbar bg-body-tertiary">
 				<div class="container-fluid">
-					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchEfr}" method="get">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/enfermeras}" method="get">
 						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
-							name="searchEfr">
+							name="searchEfr" th:value="${searchEfr}">
 						<button class="btn btn-outline-success" type="submit">Search</button>
 					</form>
 				</div>
@@ -48,28 +48,28 @@
 						<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
 							th:text="${mensaje}" class="alert text-center">
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-5">
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Nombre:</p>
 								<input name="nombre" type="text" class="form-control input-class" id="inputNombres"
 									placeholder="Ingrese tu nombre"
 									th:value="${session.users != null ? session.users.nombre : ''}">
 							</div>
-							<div class="col-5">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Apellido:</p>
 								<input name="apellido" type="text" class="form-control input-class" id="inputApellidos"
 									placeholder="Ingrese tu apellido"
 									th:value="${session.users != null ? session.users.apellido : ''}">
 							</div>
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-5">
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">DNI:</p>
 								<input name="dni" type="text" class="form-control input-class" id="inputDni"
 									placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
 									th:value="${session.users != null ? session.users.dni : ''}">
 							</div>
-							<div class="col-5">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Telefono:</p>
 								<input name="telefono" type="number" class="form-control input-class"
 									placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
@@ -77,8 +77,8 @@
 							</div>
 
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-10">
+						<div class="row justify-content-center">
+							<div class="col-10 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Correo:</p>
 								<input name="email" type="email" class="form-control input-class" id="inputUsuario"
 									placeholder="Ingrese su email o usuario"
@@ -86,8 +86,8 @@
 									autocomplete="new-email">
 							</div>
 						</div>
-						<div class="row mb-4 justify-content-center">
-							<div class="col-10">
+						<div class="row justify-content-center">
+							<div class="col-10 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Direccion:</p>
 								<input name="direccion" type="text" class="form-control input-class"
 									placeholder="Ingrese su direccion"
@@ -95,8 +95,8 @@
 							</div>
 						</div>
 
-						<div class="row mb-4 justify-content-center">
-							<div class="col-5">
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Contraseña:</p>
 								<input name="password" type="password" class="form-control input-class"
 									placeholder="Ingrese su contraseña"
@@ -104,7 +104,7 @@
 									autocomplete="new-password">
 							</div>
 
-							<div class="col-5">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Repetir Contraseña:</p>
 								<input name="repeat_password" type="password" class="form-control input-class"
 									id="inputPassword" placeholder="Repita su contraseña"
@@ -112,8 +112,8 @@
 							</div>
 						</div>
 
-						<div class="row mb-4 justify-content-center">
-							<div class="col-auto p-0">
+						<div class="row justify-content-center">
+							<div class="col-auto p-0 mb-4">
 								<button class="btn btn-confirm-cita shadow-form" type="submit">Guardar</button>
 							</div>
 						</div>
@@ -152,7 +152,19 @@
 		</div>
 
 
-
+		<nav aria-label="Page navigation example" th:if="${ListaUserEfr.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/enfermeras(searchEfr=${searchEfr}, page=0)}">&laquo; Inicio</a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, ListaUserEfr.totalPages - 1)}" th:classappend="${pageNumber == ListaUserEfr.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/enfermeras(searchEfr=${searchEfr},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				</li>
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/enfermeras(searchEfr=${searchEfr}, page=${ListaUserEfr.totalPages - 1})}">Fin &raquo;</a>
+				</li>
+			</ul>
+	   </nav>
 
 	</div>
 

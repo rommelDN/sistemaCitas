@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.healthylife.model.Horarios;
@@ -18,7 +20,7 @@ public class HorariosServiceImpl implements HorariosService{
 	private HorariosRepository horariosRepository;
 	
 	
-	@Override
+	@Override 
 	public Horarios saveHorariosWithCheck(Horarios horarios) {
 		Users doctor = horarios.getId_doctor();
 		
@@ -53,6 +55,24 @@ public class HorariosServiceImpl implements HorariosService{
 	@Override
 	public List<Horarios> searchFecha(LocalDate searchTerm) {
 		return horariosRepository.searchHoraFeh(searchTerm);
+	}
+
+
+	@Override
+	public Page<Horarios> PageAllHorarios(Pageable pageable) {
+		return horariosRepository.PageFindAll(pageable);
+	}
+
+
+	@Override
+	public Page<Horarios> PageserchHora(String searchTerm, Pageable pageable) {
+		return horariosRepository.PagesearchHoraDoc(searchTerm, pageable);
+	}
+
+
+	@Override
+	public Page<Horarios> PagesearchFecha(LocalDate searchDate, Pageable pageable) {
+		return horariosRepository.PagesearchHoraFeh(searchDate, pageable);
 	}
 	
 

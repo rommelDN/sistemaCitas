@@ -112,13 +112,13 @@ public class UserServiceImpl implements UserService{
 	}
 
 	@Override
-	public List<Users> serchUsersEfr(String searchTerm) {
-		return userRepository.searchUsersEfr(searchTerm);
+	public Page<Users> serchUsersEfr(String searchTerm, Pageable pageable) {
+		return userRepository.searchUsersEfr(searchTerm, pageable);
 	}
 
 	@Override
-	public List<Users> serchUsersPac(String searchTerm) {
-		return userRepository.searchUsersPac(searchTerm);
+	public Page<Users> serchUsersPac(String searchTerm, Pageable pageable) {
+		return userRepository.searchUsersPac(searchTerm, pageable);
 	}
 
 	@Override
@@ -129,6 +129,16 @@ public class UserServiceImpl implements UserService{
 	@Override
 	public Page<Users> PageUserDoc(Pageable pageable) {
 		return userRepository.PagefindAllDoctors(pageable); 
+	}
+
+	@Override
+	public Page<Users> PageUserEfr(Pageable pageable) {
+		return userRepository.PagefindAllEnferm(pageable);
+	}
+
+	@Override
+	public Page<Users> PageListarUserPac(Pageable pageable) {
+		return userRepository.PagefindAllPac(pageable);
 	}
 
 

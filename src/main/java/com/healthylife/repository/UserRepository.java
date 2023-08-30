@@ -3,7 +3,6 @@ package com.healthylife.repository;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -32,6 +31,11 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	@Query("SELECT u FROM Users u WHERE u.especialidad = :especialidad")
 	List<Users> findByEspecialidad(@Param("especialidad") String especialidad);
 	
+	
+
+	/* Medicos */
+	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 1")
+	Page<Users> PagefindAllDoctors(Pageable pageable);
 	@Query("SELECT u FROM Users u WHERE " +
 	           "(u.dni LIKE %:searchTerm% OR " +
 	           "u.especialidad LIKE %:searchTerm% OR " +
@@ -42,6 +46,9 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	           "u.id_tipouser.id = 1")
 	Page<Users>searchUsersDoc(@Param("searchTerm")String searchTerm, Pageable pageable);
 	
+	/* Enfermeras */
+	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 2")
+	Page<Users> PagefindAllEnferm(Pageable pageable);
 	@Query("SELECT u FROM Users u WHERE " +
 	           "(u.dni LIKE %:searchTerm% OR " +
 	           "u.nombre LIKE %:searchTerm% OR " +
@@ -49,8 +56,11 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	           "u.telefono LIKE %:searchTerm% OR " +
 	           "u.email LIKE %:searchTerm%) AND "+
 	           "u.id_tipouser.id = 2")
-	List<Users>searchUsersEfr(@Param("searchTerm")String searchTerm);
+	Page<Users>searchUsersEfr(@Param("searchTerm")String searchTerm, Pageable pageable);
 	
+	/* Pacientes */
+	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 3")
+	Page<Users> PagefindAllPac(Pageable pageable);
 	@Query("SELECT u FROM Users u WHERE " +
 	           "(u.dni LIKE %:searchTerm% OR " +
 	           "u.nombre LIKE %:searchTerm% OR " +
@@ -58,9 +68,5 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	           "u.telefono LIKE %:searchTerm% OR " +
 	           "u.email LIKE %:searchTerm%) AND "+
 	           "u.id_tipouser.id = 3")
-	List<Users>searchUsersPac(@Param("searchTerm")String searchTerm);
-
-	
-	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 1")
-	Page<Users> PagefindAllDoctors(Pageable pageable);
+	Page<Users> searchUsersPac(@Param("searchTerm")String searchTerm,Pageable pageable);
 }

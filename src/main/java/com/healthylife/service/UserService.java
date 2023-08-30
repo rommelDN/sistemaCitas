@@ -28,13 +28,16 @@ public interface UserService {
 	
 	public Users create(Users users);
 	
-	public Page<Users>serchUsersDoc(String searchTerm, Pageable pageable);
-	
-	public List<Users>serchUsersEfr(String searchTerm);
-	
-	public List<Users>serchUsersPac(String searchTerm);
 	public List<Users> ListarUserPac();
 	
-	/* PAGE */
+	/* Pagination */
 	public Page<Users> PageUserDoc(Pageable pageable);
+	public Page<Users> serchUsersDoc(String searchTerm, Pageable pageable);
+	
+	public Page<Users> PageUserEfr(Pageable pageable);
+	public Page<Users> serchUsersEfr(String searchTerm, Pageable pageable);
+	
+	public Page<Users> PageListarUserPac(Pageable pageable);
+	public Page<Users> serchUsersPac(String searchTerm, Pageable pageable);
+	
 }

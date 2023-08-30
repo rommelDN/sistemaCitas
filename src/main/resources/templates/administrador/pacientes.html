@@ -4,9 +4,9 @@
 		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
 			<nav class="navbar bg-body-tertiary">
 				<div class="container-fluid">
-					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/searchpac}" method="get">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/pacientes}" method="get">
 						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
-							name="searchPac">
+							name="searchPac" th:value="${searchPac}">
 						<button class="btn btn-outline-success" type="submit">Search</button>
 					</form>
 				</div>
@@ -21,10 +21,10 @@
 						<th scope="col">#</th>
 						<th scope="col">Apellido</th>
 						<th scope="col">Nombre</th>
-						<th scope="col">Especialidad</th>
 						<th scope="col">DNI</th>
 						<th scope="col">Telefono</th>
 						<th scope="col">Correo</th>
+						<th scope="col">Dirección</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -42,6 +42,19 @@
 			</table>
 		</div>
 
+		<nav aria-label="Page navigation example" th:if="${listaUsers.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/pacientes(searchPac=${searchPac}, page=0)}">&laquo; Inicio</a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaUsers.totalPages - 1)}" th:classappend="${pageNumber == listaUsers.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/pacientes(searchPac=${searchPac},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				</li>
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/pacientes(searchPac=${searchPac}, page=${listaUsers.totalPages - 1})}">Fin &raquo;</a>
+				</li>
+			</ul>
+	   </nav>
 
 	</div>
 
