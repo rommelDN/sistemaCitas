@@ -7,12 +7,10 @@
 					<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
 				</a>
 				<div class="col-auto filter-column">
-					<form id="filtroForm" th:action="@{/healthylife/paciente/filtrar-cita-especialidad}" method="post">
+					<form id="filtroForm" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelect" class="form-control filter-election" name="especialidad"  onclick="hiddenOption()">
 							<option disabled selected hidden>Especialidad</option>
-							<option th:each="especialidad: ${yourSet}"
-											th:value="${especialidad}"
-											th:text="${especialidad}"></option>
+							<option th:each="doctor : ${doctores}" th:value="${doctor.especialidad}" th:text="${doctor.especialidad}"></option>
 						</select>
 						<button type="submit" style="display: none;">Filtrar</button>
 					</form>
@@ -324,19 +322,22 @@
 	
 	
     
-    <nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
 	     <ul class="pagination justify-content-center">
 	        <li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(page=0)}">&laquo; Inicio</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},page=0)}">&laquo; Inicio</a>
 			</li>
 			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
-	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, especialidad=${especialidad} )}" th:text="${pageNumber} + 1"></a>
 	        </li>
 			<li class="page-item">
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(page=${citaPage.totalPages - 1})}">Fin &raquo;</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad}, page=${citaPage.totalPages - 1})}">Fin &raquo;</a>
 			</li>
 	     </ul>
     </nav>
+
+	
+
 	
 	<!-- Alerta -->
 	<div class="notification notification-left-21 show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">

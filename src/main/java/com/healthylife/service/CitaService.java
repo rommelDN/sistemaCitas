@@ -25,6 +25,9 @@ public interface CitaService {
 	public Page<Cita> ListarAllCitas(Pageable pageable);
 	public Page<Cita> ListarByIdPaciente(Integer id, Pageable pageable);
 	public Page<Cita> ListarByIdDoctor(Integer id, Pageable pageable);
-	
+	//para obtener lista de especialidades
+	public Page<Cita> PageListarByEspecialidad(Integer id_doctor, Integer id_paciente, Pageable pageable);
+	//para obtener citas por especialidad
+	public Page<Cita> PageCitasByEspecialidadAndUser(String especialidad, Integer id, Pageable pageable);
 	
 }

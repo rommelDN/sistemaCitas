@@ -69,4 +69,7 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	           "u.email LIKE %:searchTerm%) AND "+
 	           "u.id_tipouser.id = 3")
 	Page<Users> searchUsersPac(@Param("searchTerm")String searchTerm,Pageable pageable);
+	
+
+	
 }

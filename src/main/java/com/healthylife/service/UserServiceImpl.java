@@ -1,5 +1,6 @@
 package com.healthylife.service;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import com.healthylife.model.Cita;
 import com.healthylife.model.Users;
+import com.healthylife.repository.CitaRepository;
 import com.healthylife.repository.UserRepository;
 
 import jakarta.persistence.EntityManager;
@@ -25,6 +27,9 @@ public class UserServiceImpl implements UserService{
 	
 	@Autowired
 	private UserRepository userRepository;
+	
+	@Autowired
+	private CitaRepository citaRepository;
 	
 	@Override
 	public List<Users> ListarAllUser() {
@@ -141,6 +146,21 @@ public class UserServiceImpl implements UserService{
 		return userRepository.PagefindAllPac(pageable);
 	}
 
+	@Override
+	public List<Users> listarEspecialidadPaciente(Integer id_paciente) {
+		List<Cita> citas = citaRepository.findAllByPacienteId(id_paciente);
+		List<Users> doctores = new ArrayList<Users>();
+		//obtener doctores
+		for(Cita c : citas){
+			//Integer idDoc = c.getId_doctor().getId();
+			if(!doctores.contains(c.getId_doctor())){
+				doctores.add(c.getId_doctor());
+			}
+		}
+		
+		return doctores;
+	}
+
 
 	/*
 	@Override
@@ -152,5 +172,6 @@ public class UserServiceImpl implements UserService{
 		}
 		return doctorIds;
 	}*/
+	
 
 }

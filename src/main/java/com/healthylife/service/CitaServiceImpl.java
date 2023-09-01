@@ -7,8 +7,6 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.healthylife.model.Cita;
@@ -48,7 +46,7 @@ public class CitaServiceImpl implements CitaService{
 	}
 
 	@Override
-	public List<Cita> ListarCitasByEspecialidad(String especialidad) {
+	public List<Cita> ListarCitasByEspecialidad(String especialidad ) {
 		List<Users> usersWithEspecialidad = userRepository.findByEspecialidad(especialidad);
 		List<Cita> citasPorEspecialidad = new ArrayList<>();
 		
@@ -56,6 +54,7 @@ public class CitaServiceImpl implements CitaService{
             List<Cita> citasDeUsuario = citaRepository.findAllByIdDoctor(user.getId());
             citasPorEspecialidad.addAll(citasDeUsuario);
         }
+	
 
         return citasPorEspecialidad;
 	}
@@ -116,7 +115,17 @@ public class CitaServiceImpl implements CitaService{
 	public Page<Cita> ListarAllCitas(Pageable pageable) {
 		return citaRepository.findAll(pageable);
 	}
-	
+
+	@Override
+	public Page<Cita> PageListarByEspecialidad(Integer id_doctor, Integer id_paciente, Pageable pageable) {
+		return citaRepository.PagefindAllByEspecialidad(id_doctor, id_paciente, pageable);
+	}
+
+	@Override
+	public Page<Cita> PageCitasByEspecialidadAndUser(String especialidad, Integer id, Pageable pageable) {
+		return citaRepository.PageCitasByEspecialidadUser(especialidad, id, pageable);
+	}
+	 
 	
 	
 }

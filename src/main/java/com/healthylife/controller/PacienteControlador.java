@@ -19,34 +19,18 @@ import java.util.Optional;
 import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-
-// import org.springframework.web.client.HttpClientErrorException;
-// import org.springframework.web.client.RestTemplate;
-// import org.springframework.web.servlet.ModelAndView;
-// import org.springframework.http.HttpStatus;
-// import org.springframework.http.MediaType;
-// import org.springframework.http.ResponseEntity;
-// import org.springframework.util.LinkedMultiValueMap;
-
-// import org.springframework.util.MultiValueMap;
-
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-// import org.springframework.http.HttpHeaders;
-// import org.springframework.http.HttpMethod;
-// import org.springframework.http.HttpEntity;
-
-// import com.fasterxml.jackson.core.JsonProcessingException;
-// import com.fasterxml.jackson.databind.ObjectMapper;
 import com.healthylife.model.Cita;
 import com.healthylife.model.Horarios;
 import com.healthylife.model.Receta;
@@ -57,7 +41,6 @@ import com.healthylife.service.HorariosService;
 import com.healthylife.service.RecetaService;
 import com.healthylife.service.UserService;
 
-// import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.Set;
@@ -233,10 +216,12 @@ public class PacienteControlador {
 
 	@GetMapping("/paciente/citas")
 	public String citas(Model model, HttpServletRequest request, Authentication authentication,
+		@RequestParam(required = false) String especialidad,
 		@RequestParam(required = false) String create_success,
 		@RequestParam(required = false) String delete_success,
 		@RequestParam(name = "page", defaultValue = "0") int page,
-        @RequestParam(name = "size", defaultValue = "6") int size) {
+		@RequestParam(name = "size", defaultValue = "9") int size) {
+
 
 		if (create_success != null) {
 			model.addAttribute("showNotificationSuccess", true);
@@ -250,14 +235,26 @@ public class PacienteControlador {
 
 		String currentUrl = request.getRequestURI();
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
-		// Listar citas por ID
-		Pageable pageable = PageRequest.of(page, size); 
-		Page<Cita> citaPage = citaService.ListarByIdPaciente(user.getId(), pageable);
+		String nombreUsuario =  user.getNombre() + " " + user.getApellido();
+		Pageable pageable = PageRequest.of(page, size);
+		
+		Page<Cita> citaPage;
+		if(especialidad != null  && !especialidad.isEmpty()) {
+			citaPage = citaService.PageCitasByEspecialidadAndUser(especialidad, user.getId(), pageable);
+			
+		}else {
+			citaPage = citaService.ListarByIdPaciente(user.getId(), pageable);
+		}
+		
 		model.addAttribute("citaPage", citaPage);
+		model.addAttribute("especialidad", especialidad);
+		
+
+		/* Especialidades de doctores para Filtro*/ 
+		List<Users> doctores = userService.listarEspecialidadPaciente(user.getId());
+		model.addAttribute("doctores",doctores);
+		model.addAttribute("currentPage", page);
+
 		
 		/* lista para modal de recetas */
 		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
@@ -288,7 +285,6 @@ public class PacienteControlador {
 		String nombreUser = user.getNombre();
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 
-		//lista recetas
 		/* Page */
 		Pageable pageable = PageRequest.of(page, size);
 		Page<Receta> RecetaPage = recetaService.ListarByIdPaciente(user.getId(), pageable);
@@ -319,6 +315,7 @@ public class PacienteControlador {
 		return "layout";
 	}
 
+	/*
 	@PostMapping("/paciente/filtrar-cita-especialidad")
 	public String filtrarcitasEspecialidad(@RequestParam("especialidad") String especialidad, Model model, HttpServletRequest request, Authentication authentication) {
 		String currentUrl = request.getRequestURI();
@@ -327,6 +324,18 @@ public class PacienteControlador {
 		String nombreUser = user.getNombre();
 		String nombreUsuario = nombreUser + " " + apellidoUser;
 		
+
+		List<Cita> citasEsp = citaService.ListarCitasByEspecialidad(especialidad);
+		List<Cita> citasToAdd = new ArrayList<>();
+		for(Cita c : citasEsp) {
+			if(c.getId_paciente().getId() == user.getId()){
+				citasToAdd.add(c);
+			}
+		}
+
+		Page<Cita> citaPage = new PageImpl<>(citasToAdd);
+		model.addAttribute("citaPage", citaPage);
+
 		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
 		List<Cita> listaCitas = citaService.CitasByEspecialidadAndPaciente(especialidad, user.getId());
 		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
@@ -348,6 +357,7 @@ public class PacienteControlador {
 		model.addAttribute("content", "paciente/citas.html");
 		return "layout";
 	}
+	*/
 
 	@PostMapping("/paciente/filtrar-cita-estado")
 	public String filtrarCitasEstado(@RequestParam("estado") String estado, Model model, HttpServletRequest request, Authentication authentication) {
