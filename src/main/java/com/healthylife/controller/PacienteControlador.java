@@ -19,7 +19,6 @@ import java.util.Optional;
 import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
@@ -217,10 +216,13 @@ public class PacienteControlador {
 	@GetMapping("/paciente/citas")
 	public String citas(Model model, HttpServletRequest request, Authentication authentication,
 		@RequestParam(required = false) String especialidad,
+		@RequestParam(required = false) String estado,
+		@RequestParam(required = false) String triaje,
+		@RequestParam(required = false) String order,
 		@RequestParam(required = false) String create_success,
 		@RequestParam(required = false) String delete_success,
 		@RequestParam(name = "page", defaultValue = "0") int page,
-		@RequestParam(name = "size", defaultValue = "9") int size) {
+		@RequestParam(name = "size", defaultValue = "6") int size) {
 
 
 		if (create_success != null) {
@@ -238,33 +240,47 @@ public class PacienteControlador {
 		String nombreUsuario =  user.getNombre() + " " + user.getApellido();
 		Pageable pageable = PageRequest.of(page, size);
 		
+		//Parsear para filtrar
+		Boolean estadoParse = Boolean.parseBoolean(estado);
+		Boolean triajeParse = Boolean.parseBoolean(triaje);
+		
 		Page<Cita> citaPage;
 		if(especialidad != null  && !especialidad.isEmpty()) {
 			citaPage = citaService.PageCitasByEspecialidadAndUser(especialidad, user.getId(), pageable);
-			
+		}else if(estado != null && !estado.isEmpty()) {
+			citaPage = citaService.PageCitasByEstadoAndUser(estadoParse, user.getId(), pageable);
+		} else if(triaje != null && !triaje.isEmpty()) {
+			citaPage = citaService.PageCitasByTriajeAndUser(triajeParse, user.getId(), pageable);
+		} else if(order != null && !order.isEmpty()) {
+			if(order.equals("asc")) {
+				citaPage = citaService.PageCitasByFechaAsc(user.getId(), pageable);
+			}else {
+				citaPage = citaService.PageCitasByFechaDesc(user.getId(), pageable);
+			}
 		}else {
 			citaPage = citaService.ListarByIdPaciente(user.getId(), pageable);
 		}
 		
-		model.addAttribute("citaPage", citaPage);
-		model.addAttribute("especialidad", especialidad);
 		
-
+		model.addAttribute("citaPage", citaPage);
+		//atributos para filtrar
+		model.addAttribute("especialidad", especialidad);
+		model.addAttribute("estadoParse", estadoParse);
+		model.addAttribute("triajeParse", triajeParse);
+		model.addAttribute("order", order);
+		
 		/* Especialidades de doctores para Filtro*/ 
-		List<Users> doctores = userService.listarEspecialidadPaciente(user.getId());
-		model.addAttribute("doctores",doctores);
+		List<String> especialidades = userService.listarEspecialidadPaciente(user.getId());
+		model.addAttribute("especialidades",especialidades);
 		model.addAttribute("currentPage", page);
 
-		
 		/* lista para modal de recetas */
 		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
-		//listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
+		listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
 		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
 		
 		model.addAttribute("listaRecetas", listaRecetas);
 		model.addAttribute("listaCitas", listaCitas);
-		//model.addAttribute("yourSet", yourSet);
-
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mis citas");
 		model.addAttribute("currentUrl", currentUrl);
@@ -272,7 +288,6 @@ public class PacienteControlador {
 		model.addAttribute("sidebar", "paciente/sidebar.html");
 		model.addAttribute("content", "paciente/citas.html");
 		return "layout";
-
 	}
 
 	@GetMapping("/paciente/recetas")
@@ -312,167 +327,6 @@ public class PacienteControlador {
 		model.addAttribute("currentUrl", currentUrl);
 		model.addAttribute("sidebar", "paciente/sidebar.html");
 		model.addAttribute("content", "paciente/recetas.html");
-		return "layout";
-	}
-
-	/*
-	@PostMapping("/paciente/filtrar-cita-especialidad")
-	public String filtrarcitasEspecialidad(@RequestParam("especialidad") String especialidad, Model model, HttpServletRequest request, Authentication authentication) {
-		String currentUrl = request.getRequestURI();
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
-
-		List<Cita> citasEsp = citaService.ListarCitasByEspecialidad(especialidad);
-		List<Cita> citasToAdd = new ArrayList<>();
-		for(Cita c : citasEsp) {
-			if(c.getId_paciente().getId() == user.getId()){
-				citasToAdd.add(c);
-			}
-		}
-
-		Page<Cita> citaPage = new PageImpl<>(citasToAdd);
-		model.addAttribute("citaPage", citaPage);
-
-		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
-		List<Cita> listaCitas = citaService.CitasByEspecialidadAndPaciente(especialidad, user.getId());
-		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
-		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-		listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
-
-		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("your", listaRecetas);
-		model.addAttribute("listaRecetas", listaRecetas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("title", "Paciente");
-		model.addAttribute("subtitle", "Mis citas");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "paciente/sidebar.html");
-		model.addAttribute("content", "paciente/citas.html");
-		return "layout";
-	}
-	*/
-
-	@PostMapping("/paciente/filtrar-cita-estado")
-	public String filtrarCitasEstado(@RequestParam("estado") String estado, Model model, HttpServletRequest request, Authentication authentication) {
-		String currentUrl = request.getRequestURI();
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
-		List<Cita> listaCitas = new ArrayList<>();
-		
-		List<Cita> Citas = citaService.ListarByidAllcitas(user.getId());
-		
-		for(Cita cita : Citas) {
-			
-			if(cita.isEstado()==Boolean.parseBoolean(estado)) {
-				listaCitas.add(cita);
-			}
-		}
-		
-		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
-		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
-		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-
-		listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
-
-		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaRecetas", listaRecetas);
-		model.addAttribute("title", "Paciente");
-		model.addAttribute("subtitle", "Mis citas");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "paciente/sidebar.html");
-		model.addAttribute("content", "paciente/citas.html");
-		return "layout";
-	}
-	
-	@PostMapping("/paciente/filtrar-cita-triaje")
-	public String filtrarCitasTriaje(@RequestParam("triaje") String triaje, Model model, HttpServletRequest request, Authentication authentication) {
-		String currentUrl = request.getRequestURI();
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
-		List<Cita> listaCitas = new ArrayList<>();
-		
-		List<Cita> Citas = citaService.ListarByidAllcitas(user.getId());
-		
-		for(Cita cita : Citas) {
-			
-			if(cita.isTriaje()==Boolean.parseBoolean(triaje)) {
-				listaCitas.add(cita);
-			}
-
-		}
-		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
-		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
-		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-
-		listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
-
-		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaRecetas", listaRecetas);
-		model.addAttribute("title", "Paciente");
-		model.addAttribute("subtitle", "Mis citas");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "paciente/sidebar.html");
-		model.addAttribute("content", "paciente/citas.html");
-		return "layout";
-	}
-
-	@PostMapping("/paciente/filtrar-cita-fecha")
-	public String filtrarCitasFecha(@RequestParam("fecha") String fecha, Model model, HttpServletRequest request, Authentication authentication) {
-		String currentUrl = request.getRequestURI();
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
-		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
-		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
-		
-		if (fecha.equals("des")) {
-	        // Orden descendente por fecha
-	        listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita).reversed());
-	    } else if (fecha.equals("asc")) {
-	        // Orden ascendente por fecha
-	        listaCitas.sort(Comparator.comparing(Cita::getFecha_de_cita));
-	    }
-
-		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
-		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-
-		model.addAttribute("yourSet", yourSet);
-	    model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaRecetas", listaRecetas);
-		model.addAttribute("title", "Paciente");
-		model.addAttribute("subtitle", "Mis citas");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "paciente/sidebar.html");
-		model.addAttribute("content", "paciente/citas.html");
 		return "layout";
 	}
 	
@@ -538,7 +392,6 @@ public class PacienteControlador {
 		return "layout";
 	}
 
-	
 	@GetMapping("/paciente/cuenta")
 	public String formularioEditar(Model model,HttpServletRequest request, Authentication authentication,
 	   @RequestParam(required = false) String edit_success,

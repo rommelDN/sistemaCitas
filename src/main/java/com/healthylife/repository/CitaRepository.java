@@ -38,23 +38,32 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 
 	/* PAGE */
 	@Query("SELECT c FROM Cita c ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> findAll(Pageable pageable);
+	Page<Cita> findAll(Pageable pageable); //para asistentes
 	
 	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> findByIdPaciente(Integer id_paciente, Pageable pageable);
+	Page<Cita> findByIdPaciente(Integer id_paciente, Pageable pageable); //para pacientes
 
 	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> findByIdDoctor(@Param("id_doctor") Integer id_doctor, Pageable pageable);
+	Page<Cita> findByIdDoctor(@Param("id_doctor") Integer id_doctor, Pageable pageable); //para doctores
 	
-	//Para filtrar citas por especialidad -> obtener especialidad por id doctor
-	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor AND c.id_paciente.id = :id_paciente")
-	Page<Cita> PagefindAllByEspecialidad(@Param("id_doctor") Integer id_doctor, @Param("id_paciente") Integer id_paciente, Pageable pageable);
-	
+	// Filtrar citas por especialidad
 	@Query("SELECT c FROM Cita c WHERE c.id_doctor.especialidad = :especialidad")
 	Page<Cita> PageCitasByEspecialidad(@Param("especialidad") String especialidad, Pageable pageable);
 	
-	
+	//filtrar citas por especialidad - paciente
 	@Query("SELECT c FROM Cita c WHERE c.id_doctor.especialidad = :especialidad AND c.id_paciente.id = :id_paciente")
 	Page<Cita> PageCitasByEspecialidadUser(@Param("especialidad") String especialidad, @Param("id_paciente") Integer id_paciente, Pageable pageable);
+	
+	@Query("SELECT c FROM Cita c WHERE c.estado = :estado AND c.id_paciente.id = :id_paciente")
+	Page<Cita> PageCitasByEstadoUser(@Param("estado") Boolean estado, @Param("id_paciente") Integer id_paciente, Pageable pageable);
+
+	@Query("SELECT c FROM Cita c WHERE c.triaje = :triaje AND c.id_paciente.id = :id_paciente")
+	Page<Cita> PageCitasByTriajeUser(@Param("triaje") Boolean triaje, @Param("id_paciente") Integer id_paciente, Pageable pageable);
+
+	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> PageCitasFilterFechaDesc(Integer id_paciente, Pageable pageable); 
+	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente ORDER BY c.fecha_de_cita ASC")
+	Page<Cita> PageCitasFilterFechaAsc(Integer id_paciente, Pageable pageable); 
+	
 	
 }

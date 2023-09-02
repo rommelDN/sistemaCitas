@@ -139,6 +139,15 @@ h1, h2, h3, h4, h5, h6 {
 	}
 }
 
+.brand-web{
+	text-decoration: none;
+	color: #fff;
+}
+.brand-web:hover{
+	text-decoration: none;
+	color: #fff;
+}
+
 .btn-comand {
 	width: auto;
 	justify-content: end;
@@ -12312,6 +12321,9 @@ body.sidebar-toggled footer.sticky-footer {
 	}
 	.sidebar .sidebar-brand p{
 		font-size: 14px !important;
+	}
+	.brand-web{
+		font-size: 14px;
 	}
 
 	/* ICONOS MENU*/

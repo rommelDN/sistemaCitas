@@ -30,7 +30,7 @@ public interface UserService {
 	
 	public List<Users> ListarUserPac();
 	
-	public List<Users> listarEspecialidadPaciente(Integer id_paciente);
+	public List<String> listarEspecialidadPaciente(Integer id_paciente);
 	
 	/* Pagination */
 	public Page<Users> PageUserDoc(Pageable pageable);

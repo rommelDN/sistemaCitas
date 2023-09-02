@@ -45,6 +45,7 @@ public class CitaServiceImpl implements CitaService{
 		return citaRepository.findAllByPacienteId(id_paciente);
 	}
 
+	/*
 	@Override
 	public List<Cita> ListarCitasByEspecialidad(String especialidad ) {
 		List<Users> usersWithEspecialidad = userRepository.findByEspecialidad(especialidad);
@@ -58,33 +59,20 @@ public class CitaServiceImpl implements CitaService{
 
         return citasPorEspecialidad;
 	}
+	*/ 
 
 	@Override
 	public List<Cita> ListarCitasByDoctor(Integer id_doctor) {
 		return citaRepository.findAllByIdDoctor(id_doctor);
 	}
 
-	@Override
-	public List<Cita> CitasByEspecialidadAndPaciente(String especialidad, Integer id_paciente) {
-		List<Users> usersWithEspecialidad = userRepository.findByEspecialidad(especialidad);
-		List<Cita> citasPorEspecialidadYIdPaciente = new ArrayList<>();
-		
-		for (Users user : usersWithEspecialidad) {
-            if (user.getId().equals(id_paciente)) {
-                List<Cita> citasDeUsuario = citaRepository.findAllByPacienteId(id_paciente);
-                citasPorEspecialidadYIdPaciente.addAll(citasDeUsuario);
-            }
-        }
-		
-		return citasPorEspecialidadYIdPaciente;
-	}
 
 	@Override
 	public void delete(Integer citaId) {
 		citaRepository.deleteById(citaId);
 		
 	}
-
+ 
 	@Override
 	public Cita FindCitaById(Integer id_cita) {
 		Optional<Cita> citaOptional = citaRepository.findById(id_cita);
@@ -116,14 +104,30 @@ public class CitaServiceImpl implements CitaService{
 		return citaRepository.findAll(pageable);
 	}
 
-	@Override
-	public Page<Cita> PageListarByEspecialidad(Integer id_doctor, Integer id_paciente, Pageable pageable) {
-		return citaRepository.PagefindAllByEspecialidad(id_doctor, id_paciente, pageable);
-	}
 
 	@Override
 	public Page<Cita> PageCitasByEspecialidadAndUser(String especialidad, Integer id, Pageable pageable) {
 		return citaRepository.PageCitasByEspecialidadUser(especialidad, id, pageable);
+	} 
+
+	@Override
+	public Page<Cita> PageCitasByEstadoAndUser(Boolean estado, Integer id_paciente, Pageable pageable) {
+		return citaRepository.PageCitasByEstadoUser(estado, id_paciente, pageable);
+	}
+
+	@Override
+	public Page<Cita> PageCitasByTriajeAndUser(Boolean triaje, Integer id_paciente, Pageable pageable) {
+		return citaRepository.PageCitasByTriajeUser(triaje, id_paciente, pageable);
+	}
+
+	@Override
+	public Page<Cita> PageCitasByFechaDesc(Integer id_paciente, Pageable pageable) {
+		return citaRepository.PageCitasFilterFechaDesc(id_paciente, pageable);
+	}
+
+	@Override
+	public Page<Cita> PageCitasByFechaAsc(Integer id_paciente, Pageable pageable) {
+		return citaRepository.PageCitasFilterFechaAsc(id_paciente, pageable);
 	}
 	 
 	

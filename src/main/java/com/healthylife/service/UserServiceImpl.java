@@ -147,18 +147,18 @@ public class UserServiceImpl implements UserService{
 	}
 
 	@Override
-	public List<Users> listarEspecialidadPaciente(Integer id_paciente) {
+	public List<String> listarEspecialidadPaciente(Integer id_paciente) {
 		List<Cita> citas = citaRepository.findAllByPacienteId(id_paciente);
-		List<Users> doctores = new ArrayList<Users>();
+		List<String> especialidades = new ArrayList<String>();
 		//obtener doctores
 		for(Cita c : citas){
 			//Integer idDoc = c.getId_doctor().getId();
-			if(!doctores.contains(c.getId_doctor())){
-				doctores.add(c.getId_doctor());
+			if(!especialidades.contains(c.getId_doctor().getEspecialidad())){
+				especialidades.add(c.getId_doctor().getEspecialidad());
 			}
 		}
 		
-		return doctores;
+		return especialidades;
 	}
 
 

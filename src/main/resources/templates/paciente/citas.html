@@ -10,13 +10,13 @@
 					<form id="filtroForm" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelect" class="form-control filter-election" name="especialidad"  onclick="hiddenOption()">
 							<option disabled selected hidden>Especialidad</option>
-							<option th:each="doctor : ${doctores}" th:value="${doctor.especialidad}" th:text="${doctor.especialidad}"></option>
+							<option th:each="especialidad : ${especialidades}" th:value="${especialidad}" th:text="${especialidad}"></option>
 						</select>
 						<button type="submit" style="display: none;">Filtrar</button>
 					</form>
 				</div>
 				<div class="col-auto filter-column">
-					<form id="filtroFormEstado" th:action="@{/healthylife/paciente/filtrar-cita-estado}" method="post">
+					<form id="filtroFormEstado" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelectEstado" class="form-control filter-election" name="estado" onclick="hiddenOption()">
 							<option value="true">Estado (concluido)</option>
 							<option value="false">Estado (activo)</option>
@@ -28,7 +28,7 @@
 					
 				</div>
 				<div class="col-auto filter-column">
-					<form id="filtroFormTriaje" th:action="@{/healthylife/paciente/filtrar-cita-triaje}" method="post">
+					<form id="filtroFormTriaje" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelectTriaje" class="form-control filter-election" name="triaje" onclick="hiddenOption()">
 							<option value="true">Triaje (aprobado)</option>
 							<option value="false">Triaje (en proceso)</option>
@@ -50,8 +50,8 @@
 				</div>
 				<!-- Citas por fecha -->
 				<div class="col-auto filter-column-order">
-					<form id="filtroFormFecha" th:action="@{/healthylife/paciente/filtrar-cita-fecha}" method="post">
-						<select id="filtroSelectFecha" class="form-control filter-election" name="fecha" onclick="hiddenOption()">
+					<form id="filtroFormFecha" th:action="@{/healthylife/paciente/citas}" method="get">
+						<select id="filtroSelectFecha" class="form-control filter-election" name="order" onclick="hiddenOption()">
 							<option value="des">Mas recientes</option>
 							<option value="asc">Mas antiguas</option>
 							<option disabled selected hidden>Fecha</option>
@@ -63,20 +63,6 @@
 		</div>
 	</div>
 	
-	<!--  
-	<div class="mt-4">
-		
-			<div class="d-flex alert alert-warning" role="alert" th:if="${listaCitas.isEmpty()}">
-			  	<div class="p-2 flex-grow-1 bd-highlight">
-			  		<strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span> </strong> No tienes citas registradas en el sistema.
-			  	</div>
-			  	<div class="p-2 bd-highlight">
-			  		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="width: 2rem; height: 2rem; background: none; border: none;">
-					 		<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" /></svg>
-					 </button>
-				</div>
-			</div>
-		</div>-->
 	<div class="notification show-notification" th:if="${citaPage.isEmpty()}" style="background-color: #D89C39;">
     	<span><strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span></strong> No se encontraron citas.</span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
@@ -325,13 +311,13 @@
 	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
 	     <ul class="pagination justify-content-center">
 	        <li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},page=0)}">&laquo; Inicio</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estadoParse},triaje=${triajeParse},order=${order},page=0)}">&laquo; </a>
 			</li>
 			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
-	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, especialidad=${especialidad} )}" th:text="${pageNumber} + 1"></a>
+	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, especialidad=${especialidad}, estado=${estadoParse}, triaje=${triajeParse}, order=${order} )}" th:text="${pageNumber} + 1"></a>
 	        </li>
 			<li class="page-item">
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad}, page=${citaPage.totalPages - 1})}">Fin &raquo;</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estadoParse},triaje=${triajeParse}, order=${order},page=${citaPage.totalPages - 1})}"> &raquo;</a>
 			</li>
 	     </ul>
     </nav>
