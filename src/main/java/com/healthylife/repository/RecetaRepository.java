@@ -24,4 +24,9 @@ public interface RecetaRepository  extends JpaRepository<Receta, Integer> {
 	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente ORDER BY r.id_cita DESC")
 	Page<Receta> findAllByIdPaciente(Integer id_paciente, Pageable pageable);
 
+	@Query("SELECT r FROM Receta r WHERE r.id_cita.id_doctor.especialidad = :especialidad AND r.id_cita.id_paciente.id = :id_paciente ORDER BY r.id_cita.fecha_de_cita DESC")
+	Page<Receta> PageRecetaFilterEsp(@Param("especialidad") String especialidad, @Param("id_paciente") Integer id_paciente, Pageable pageable);
+
+	@Query("SELECT  r FROM  Receta r  WHERE r.id_cita.id_paciente.id = :id_paciente ORDER BY r.id_cita ASC")
+	Page<Receta> findAllByIdPacienteAsc(Integer id_paciente, Pageable pageable); //ordenar ascendente
 }

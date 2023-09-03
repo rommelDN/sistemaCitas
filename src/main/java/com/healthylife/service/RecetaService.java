@@ -15,5 +15,10 @@ public interface RecetaService {
 	public List<Receta> findByidIn(List<Integer> idCitas);
 	public List<Receta> findByid_paciente(Integer id_paciente);
 	public List<Receta> findByIdPacienteAndEspecialidad(Integer id_paciente, String especialidad);
-	public Page<Receta> ListarByIdPaciente(Integer id_paciente, Pageable pageable);
+	public Page<Receta> PageByIdPaciente(Integer id_paciente, Pageable pageable);
+	
+	// Filtro de recetas para Pacientes
+	public Page<Receta> PageRecetasFilterEsp(Integer id, String esp, Pageable pageable);
+
+	public Page<Receta> PageRecetasOrderAsc(Integer id_pac, Pageable pageable);
 }

@@ -10,7 +10,7 @@ import java.time.ZoneId;
 import java.util.HashSet;
 
 // import java.util.Arrays;
-import java.util.Collections;
+// import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -222,7 +222,7 @@ public class PacienteControlador {
 		@RequestParam(required = false) String create_success,
 		@RequestParam(required = false) String delete_success,
 		@RequestParam(name = "page", defaultValue = "0") int page,
-		@RequestParam(name = "size", defaultValue = "6") int size) {
+		@RequestParam(name = "size", defaultValue = "9") int size) {
 
 
 		if (create_success != null) {
@@ -265,8 +265,8 @@ public class PacienteControlador {
 		model.addAttribute("citaPage", citaPage);
 		//atributos para filtrar
 		model.addAttribute("especialidad", especialidad);
-		model.addAttribute("estadoParse", estadoParse);
-		model.addAttribute("triajeParse", triajeParse);
+		model.addAttribute("estado", estado);
+		model.addAttribute("triaje", triaje);
 		model.addAttribute("order", order);
 		
 		/* Especialidades de doctores para Filtro*/ 
@@ -292,97 +292,41 @@ public class PacienteControlador {
 
 	@GetMapping("/paciente/recetas")
 	public String recetas(Receta receta, Model model, HttpServletRequest request, Authentication authentication,
+			@RequestParam(required = false) String especialidad,
+			@RequestParam(required = false) String order,
 			@RequestParam(name = "page", defaultValue = "0") int page,
-	        @RequestParam(name = "size", defaultValue = "6") int size) {
+	        @RequestParam(name = "size", defaultValue = "9") int size) {
 		String currentUrl = request.getRequestURI();
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
+		String nombreUsuario = user.getNombre() + " " + user.getApellido();
 
-		/* Page */
 		Pageable pageable = PageRequest.of(page, size);
-		Page<Receta> RecetaPage = recetaService.ListarByIdPaciente(user.getId(), pageable);
-		model.addAttribute("RecetaPage", RecetaPage);
+		/* Page */
+		Page<Receta> RecetaPage;
 		
-		
-		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
-		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
-		List<Users> doctores = userService.ListarUserDoc();
-
-		// Obtener lista de doctores por ID
-		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
-		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-
-		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("doctores", doctores);
-		model.addAttribute("listaRecetas", listaRecetas);
-
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("title", "Paciente");
-		model.addAttribute("subtitle", "Mis recetas");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "paciente/sidebar.html");
-		model.addAttribute("content", "paciente/recetas.html");
-		return "layout";
-	}
-	
-	@PostMapping("/paciente/filtrar-receta-especialidad")
-	public String FiltrarRecetaEspecialidad(@RequestParam("especialidad") String especialidad, Model model, HttpServletRequest request, Authentication authentication) {
-		String currentUrl = request.getRequestURI();
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		List<Receta> listaRecetas = recetaService.findByIdPacienteAndEspecialidad(user.getId(), especialidad);
-		List<Users> doctores = userService.ListarUserDoc();
-		List<Cita> listaCitas = citaService.ListarAllCita();
-		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
-		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		Set<String> yourSet = userService.espDoctor(listaDoctores);
-
-		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("doctores", doctores);
-		model.addAttribute("listaRecetas", listaRecetas);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("title", "Paciente");
-		model.addAttribute("subtitle", "Mis recetas");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "paciente/sidebar.html");
-		model.addAttribute("content", "paciente/recetas.html");
-		return "layout";
-	}
-	
-	@PostMapping("/paciente/filtrar-receta-fecha")
-	public String FiltrarRecetasPorFecha(@RequestParam("orden") String orden, Model model, HttpServletRequest request, Authentication authentication) {
-		String currentUrl = request.getRequestURI();
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		List<Receta> listaRecetas = recetaService.findByid_paciente(user.getId());
-		List<Users> doctores = userService.ListarUserDoc();
-		List<Cita> listaCitas = citaService.ListarByidAllcitas(user.getId());
-		if(orden.equals("reciente")) {
-			Collections.reverse(listaRecetas);
-		}else if(orden.equals("antiguo")) {
-			return "redirect:/healthylife/paciente/recetas";
+		if(especialidad != null && !especialidad.isEmpty()) {
+			RecetaPage = recetaService.PageRecetasFilterEsp(user.getId(), especialidad, pageable);
+		}else if (order != null && !order.isEmpty()) {
+			if(order.equals("asc")){
+				RecetaPage = recetaService.PageRecetasOrderAsc(user.getId(), pageable); //lista recetas asc
+			}else {
+				RecetaPage = recetaService.PageByIdPaciente(user.getId(), pageable); //lista recetas desc
+			}
+		}else {
+			RecetaPage = recetaService.PageByIdPaciente(user.getId(), pageable);
 		}
+	
+		model.addAttribute("RecetaPage", RecetaPage);
+		model.addAttribute("especialidad", especialidad);
+		model.addAttribute("order", order);
 
+		// Obtener lista de doctores por ID - Obtener especialidades
 		List<Cita> listaCitasAll = citaService.ListarByidAllcitas(user.getId());
 		Set<Integer> doctorIds = userService.espCita(listaCitasAll);
 		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
 		Set<String> yourSet = userService.espDoctor(listaDoctores);
 
 		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("listaCitas", listaCitas);
-		model.addAttribute("doctores", doctores);
-		model.addAttribute("listaRecetas", listaRecetas);
 		model.addAttribute("nombreUsuario", nombreUsuario);
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mis recetas");

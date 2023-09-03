@@ -87,7 +87,7 @@
 						<div class="row mb-3">
 							<div class="col-auto">
 								<p class="tx-small tx-bold" style="margin-top: 2px !important;"
-									 th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
+									 th:text="${#dates.format(cita.fecha_de_cita, 'h:mm a - dd/MM/yyyy')}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -311,13 +311,13 @@
 	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
 	     <ul class="pagination justify-content-center">
 	        <li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estadoParse},triaje=${triajeParse},order=${order},page=0)}">&laquo; </a>
+				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estado},triaje=${triaje},order=${order},page=0)}">&laquo; </a>
 			</li>
 			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
-	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, especialidad=${especialidad}, estado=${estadoParse}, triaje=${triajeParse}, order=${order} )}" th:text="${pageNumber} + 1"></a>
+	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, especialidad=${especialidad}, estado=${estado}, triaje=${triaje}, order=${order} )}" th:text="${pageNumber} + 1"></a>
 	        </li>
 			<li class="page-item">
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estadoParse},triaje=${triajeParse}, order=${order},page=${citaPage.totalPages - 1})}"> &raquo;</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estado},triaje=${triaje}, order=${order},page=${citaPage.totalPages - 1})}"> &raquo;</a>
 			</li>
 	     </ul>
     </nav>

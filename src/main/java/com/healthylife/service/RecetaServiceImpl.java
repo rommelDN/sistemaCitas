@@ -62,8 +62,17 @@ public class RecetaServiceImpl implements RecetaService{
 	}
 
 	@Override
-	public Page<Receta> ListarByIdPaciente(Integer id_paciente, Pageable pageable) {
+	public Page<Receta> PageByIdPaciente(Integer id_paciente, Pageable pageable) {
 		return recetaRepository.findAllByIdPaciente(id_paciente, pageable);
 	}
 
+	@Override
+	public Page<Receta> PageRecetasFilterEsp(Integer id, String esp, Pageable pageable) {
+		return recetaRepository.PageRecetaFilterEsp(esp, id, pageable);
+	}
+
+	@Override
+	public Page<Receta> PageRecetasOrderAsc(Integer id_pac, Pageable pageable){
+		return recetaRepository.findAllByIdPacienteAsc(id_pac, pageable);
+	}
 }

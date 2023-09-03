@@ -7,8 +7,8 @@
 						class="filter-img-size">
 				</a>
 				<div class="col-auto filter-column">
-					<form id="filtroFormEspecialidad" th:action="@{/healthylife/paciente/filtrar-receta-especialidad}"
-						method="POST">
+					<form id="filtroFormEspecialidad" th:action="@{/healthylife/paciente/recetas}"
+						method="get">
 						<select id="filtroSelectEspecialidad" class="form-control filter-election" name="especialidad"
 							onclick="hiddenOption()">
 							<option disabled selected hidden>Especialidad</option>
@@ -29,11 +29,11 @@
 					</a>
 				</div>
 				<div class="col-auto filter-column-order">
-					<form id="filtroFormOrden" th:action="@{/healthylife/paciente/filtrar-receta-fecha}" method="POST">
-						<select id="filtroSelectOrden" class="form-control filter-election" name="orden"
+					<form id="filtroFormOrden" th:action="@{/healthylife/paciente/recetas}" method="get">
+						<select id="filtroSelectOrden" class="form-control filter-election" name="order"
 							onclick="hiddenOption()">
-							<option value="reciente">Mas Reciente</option>
-							<option value="antiguo">Mas antiguo</option>
+							<option value="desc">Mas Reciente</option>
+							<option value="asc">Mas antiguo</option>
 							<option disabled selected hidden>Orden</option>
 						</select>
 						<button type="submit" style="display: none;"></button>
@@ -43,7 +43,7 @@
 		</div>
 	</div>
 
-	<div class="notification show-notification" th:if="${listaRecetas.isEmpty()}" style="background-color: #D89C39;">
+	<div class="notification show-notification" th:if="${RecetaPage.isEmpty()}" style="background-color: #D89C39;">
 		<span><strong>Bienvenido <span th:text="${nombreUsuario + '!'}"></span></strong> No se encontraron
 			recetas.</span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
@@ -76,14 +76,10 @@
 					</div>
 					<div class="col-10">
 
-						<div class="row mb-3" th:with="prevCitaId=${null}">
-							<div class="col-auto" th:each="cita : ${listaCitas}"
-								th:if="${cita.id} == ${receta.id_cita.id}">
-								<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-									<p class="tx-small tx-bold" style="margin-top: 2px !important;"
-										th:text="${#dates.format(cita.fecha_de_cita, 'HH:mm - dd/MM/yyyy')}"></p>
-									<span th:with="prevCitaId=${cita.id}"></span>
-								</div>
+						<div class="row mb-3">
+							<div class="col-auto">
+								<p class="tx-small tx-bold" style="margin-top: 2px !important;"
+									th:text="${#dates.format(receta.id_cita.fecha_de_cita, 'h:mm a - dd/MM/yyyy')}"></p>
 							</div>
 						</div>
 
@@ -177,25 +173,11 @@
 									<div class="col-auto">
 										<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 									</div>
-									<div th:with="prevCitaId=${null}">
-										<div class="col-auto" th:each="cita : ${listaCitas}"
-											th:if="${cita.id} == ${receta.id_cita.id}">
+									<div>
+										<div class="col-auto">
 
-											<div th:if="${prevCitaId == null || prevCitaId != cita.id}">
-												<div th:with="prevDoctorId=${null}">
-													<div th:each="doctor : ${doctores}"
-														th:if="${doctor.id} == ${cita.id_doctor.id}">
-														<div
-															th:if="${prevDoctorId == null || prevDoctorId != cita.id_doctor.id}">
-															<p class="tx-black tx-medium"
-																style="margin-top: 2px !important;"
-																th:text="${doctor.especialidad}"></p>
-															<span th:with="prevDoctorId=${doctor.id}"></span>
-														</div>
-													</div>
-												</div>
-												<span th:with="prevCitaId=${cita.id}"></span>
-											</div>
+											<p class="tx-black tx-medium" style="margin-top: 2px !important;"
+											th:text="${receta.id_cita.id_doctor.especialidad}"></p>
 										</div>
 									</div>
 
@@ -234,13 +216,13 @@
 	<nav aria-label="Page navigation example" th:if="${RecetaPage.totalPages > 1}" class="py-4">
 		 <ul class="pagination justify-content-center">
 		    <li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=0)}">&laquo; Inicio</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=0,especialidad=${especialidad},order=${order})}">&laquo;</a>
 			</li>
 			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, RecetaPage.totalPages - 1)}" th:classappend="${pageNumber == RecetaPage.number ? 'active' : ''}">
-		      	<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+		      	<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=${pageNumber}, especialidad=${especialidad}, order=${order})}" th:text="${pageNumber} + 1"></a>
 		    </li>
 			<li class="page-item">
-				<a class="page-link" th:href="@{/healthylife/paciente/recetas(page=${RecetaPage.totalPages - 1})}">Fin &raquo;</a>
+				<a class="page-link" th:href="@{/healthylife/paciente/recetas(especialidad=${especialidad},order=${order},page=${RecetaPage.totalPages - 1})}"> &raquo;</a>
 			</li>
 		</ul>
     </nav>
