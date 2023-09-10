@@ -1,5 +1,6 @@
 <div class="container py-5" xmlns:th="http://www.thymeLeaf.org">
 	<div class="row justify-content-end">
+
 		<div class="col-auto col-xl-auto py-3">
 			<div class="search-box">
 				<form th:action="@{/healthylife/asistente}" method="get">
@@ -13,11 +14,13 @@
 
 		<div class="row justify-content-end col-12 col-xl-auto">
 			<div class="col-auto py-3">
-				<div class="row m-0">
-					<a type="button" id="filter-button" class="col-auto">
-						<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
-					</a>
-					<div class="col-auto filter-column">
+				<div class="row justify-content-end">
+					<div class="col-auto col-xl-auto justify-content-end">
+						<a type="button" id="filter-button" class="col-auto">
+							<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
+						</a>
+					</div>
+					<div class="col-auto col-xl-auto filter-column justify-content-end">
 						<form id="filtroFormTriaje" th:action="@{/healthylife/asistente}" method="get">
 							<select id="filtroSelectTriaje" class="form-control filter-election" name="triaje" onclick="hiddenOption()">
 								<option value="false">Triaje (en espera)</option>
@@ -27,7 +30,7 @@
 							<button type="submit" style="display: none;"></button>
 						</form>
 					</div>
-					<div class="col-auto filter-column">
+					<div class="col-auto col-xl-auto filter-column justify-content-end">
 						<form id="filtroFormDoctor" th:action="@{/healthylife/asistente}" method="get">
 							<select id="filtroSelectDoctor" class="form-control filter-election" name="doctor" onclick="hiddenOption()" >
 								<option th:each="doctor : ${doctores}"

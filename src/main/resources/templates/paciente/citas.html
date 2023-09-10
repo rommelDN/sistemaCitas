@@ -1,12 +1,14 @@
 <div class="container mt-5" xmlns:th="http://www.thymeLeaf.org">
 
 	<div class="row justify-content-end">
-		<div class="col-auto">
-			<div class="row m-0">
-				<a type="button" id="filter-button" class="col-auto">
-					<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
-				</a>
-				<div class="col-auto filter-column">
+		<div class="col-auto py-1">
+			<div class="row justify-content-end">
+				<div class="col-auto col-xl-auto justify-content-end">
+					<a type="button" id="filter-button">
+						<img th:src="@{'/img/filter.png'}" alt="filter" class="filter-img-size">
+					</a>
+				</div>
+				<div class="col-auto col-xl-auto filter-column justify-content-end">
 					<form id="filtroForm" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelect" class="form-control filter-election" name="especialidad"  onclick="hiddenOption()">
 							<option disabled selected hidden>Especialidad</option>
@@ -15,7 +17,7 @@
 						<button type="submit" style="display: none;">Filtrar</button>
 					</form>
 				</div>
-				<div class="col-auto filter-column">
+				<div class="col-auto col-xl-auto filter-column justify-content-end">
 					<form id="filtroFormEstado" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelectEstado" class="form-control filter-election" name="estado" onclick="hiddenOption()">
 							<option value="true">Estado (concluido)</option>
@@ -27,7 +29,7 @@
 					</form>
 					
 				</div>
-				<div class="col-auto filter-column">
+				<div class="col-auto col-xl-auto filter-column justify-content-end">
 					<form id="filtroFormTriaje" th:action="@{/healthylife/paciente/citas}" method="get">
 						<select id="filtroSelectTriaje" class="form-control filter-election" name="triaje" onclick="hiddenOption()">
 							<option value="true">Triaje (aprobado)</option>
@@ -41,7 +43,7 @@
 			</div>
 		</div>
 
-		<div class="col-auto">
+		<div class="col-auto py-1">
 			<div class="row m-0">
 				<div class="col-auto">
 					<a type="button" id="filter-button-order" class="input-group-append">
