@@ -18,5 +18,5 @@ public interface TriajeRepository extends JpaRepository<Triaje, Long> {
 
 	//@Query("SELECT t FROM Triaje t JOIN Users u ON t.id_user = u.id WHERE u.dni = :dni ORDER BY t.fecha_realizado DESC")
 	@Query("SELECT t FROM Triaje t WHERE t.id_user.dni = :dni ORDER BY t.fecha DESC")
-	Page<Triaje> findAllTriajesDNI(@Param("dni") Integer dni, Pageable pageable);
+	Page<Triaje> findAllTriajesDNI(@Param("dni") String dni, Pageable pageable);
 }

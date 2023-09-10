@@ -130,6 +130,40 @@ public class CitaServiceImpl implements CitaService{
 		return citaRepository.PageCitasFilterFechaAsc(id_paciente, pageable);
 	}
 	 
-	
-	
+	@Override
+	public Page<Cita> DoctorPageCitasEstado(Boolean estado, Integer id_doctor, Pageable pageable){
+		return citaRepository.DoctorPageCitasEstado(estado, id_doctor, pageable);
+	}
+
+	@Override
+	public Page<Cita> DoctorPageCitasAsc(Integer id, Pageable page){
+		return citaRepository.DoctorPageCitasAsc(id, page);
+	}
+
+	@Override
+	public Page<Cita> DoctorPageCitasByDNI(Integer id_doctor, String dni, Pageable pageable){
+		return citaRepository.DoctorCitasDniUsuario(id_doctor, dni, pageable);
+	}
+
+	@Override
+	public Page<Cita> AsistentePageCitasByDni(String dni, Pageable page){
+		return citaRepository.AsistenteCitasDniPaciente(dni, page);
+	}
+
+	@Override
+	public Page<Cita> AsistentePageCitasFilterTriaje(Boolean triaje, Pageable pageable){
+		return citaRepository.AsistenteFilterCitasTriaje(triaje, pageable);
+	}
+	@Override
+	public Page<Cita> AsistentePageCitasFilterAsc(Pageable pageable){
+		return citaRepository.AsistenteFilterCitasAsc(pageable);
+	}
+	@Override
+	public Page<Cita> AsistentePageCitasFilterDesc(Pageable pageable){
+		return citaRepository.AsistenteFilterCitasDesc(pageable);
+	}
+	@Override
+	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id, Pageable pageable){
+		return citaRepository.AsistenteFilterCitasIdDoctor(id, pageable);
+	}
 }

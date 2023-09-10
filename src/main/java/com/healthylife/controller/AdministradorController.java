@@ -386,7 +386,7 @@ public class AdministradorController {
 
 			String nombre = users.getNombre();
 			String apellido = users.getApellido();
-			Integer dni = users.getDni();
+			String dni = users.getDni();
 			String email = users.getEmail();
 			String direccion = users.getDireccion();
 			String especialidad = users.getEspecialidad();
@@ -554,7 +554,7 @@ public class AdministradorController {
 
 			String nombre = users.getNombre();
 			String apellido = users.getApellido();
-			Integer dni = users.getDni();
+			String dni = users.getDni();
 			String email = users.getEmail();
 			String direccion = users.getDireccion();
 			Integer telefono = users.getTelefono();

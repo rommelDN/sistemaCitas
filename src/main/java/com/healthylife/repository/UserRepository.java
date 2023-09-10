@@ -23,7 +23,7 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	List<Users> findAllPac();
 	
 	@Query("SELECT u FROM Users u WHERE u.dni = :dni")
-	List<Users> findByDni(@Param("dni") Integer dni);
+	List<Users> findByDni(@Param("dni") String dni);
 	
 	@Query("SELECT u FROM Users u WHERE u.email = :email")
 	Users findByEmail(@Param("email") String email);

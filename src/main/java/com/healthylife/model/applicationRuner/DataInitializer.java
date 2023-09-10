@@ -47,7 +47,7 @@ public class DataInitializer implements ApplicationRunner {
 			Users admin = new Users();
 			admin.setApellido("Admin");
 			admin.setDireccion("Admin");
-			admin.setDni(12312323);
+			admin.setDni("12312323");
 			admin.setEmail("Admin#$2E@gmail.com");
 			admin.setNombre("Admin");
 			admin.setPassword(encryptedPassword);

@@ -40,7 +40,6 @@ import com.healthylife.service.HorariosService;
 import com.healthylife.service.RecetaService;
 import com.healthylife.service.UserService;
 
-
 import java.util.ArrayList;
 import java.util.Set;
 // import java.util.logging.Logger;
@@ -49,7 +48,6 @@ import java.util.Set;
 
 @RequestMapping("/healthylife")
 public class PacienteControlador {
-
 
 	// @Autowired
 	// private DoctorServicio doctorServicio;
@@ -79,10 +77,6 @@ public class PacienteControlador {
 		}
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
 		// List<DoctorApi> listaDoctores = doctorServicio.Listar();
 		Set<String> yourSet = new HashSet<>();
 		List<Users> listaDoctores = userService.ListarUserDoc();
@@ -92,16 +86,15 @@ public class PacienteControlador {
 			yourSet.add(doctor.getEspecialidad());
 		}
 
-		String currentUrl = request.getRequestURI();
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Inicio");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("idPaciente", user.getId());
 
 		model.addAttribute("yourSet", yourSet);
 		model.addAttribute("doctores", listaDoctores);
 		model.addAttribute("horarios", listaHorarios);
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 
 		model.addAttribute("sidebar", "paciente/sidebar.html");
 		model.addAttribute("content", "paciente/index.html");
@@ -154,17 +147,14 @@ public class PacienteControlador {
 			String firstEmptyField = getFirstEmptyField(cita);
 			return "redirect:/healthylife/paciente?error_field=" + firstEmptyField;
 		}
-
 		// Validar fecha anterior a la fecha actual
 		Date date = cita.getFecha_de_cita();
 		Instant instant = date.toInstant();
 		LocalDate citaDate = instant.atZone(ZoneId.systemDefault()).toLocalDate();
 		LocalDate currentDate = LocalDate.now();
-
 		if (citaDate.isBefore(currentDate)) {
 			return "redirect:/healthylife/paciente?error_date";
 		}
-
 		Users IdDOC = cita.getId_doctor();
 		Integer doctorId = IdDOC.getId();
 		Date citaDateTime = cita.getFecha_de_cita();
@@ -177,11 +167,8 @@ public class PacienteControlador {
 	@PostMapping("/guardar-cita")
 	public String guardarCita(@ModelAttribute("cita") @Validated Cita cita,
 		  @RequestParam("date_cita") String dateCita, Model model, Authentication authentication) {
-
 		List<Users> listaDoctores = userService.ListarUserDoc();
 		model.addAttribute("doctores", listaDoctores);
-
-		
 		Users user = userService.getUserByEmail(authentication.getName());
 		Integer idUser = user.getId();
 		Users id_paciente = cita.getId_paciente();
@@ -201,16 +188,12 @@ public class PacienteControlador {
 			} catch (ParseException e) {
 				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
 			}
-
 			newCita.setTriaje(false);
-
 			citaService.create(newCita);
 			return "redirect:/healthylife/paciente/citas?create_success";
-			
 		}else {
 			return "redirect:/healthylife/paciente/citas";
 		}
-		
 	}
 
 	@GetMapping("/paciente/citas")
@@ -237,7 +220,6 @@ public class PacienteControlador {
 
 		String currentUrl = request.getRequestURI();
 		Users user = userService.getUserByEmail(authentication.getName());
-		String nombreUsuario =  user.getNombre() + " " + user.getApellido();
 		Pageable pageable = PageRequest.of(page, size);
 		
 		//Parsear para filtrar
@@ -284,7 +266,7 @@ public class PacienteControlador {
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mis citas");
 		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("sidebar", "paciente/sidebar.html");
 		model.addAttribute("content", "paciente/citas.html");
 		return "layout";
@@ -298,7 +280,6 @@ public class PacienteControlador {
 	        @RequestParam(name = "size", defaultValue = "9") int size) {
 		String currentUrl = request.getRequestURI();
 		Users user = userService.getUserByEmail(authentication.getName());
-		String nombreUsuario = user.getNombre() + " " + user.getApellido();
 
 		Pageable pageable = PageRequest.of(page, size);
 		/* Page */
@@ -327,7 +308,7 @@ public class PacienteControlador {
 		Set<String> yourSet = userService.espDoctor(listaDoctores);
 
 		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mis recetas");
 		model.addAttribute("currentUrl", currentUrl);
@@ -352,14 +333,11 @@ public class PacienteControlador {
 		}
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
 		
 		Integer id = user.getId();
 		String nombre = user.getNombre();
 		String apellido = user.getApellido();
-		Integer dni = user.getDni();
+		String dni = user.getDni();
 		String email = user.getEmail();
 		String direccion = user.getDireccion();
 		Integer telefono = user.getTelefono();
@@ -379,11 +357,9 @@ public class PacienteControlador {
 		usuario.setEspecialidad(especialidad);
 		usuario.setId_tipouser(id_user);
 		
-		
 		model.addAttribute("user", usuario);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		String currentUrl = request.getRequestURI();
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mi cuenta");
 		model.addAttribute("sidebar", "paciente/sidebar.html");

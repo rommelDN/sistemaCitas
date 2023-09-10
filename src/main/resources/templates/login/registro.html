@@ -1,5 +1,5 @@
 
-<form action="/healthylife/registrar" method="POST" th:object="${users}" class="p-sm-4 pb-sm-0" xmlns:th="http://www.thymeLeaf.org" xmlns:sec="http://www.springframework.org/security/tags">
+<form th:action="@{/healthylife/registrar}" method="POST" th:object="${users}" class="p-sm-4 pb-sm-0" xmlns:th="http://www.thymeLeaf.org" xmlns:sec="http://www.springframework.org/security/tags">
 	<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
              th:text="${mensaje}"
              class="alert text-center">
@@ -42,9 +42,9 @@
 				<h2>DNI</h2>
 			</label>
 			<div>
-				<input name="dni" type="number" class="form-control input-class" id="inputDni"
-							 placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
-							 th:value="${session.users != null ? session.users.dni : ''}">
+				<input name="dni" type="text" class="form-control input-class" id="inputDni"
+					placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
+					th:value="${session.users != null ? session.users.dni : ''}">
 			</div>
 		</div>
 		<div class="col-sm-6">
@@ -53,8 +53,8 @@
 			</label>
 			<div>
 				<input name="telefono" type="number" class="form-control input-class"
-							 placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
-							 th:value="${session.users != null ? session.users.telefono : ''}">
+				placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
+				th:value="${session.users != null ? session.users.telefono : ''}">
 			</div>
 		</div>
 	</div>

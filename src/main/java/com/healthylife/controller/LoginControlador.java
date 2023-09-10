@@ -1,37 +1,18 @@
 package com.healthylife.controller;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
-
-import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
-import org.springframework.web.client.RestTemplate;
-
-import jakarta.validation.Valid;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.healthylife.model.TipoUser;
 import com.healthylife.model.Users;
@@ -155,7 +136,7 @@ public class LoginControlador {
 
 			String nombre = users.getNombre();
 			String apellido = users.getApellido();
-			Integer dni = users.getDni();
+			String dni = users.getDni();
 			String email = users.getEmail();
 			String direccion = users.getDireccion();
 			Integer telefono = users.getTelefono();
@@ -186,7 +167,7 @@ public class LoginControlador {
 			}
 
 			// Validar el DNI
-			if (String.valueOf(users.getDni()).length() < 8) {
+			if (String.valueOf(users.getDni()).length() < 8 ) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_dni";

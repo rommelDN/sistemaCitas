@@ -60,7 +60,7 @@ public class UserServiceImpl implements UserService{
 	}
 
 	@Override
-	public List<Users> findBydni(Integer dni) {
+	public List<Users> findBydni(String dni) {
 		return userRepository.findByDni(dni);
 	}
 

@@ -2,7 +2,6 @@ package com.healthylife.model;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -15,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name="Users")
@@ -35,7 +35,7 @@ public class Users {
     private String apellido;
 	
 	@Column(name = "dni",nullable = false,unique = true,length = 8)
-    private Integer dni;
+    private String dni;
 	
 	@Column(name = "email",nullable = false,length = 200)
     private String email;
@@ -66,7 +66,7 @@ public class Users {
 	}
 
 
-	public Users(Integer id, TipoUser id_tipouser, String nombre, String apellido, Integer dni, String email,
+	public Users(Integer id, TipoUser id_tipouser, String nombre, String apellido, String dni, String email,
 			String direccion, Integer telefono, String password, String especialidad, Date fecha_registro,
 			List<Triaje> trijaes, List<Cita> citas) {
 		super();
@@ -126,12 +126,12 @@ public class Users {
 	}
 
 
-	public Integer getDni() {
+	public String getDni() {
 		return dni;
 	}
 
 
-	public void setDni(Integer dni) {
+	public void setDni(String dni) {
 		this.dni = dni;
 	}
 

@@ -34,4 +34,15 @@ public interface CitaService {
 	public Page<Cita> PageCitasByFechaDesc(Integer id_paciente, Pageable pageable);
 	public Page<Cita> PageCitasByFechaAsc(Integer id_paciente, Pageable pageable);
 	
+	/* --------------- Filtro de citas - Doctores -------------*/ 
+	public Page<Cita> DoctorPageCitasEstado(Boolean estado, Integer id_doctor, Pageable pageable);
+	public Page<Cita> DoctorPageCitasAsc(Integer id, Pageable page);
+	public Page<Cita> DoctorPageCitasByDNI(Integer id_doctor, String dni, Pageable page);
+
+	/* -----------Filtro Asistente--------------*/
+	public Page<Cita> AsistentePageCitasByDni(String dni, Pageable page);
+	public Page<Cita> AsistentePageCitasFilterTriaje(Boolean triaje, Pageable pageable);
+	public Page<Cita> AsistentePageCitasFilterAsc(Pageable pageable);
+	public Page<Cita> AsistentePageCitasFilterDesc(Pageable pageable);
+	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id, Pageable pageable);
 }

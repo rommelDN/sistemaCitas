@@ -38,7 +38,7 @@ public class TriajeServiceImpl implements TriajeService{
 	}
 
 	@Override
-	public List<Triaje> ListarByDNIAlltriaje(Integer dni) {
+	public List<Triaje> ListarByDNIAlltriaje(String dni) {
 		
 		List<Users> userWhitDni = userRepository.findByDni(dni);
 		List<Triaje> triajesPorDni = new ArrayList<>();
@@ -56,7 +56,7 @@ public class TriajeServiceImpl implements TriajeService{
 	}
 
 	@Override
-	public Page<Triaje> PageTriajesDNI(Integer dni, Pageable pageable) {
+	public Page<Triaje> PageTriajesDNI(String dni, Pageable pageable) {
 		return triajeRepository.findAllTriajesDNI(dni, pageable);
 	}
 

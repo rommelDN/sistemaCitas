@@ -2,7 +2,7 @@
 	<div class="row justify-content-center">
 		<div class="col-12 col-xl-6">
 			<div class="rounded-top rounded-4">
-				<form th:action="@{/healthylife/doctor/triajeDNI}" class="form-cita account-size" method="POST">
+				<form th:action="@{/healthylife/doctor/triajes}" class="form-cita account-size" method="get">
 
 					<div class="row mb-4 mt-4 justify-content-center">
 						<div class="col-auto">
@@ -15,7 +15,7 @@
 					<div class="row mb-4 justify-content-center">
 						<div class="col-10 col-md-5 col-xl-5">
 							<div class="input-container" style="width: 100%;">
-								<input type="number" class="form-control shadow-form" name="dni" oninput="validarLongitud(this)" placeholder="DNI" required>
+								<input type="text" class="form-control shadow-form" name="dni" oninput="validarLongitud(this)" placeholder="DNI" required th:value="${dni}">
 								<button class="btn btn-confirm-cita fix-border-btn" type="submit">
 									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
 										class="bi bi-search fix-search-btn" viewBox="0 0 16 16">
@@ -36,11 +36,11 @@
 					
 								
 							</div>
-							<div class="col-6 col-md-4 col-xl-4 mb-4">
+							<div class="col-12 col-md-4 col-xl-4 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Edad:</p>
 								<input type="text" class="form-control shadow-form"  disabled>
 							</div>
-							<div class="col-6 col-md-4 col-xl-4 mb-4">
+							<div class="col-12 col-md-4 col-xl-4 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Talla:</p>
 								<input type="text" class="form-control shadow-form" 
 									disabled>
@@ -60,12 +60,12 @@
 								<p class="t-sub-form mb-2 text-dark">Tipo sanguineo:</p>
 								<input type="text" class="form-control shadow-form"  disabled>
 							</div>
-							<div class="col-6 col-md-4 col-xl-4 mb-4">
+							<div class="col-12 col-md-4 col-xl-4 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Peso:</p>
 								<input type="text" class="form-control shadow-form" disabled>
 								
 							</div>
-							<div class="col-6 col-md-4 col-xl-4 mb-4">
+							<div class="col-12 col-md-4 col-xl-4 mb-4">
 								<p class="t-sub-form mb-2 text-dark">IMC</p>
 								<input type="text" class="form-control shadow-form"  disabled>
 							</div>
@@ -84,7 +84,7 @@
 						<div class="row justify-content-center" >
 							<div class="col-12 col-md-4 col-xl-4 mb-4">
 								<p class="t-sub-form mb-2 text-dark">DNI:</p>
-								<input type="text" class="form-control shadow-form" th:if="${user != null}" th:value="${user.dni}" disabled>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.id_user.dni}" disabled>
 							</div>
 							<div class="col-12 col-md-4 col-xl-4 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Edad:</p>
@@ -100,7 +100,7 @@
 							<div class="col-12 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Nombres y apellidos:</p>
 								
-								<input type="text" class="form-control shadow-form" th:if="${user != null}" th:value="${user.nombre + ' ' + user.apellido}" disabled>
+								<input type="text" class="form-control shadow-form" th:value="${triaje.id_user.nombre + ' ' + triaje.id_user.apellido}" disabled>
 
 							</div>
 						</div>

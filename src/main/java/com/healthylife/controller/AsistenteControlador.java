@@ -1,36 +1,15 @@
 package com.healthylife.controller;
 
-//import java.math.BigDecimal;
-//import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
-//import java.util.HashMap;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashSet;
 import java.util.List;
-//import java.util.Map;
-//import java.util.Optional;
-import java.util.Set;
-
 import jakarta.servlet.http.HttpServletRequest;
-
-//import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
-//import org.springframework.http.HttpEntity;
-//import org.springframework.http.HttpHeaders;
-//import org.springframework.http.HttpMethod;
-//import org.springframework.http.MediaType;
-//import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-//import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-//import org.springframework.web.client.RestTemplate;
 
 import com.healthylife.model.Cita;
 import com.healthylife.model.Triaje;
@@ -54,199 +33,62 @@ public class AsistenteControlador {
 	@Autowired
 	private TriajeService triajeService;
 
+	public List<Users> ListarDoctores(){
+		List<Cita> citas = citaService.ListarAllCita();
+		List<Users> doctores = new ArrayList<Users>();
+		for(Cita c : citas){
+			if(!doctores.contains(c.getId_doctor())){
+				doctores.add(c.getId_doctor());
+			}
+		}
+		return doctores;
+	}
+
 	@GetMapping("/asistente")
 	public String home(Cita cita, Model model, HttpServletRequest request, Authentication authentication,
-	   @RequestParam(required = false) String triaje_success,
-	   @RequestParam(name = "page", defaultValue = "0") int page,
-       @RequestParam(name = "size", defaultValue = "6") int size) {
-
+	    @RequestParam(required = false) String triaje_success,
+		@RequestParam(required = false) String dni,
+		@RequestParam(required = false) String doctor,
+		@RequestParam(required = false) String triaje,
+		@RequestParam(required = false) String order,
+	    @RequestParam(name = "page", defaultValue = "0") int page,
+        @RequestParam(name = "size", defaultValue = "6") int size) {
 		if (triaje_success != null) {
 			model.addAttribute("showNotificationSuccess", true);
 			model.addAttribute("notificationMessage", "El triaje se agrego correctamente");
 		}
-
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-        String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
-		// PAGE
 		Pageable pageable = PageRequest.of(page, size); 
-		Page<Cita> citaPage = citaService.ListarAllCitas(pageable);
-		model.addAttribute("citaPage", citaPage);
-		
-		// Listar citas por ID
-		List<Cita> listarCitas = citaService.ListarAllCita();
-		Collections.sort(listarCitas, Comparator.comparing(Cita::getFecha_de_cita).reversed());
-		Set<Integer> doctorIds = new HashSet<>(); // Almacena los IDs únicos de los doctores
-
-		for (Cita citas : listarCitas) {
-			Users doctor = citas.getId_doctor();
-			Integer doctorId = doctor.getId();
-			doctorIds.add(doctorId);
-			
-		}
-		Set<Integer> pacienteIds = new HashSet<>(); // Almacena los IDs únicos de los pacientes
-
-		for (Cita citas : listarCitas) {
-			Users paciente = citas.getId_paciente();
-			Integer pacienteId = paciente.getId();
-			pacienteIds.add(pacienteId);
-		}
-		List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
-
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-
-		String currentUrl = request.getRequestURI();
-
-		model.addAttribute("listarCitas", listarCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaPacientes", listaPacientes);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-
-		model.addAttribute("title", "Asistente");
-		model.addAttribute("subtitle", "Inicio");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "asistente/sidebar.html");
-		model.addAttribute("content", "asistente/index.html");
-		return "layout";
-	}
-
-	/*
-	@GetMapping("/asistente/triajes")
-	public String Pacientes(Model model, HttpServletRequest request, Authentication authentication) {
-
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
-		String currentUrl = request.getRequestURI();
-
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("title", "Asistente");
-		model.addAttribute("subtitle", "Triajes");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "asistente/sidebar.html");
-		model.addAttribute("content", "asistente/triajes.html");
-		return "layout";
-	}
-	*/
-
-	@PostMapping("/asistente/filtrar-cita-triaje")
-	public String CitasPorTriaje(@RequestParam("triaje") String triaje, Model model, HttpServletRequest request, Authentication authentication) {
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-        String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		List<Cita> Citas = citaService.ListarAllCita();
-		Set<Integer> doctorIds = new HashSet<>(); // Almacena los IDs únicos de los doctores
-		for (Cita cita : Citas) {
-			Users doctor = cita.getId_doctor();
-			Integer doctorId = doctor.getId();
-			doctorIds.add(doctorId);
-
-		}
-		Set<Integer> pacienteIds = new HashSet<>(); // Almacena los IDs únicos de los pacientes
-		for (Cita citas : Citas) {
-			Users paciente = citas.getId_paciente();
-			Integer pacienteId = paciente.getId();
-			pacienteIds.add(pacienteId);
-		}
-		List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
-		List<Users> listaDoctores = userService.findByidIn(new ArrayList<>(doctorIds));
-		
-		List<Cita> listarCitas = new ArrayList<>(); //Lista vacia final
-		for(Cita cita : Citas) {
-			if(cita.isTriaje()==Boolean.parseBoolean(triaje)) {
-				listarCitas.add(cita);
+		Page<Cita> citaPage;
+		if(dni != null && !dni.isEmpty()){
+			citaPage = citaService.AsistentePageCitasByDni(dni, pageable);
+		}else if(doctor != null && !doctor.isEmpty()){
+			citaPage = citaService.AsistentePageCitasFilterDoctor(Integer.parseInt(doctor), pageable);
+		}else if(triaje != null && !triaje.isEmpty()){
+			citaPage = citaService.AsistentePageCitasFilterTriaje(Boolean.parseBoolean(triaje), pageable);
+		}else if(order != null && !order.isEmpty()){
+			if(order.equals("asc")){
+				citaPage = citaService.AsistentePageCitasFilterAsc(pageable);
+			}else if(order.equals("desc")){
+				citaPage = citaService.AsistentePageCitasFilterDesc(pageable);
+			}else{
+				return "redirect:/healthylife/asistente";
 			}
+		}else{
+			citaPage = citaService.ListarAllCitas(pageable);
 		}
+		model.addAttribute("citaPage", citaPage);
+		model.addAttribute("order", order);
+		model.addAttribute("triaje", triaje);
+		model.addAttribute("doctor", doctor);
 
-		Collections.sort(listarCitas, Comparator.comparing(Cita::getFecha_de_cita).reversed());
-
-		model.addAttribute("listarCitas", listarCitas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaPacientes", listaPacientes);
-		String currentUrl = request.getRequestURI();
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		List<Users> doctores = this.ListarDoctores();
+		model.addAttribute("doctores", doctores);
+		model.addAttribute("dni", dni);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " +  user.getApellido());
 		model.addAttribute("title", "Asistente");
 		model.addAttribute("subtitle", "Inicio");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "asistente/sidebar.html");
-		model.addAttribute("content", "asistente/index.html");
-		return "layout";
-	}
-	
-	@PostMapping("/asistente/filtrar-cita-doctor")
-	public String CitasPorDoctor(@RequestParam("id_doctor") String id_doctor, Model model, HttpServletRequest request, Authentication authentication) {
-		
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-        String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
-		
-		List<Cita> Citas = citaService.ListarCitasByDoctor(Integer.parseInt(id_doctor));
-		//Set<Integer> doctorIds = new HashSet<>(); // Almacena los IDs únicos de los doctores
-		//for (CitaAPI cita : Citas) {
-		//	doctorIds.add(cita.getId_doctor());
-		//}
-		Set<Integer> pacienteIds = new HashSet<>(); // Almacena los IDs únicos de los pacientes
-		for (Cita citas : Citas) {
-			Users paciente = citas.getId_paciente();
-			Integer pacienteId = paciente.getId();
-			pacienteIds.add(pacienteId);
-		}
-		List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
-		List<Users> listaDoctores = userService.ListarUserDoc();
-		
-		//model.addAttribute("doctores", listaDoctores2);
-		
-		model.addAttribute("listarCitas", Citas);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listaPacientes", listaPacientes);
-		String currentUrl = request.getRequestURI();
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("title", "Asistente");
-		model.addAttribute("subtitle", "Inicio");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "asistente/sidebar.html");
-		model.addAttribute("content", "asistente/index.html");
-		return "layout";
-	}
-	
-	@PostMapping("/asistente/filtrar-cita-fecha")
-	public String CitasPorFecha(@RequestParam("orden") String orden, Model model, HttpServletRequest request, Authentication authentication) {
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-        String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		String currentUrl = request.getRequestURI();
-		
-		List<Cita> listarCitas = citaService.ListarAllCita();
-		if(orden.equals("Decendente")) {
-			Collections.sort(listarCitas, Comparator.comparing(Cita::getFecha_de_cita).reversed());
-		}else if(orden.equals("Ascendente")) {
-			Collections.sort(listarCitas, Comparator.comparing(Cita::getFecha_de_cita));
-		}else if(orden.equals("Todos")) {
-			return "redirect:/healthylife/asistente";
-		}
-		Set<Integer> pacienteIds = new HashSet<>(); // Almacena los IDs únicos de los pacientes
-		for (Cita cita : listarCitas) {
-			Users paciente = cita.getId_paciente();
-			Integer pacienteId = paciente.getId();
-			pacienteIds.add(pacienteId);
-		}
-		List<Users> listaPacientes = userService.findByidIn(new ArrayList<>(pacienteIds));
-		List<Users> listaDoctores = userService.ListarUserDoc();
-		model.addAttribute("listaPacientes", listaPacientes);
-		model.addAttribute("listaDoctores", listaDoctores);
-		model.addAttribute("listarCitas", listarCitas);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("title", "Asistente");
-		model.addAttribute("subtitle", "Inicio");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("sidebar", "asistente/sidebar.html");
 		model.addAttribute("content", "asistente/index.html");
 		return "layout";
@@ -254,45 +96,26 @@ public class AsistenteControlador {
 	
 	@PostMapping("/guardar-triaje")
 	public String creatTriaje(@ModelAttribute("triaje") Triaje triaje, Model model,
-			HttpServletRequest request, @RequestParam("id_cita") Integer id_cita) {
-
-
-		
-		
-		Users id_user = triaje.getId_user();
-		Integer edad = triaje.getEdad();
-		String tipo_sanguineo = triaje.getTipo_sanguineo();
-		Double talla = triaje.getTalla();
-		Double peso = triaje.getPeso();
-		Double imc = triaje.getImc();
-		Integer presion_arterial = triaje.getPresion_arterial();
-		String nivel = triaje.getNivel();
-		String motivo = triaje.getMotivo();
-
+		HttpServletRequest request, @RequestParam("id_cita") Integer id_cita) {
 		Triaje newTriaje = new Triaje();
-		newTriaje.setId_user(id_user);
-		newTriaje.setEdad(edad);
-		newTriaje.setTipo_sanguineo(tipo_sanguineo);
-		newTriaje.setTalla(talla);
-		newTriaje.setPeso(peso);
-		newTriaje.setImc(imc);
-		newTriaje.setPresion_arterial(presion_arterial);
-		newTriaje.setNivel(nivel);
-		newTriaje.setMotivo(motivo);
+		newTriaje.setId_user(triaje.getId_user());
+		newTriaje.setEdad(triaje.getEdad());
+		newTriaje.setTipo_sanguineo(triaje.getTipo_sanguineo());
+		newTriaje.setTalla(triaje.getTalla());
+		newTriaje.setPeso(triaje.getPeso());
+		newTriaje.setImc(triaje.getImc());
+		newTriaje.setPresion_arterial(triaje.getPresion_arterial());
+		newTriaje.setNivel(triaje.getNivel());
+		newTriaje.setMotivo(triaje.getMotivo());
 		newTriaje.setFecha(new Date());
 		triajeService.create(newTriaje);
-		
-
-		
 		//Actualizar los campos estado y triaje del modelo cita al guardar un triaje
     	Cita citas = citaService.FindCitaById(id_cita);
     	if(citas !=null) {
     		citas.setTriaje(true);
     		citaService.create(citas);
     	}
-		
 		return "redirect:/healthylife/asistente?triaje_success";
-
 	}
 	
 	@PutMapping("/citas/{id}")
@@ -304,32 +127,19 @@ public class AsistenteControlador {
 			citas.setTriaje(true);
 			citaService.create(citas);
 		}
-		
 		return "redirect:/healthylife/asistente";
-
 	}
 
 	@GetMapping("asistente/triajes/DNI")
-	public String TriajeByDNI(@RequestParam(value = "dni", required = false) Integer dni,
-			Model model, 
-			HttpServletRequest request,
-			Authentication authentication,
-			@RequestParam(name = "page", defaultValue = "0") int page,
-		    @RequestParam(name = "size", defaultValue = "3") int size) {
-		
+	public String TriajeByDNI(@RequestParam(value = "dni", required = false) String dni,Model model, HttpServletRequest request,Authentication authentication,
+		@RequestParam(name = "page", defaultValue = "0") int page,
+		@RequestParam(name = "size", defaultValue = "3") int size) {
 		Users user = userService.getUserByEmail(authentication.getName());
-    	String apellidoUser = user.getApellido();
-        String nombreUser = user.getNombre();
-        String nombreUsuario = nombreUser + " " + apellidoUser;
-        String currentUrl = request.getRequestURI();
-        
-        // Page Triaje
         Pageable pageable = PageRequest.of(page, size); 
 		Page<Triaje> triajePage = triajeService.PageTriajesDNI(dni, pageable);
-		
 		model.addAttribute("triajePage",triajePage);
-        model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("currentUrl", currentUrl);
+        model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
+		model.addAttribute("currentUrl",  request.getRequestURI());
 		model.addAttribute("title", "Asistente");
 		model.addAttribute("subtitle", "Triajes");
 		model.addAttribute("sidebar", "asistente/sidebar.html");
@@ -337,5 +147,4 @@ public class AsistenteControlador {
 		model.addAttribute("dni", dni);
 		return "layout";
 	}
-
 }
