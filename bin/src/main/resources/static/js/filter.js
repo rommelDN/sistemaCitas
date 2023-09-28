@@ -10,15 +10,12 @@ function actualizarEnlace() {
 		var selectElement = document.getElementById("doctorSelect");
 		var selectedOption = selectElement.options[selectElement.selectedIndex];
 		var idDoctor = selectedOption.value;
-		var btnScheduleElement = document.getElementById("btnSchedule");
-		btnScheduleElement.setAttribute("href", "/healthylife/paciente/horario/" + idDoctor);
 }
 
 function hiddenOptionEspecialidad() {
   const select = document.getElementById('doctorSelect');
   const input = document.getElementById('fechaInput');
   const btn = document.getElementById('btnGenerate');
-  const btn2 = document.getElementById('btnSchedule');
 
   if (input !== null && btn !== null) {
 
@@ -33,9 +30,8 @@ function hiddenOptionEspecialidad() {
   select.removeAttribute('disabled');
   select.classList.remove('d-none');
 
-  btn2.classList.remove('disabled');
-
 }
+
 
 $(document).ready(function() {
     var columnsVisible = false;    

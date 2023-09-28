@@ -1,0 +1,95 @@
+<div class="container mt-4" xmlns:th="http://www.thymeLeaf.org">
+
+	<div class="row justify-content-end" style="align-items: center; ">
+		<div class="row justify-content-end mr-3" style="width: auto;">
+			<div class="d-flex">
+				<a th:href="@{/healthylife/administrador/doctores}" style="text-decoration: none;">
+					<div class="card mb-3 mr-3 shadow-form" style="max-width: 10rem;border: rgb(141, 171, 248) ;">
+						<div class="card-header" style="background-color: rgb(141, 171, 248);color: black;">Count. Doc
+						</div>
+						<div class="card-body">
+							<h5 class="card-title" style="color: #858796;text-align: center;"
+								th:text="${cantDoc + ' Doc'}"></h5>
+						</div>
+					</div>
+				</a>
+				<a th:href="@{/healthylife/administrador/doctores}" style="text-decoration: none;">
+					<div class="card mb-3 mr-3 shadow-form" style="max-width: 10rem;border: rgb(141, 171, 248) ;">
+						<div class="card-header" style="background-color: rgb(141, 171, 248);color: black;">Count. Efer
+						</div>
+						<div class="card-body">
+							<h5 class="card-title " style="color: #858796; text-align: center;"
+								th:text="${cantEfr + ' Efer'}"></h5>
+						</div>
+					</div>
+				</a>
+
+			</div>
+			<canvas id="barChart"></canvas>
+			<script>
+				document.addEventListener('DOMContentLoaded', function () {
+					const monthLabels = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+					const tableBody = document.querySelector('#userTable tbody');
+
+					fetch('http://127.0.0.1:8088/api/users/')
+						.then(response => response.json())
+						.then(data => {
+							const filteredUsers = data.filter(user => user.id_tipouser === 3);
+
+							const monthsData = {};
+							monthLabels.forEach((monthLabel, index) => {
+								monthsData[monthLabel] = 0;
+							});
+
+							filteredUsers.forEach(user => {
+								const registrationDate = new Date(user.fecha_registro);
+								const monthLabel = monthLabels[registrationDate.getMonth()];
+
+								monthsData[monthLabel]++;
+							});
+
+							const ctx = document.getElementById('barChart').getContext('2d');
+							new Chart(ctx, {
+								type: 'bar',
+								data: {
+									labels: monthLabels,
+									datasets: [{
+										label: 'Pacientes por Mes',
+										data: Object.values(monthsData),
+										backgroundColor: 'rgba(75, 192, 192, 0.2)',
+										borderColor: 'rgba(75, 192, 192, 1)',
+										borderWidth: 1
+									}]
+								},
+								options: {
+									scales: {
+										y: {
+											beginAtZero: true
+										}
+									}
+								}
+							});
+
+							monthLabels.forEach(monthLabel => {
+								const row = document.createElement('tr');
+								const monthCell = document.createElement('td');
+								const countCell = document.createElement('td');
+
+								monthCell.textContent = monthLabel;
+								countCell.textContent = monthsData[monthLabel];
+
+								row.appendChild(monthCell);
+								row.appendChild(countCell);
+								tableBody.appendChild(row);
+							});
+						});
+				});
+
+
+			</script>
+
+
+		</div>
+
+	</div>
+</div>

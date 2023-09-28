@@ -62,7 +62,7 @@
     flex-grow: 0;
 }
 .img-doc{
-    width: 270px;
+    width: 100%;
 }
 .img-asis{
     width: 270px;
@@ -169,7 +169,7 @@
     .cont-big{
         width: 604.15px;
         height: 640px;
-    }
+    } 
     .img-doc{
         width: 540px;
     }
@@ -327,4 +327,14 @@ i,.pointer{
     width:3rem ;
     height:3rem ;
     border-radius: 100%;
+}
+
+@media screen and (max-width: 767px){
+    .cont-big, .cont-small{
+        display: none !important;
+    }
+    
+    #btn-hamburger.text-white{
+        color: #000 !important;
+    }
 }

@@ -6,15 +6,19 @@ html {
 *::before,
 *::after {
     box-sizing: inherit;
+    padding: 0;
+    margin: 0;
 }
 
 body {
     font-family: 'Poppins', sans-serif;
     font-size: 1rem;
-    zoom: 78%;
+    
     line-height: 2;
     background: rgb(2,0,36);
     background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,212,255,1) 100%); 
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 /*Global*/
@@ -64,14 +68,17 @@ h2 {
 
 .img-index {
     z-index: 1;
-    margin-bottom: -15rem;
 }
 
 .form-index {
     z-index: 2;
+    zoom: 90%;
+}
+.title-form{
+    font-size: 25px;
 }
 
-@media (min-width: 576px) {
+@media (max-width: 767px) {
     .img-index {
         margin-right: -4rem;
         margin-bottom: 0;
@@ -79,7 +86,17 @@ h2 {
     .form-index {
         border-radius: 20px;
     }
-    
+    .title-form{
+        font-size: 17px;
+    }
+    #col-img-form{
+        display: none !important;
+    }
+    #col-form{
+        margin: 0 30px !important;
+        flex: 100% !important;
+        max-width: 100% !important;
+    }
 }
 
 .btn-edit {

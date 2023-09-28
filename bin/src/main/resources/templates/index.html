@@ -9,60 +9,71 @@
     <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
     <link rel="stylesheet" type="text/css" th:href="@{/css/style_healthylife.css}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
 
 </head>
 <body>
-    
+
     <div class="cont-small"></div>
     <div class="cont-big"></div>
-    
-    
+
+
 
     <!-- Nav Bootstrap -->
     <nav class="navbar navbar-expand-lg d-flex justify-content-between align-items-center z-index container">
 
-        <div class="container-fluid  my-4">
-            
+        <div class="container-fluid py-4 px-3">
+
             <a href="#" class="navbar-brand ">
-                <h2 class="margin-tittle fw-bold">HEALTHYLIFE</h2>
+                <h2 class="fw-bold">HEALTHYLIFE</h2>
             </a>
 
-            <button class="navbar-toggler text-muted" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false">
-                <i class="bi bi-list text-white fw-bold fs-1"></i>
+            <button class="navbar-toggler text-muted" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false">
+                <i class="bi bi-list text-white fw-bold fs-1" id="btn-hamburger"></i>
             </button>
-                
-            <div class="collapse navbar-collapse " id="menu">
-                <ul class="navbar-nav me-auto ">
-                    <li class="nav-item"><a href="" class="fw-bold text-black-50 nav-link">Somos</a></li>
-                    <li class="nav-item"><a href="" class="fw-bold text-black-50 nav-link">Citas</a></li>
-                    <li class="nav-item"><a href="" class="fw-bold text-black-50 nav-link">Méritos</a></li>
-                    <li class="nav-item"><a href="" class="fw-bold text-black-50 nav-link">Contactanos</a></li>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a href="" class="fw-bold text-black-50 nav-link">Somos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="fw-bold text-black-50 nav-link">Citas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="fw-bold text-black-50 nav-link">Méritos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="" class="fw-bold text-black-50 nav-link">Contactanos</a>
+                    </li>
                 </ul>
 
                 <form class="d-flex cont-btn-cita">
                     <a th:href="@{/healthylife/login}" class="d-flex btn btn-primary end-0 px-4 py-3 my-2 fw-bold">
                         <p th:text="${loginUser}" class="m-0"></p>
-                        <i class="bi bi-arrow-right mx-2"></i></a>
+                        <i class="bi bi-arrow-right mx-2"></i>
+                    </a>
                 </form>
-            </div> 
+            </div>
         </div>
-        
+
     </nav>
 
-    <header class="container z-index vh-100">
-        <div class="d-flex justify-content-between position-relative align-items-center">
-            <section>
+    <header class="container z-index ">
+        <div class="row position-relative align-items-center mr-0 ml-0">
+            <section class="col-12 col-md-6 col-xl-6">
                 <p class="bluelight fw-semibold fs-5">For Better Future</p>
                 <h2 class="fw-bold size-4 mb-4">Meet the Best<br>Doctors</h2>
                 <h4 class="text-black-50 mb-4">Get your best looking smile now!</h4>
                 <div>
                     <a href="" class="btn btn-primary px-4 py-3 fw-bold">Get Quote Now</a>
-                    <a href="" class="btn btn-outline-primary px-4 py-3 fw-bold nt-1">Learn More</a>
+                    <a href="" class="btn btn-outline-primary px-4 py-3 fw-bold ">Learn More</a>
                 </div>
             </section>
-            <section>
+            <section class="col-12 col-md-6 col-xl-6">
                 <img th:src="@{/img/none.png}" alt="" class="img-doc">
             </section>
         </div>
@@ -77,7 +88,7 @@
             </section>
             <section class="bg-white cont-wv-sec cards sombra">
                 <div class="cont tab">
-                    <img th:src="@{/img/005-medical-history.png}"  alt="">
+                    <img th:src="@{/img/005-medical-history.png}" alt="">
                 </div>
                 <h3 class="mt-3">Best dental surgeons</h3>
                 <div class="bar-ms mt-3"></div>
@@ -85,7 +96,7 @@
             </section>
             <section class="bg-white cont-wv-sec cards sombra">
                 <div class="cont sniker">
-                    <img th:src="@{/img/icon cool-icon-n11.png}"  alt="">
+                    <img th:src="@{/img/icon cool-icon-n11.png}" alt="">
                 </div>
                 <h3 class="mt-3">Cancer Care</h3>
                 <div class="bar-ms mt-3"></div>
@@ -93,23 +104,24 @@
             </section>
         </div>
     </header>
-    
-    <section class="container mh-100 flex mt-14">
+
+    <section class="container mh-100 flex ">
         <div>
-            <img th:src="@{/img/thumb-concept.png}"  alt="" class="img-asis">
+            <img th:src="@{/img/thumb-concept.png}" alt="" class="img-asis">
         </div>
         <div>
             <div class="bar-big"></div>
             <h2 class="mt-4">Our Activity</h2>
             <div class="w-75">
-                <p>Problems trying resolve the conflict between the two major realms of Classical physics:<br>Newtonian mechanics
+                <p>Problems trying resolve the conflict between the two major realms of Classical physics:<br>Newtonian
+                    mechanics
                 </p>
             </div>
             <div class="d-flex align-items-center">
                 <a href="" class="fw-bold text-decoration-none bluelight">Learn More</a>
                 <i class="bluelight bi bi-caret-right-fill size-2 pointer"></i>
             </div>
-            
+
         </div>
     </section>
 
@@ -118,14 +130,15 @@
             <div class="mt-5">
                 <p class="bluelight">Practice Advice</p>
                 <h2 class="text-white">Our Doctors Specialize in you</h2>
-                <p class="text-white">Problems tying to resolve the conflict between the two major realms of Classical pypsics. Newronian mechanics</p>
+                <p class="text-white">Problems tying to resolve the conflict between the two major realms of Classical
+                    pypsics. Newronian mechanics</p>
             </div>
             <div class="display-grid-3 mt-8">
                 <section class="back-c-wh">
                     <div class="img-petri width-fondo ">
                         <a href="" class="btn btn-danger mt-1 ms-2">Sale</a>
                         <div class="d-flex w-auto hig-100  justify-content-center align-items-end">
-                            <div class="icons me-3"><i class="bi bi-heart "></i></div> 
+                            <div class="icons me-3"><i class="bi bi-heart "></i></div>
                             <div class="icons me-3"><i class="bi bi-cart3"></i></div>
                             <div class="icons "><i class="bi bi-eye-fill"></i></div>
                         </div>
@@ -133,7 +146,8 @@
                     <div class="d-flex align-items-center justify-content-between mt-3 px-2">
                         <p class="bluelight fw-bold ">English Departement</p>
                         <div class="width-fit ">
-                            <p class="text-white bg-dark b-radius "><i class=" text-warning bi bi-star-fill px-1 py-1"></i>4.9</p>
+                            <p class="text-white bg-dark b-radius "><i
+                                    class=" text-warning bi bi-star-fill px-1 py-1"></i>4.9</p>
                         </div>
                     </div>
                     <h3 class="ps-2">Graphic Design</h3>
@@ -142,16 +156,17 @@
                     <div class="img-ambulancia width-fondo ">
                         <a href="" class="btn btn-danger mt-1 ms-2">Sale</a>
                         <div class="d-flex w-auto hig-100  justify-content-center align-items-end">
-                            <div class="icons me-3"><i class="bi bi-heart "></i></div> 
+                            <div class="icons me-3"><i class="bi bi-heart "></i></div>
                             <div class="icons me-3"><i class="bi bi-cart3"></i></div>
                             <div class="icons "><i class="bi bi-eye-fill"></i></div>
                         </div>
-                        
+
                     </div>
                     <div class="d-flex align-items-center justify-content-between mt-3 px-2">
                         <p class="bluelight fw-bold">English Departement</p>
                         <div class="width-fit ">
-                            <p class="text-white bg-dark b-radius "><i class=" text-warning bi bi-star-fill px-1 py-1"></i>4.9</p>
+                            <p class="text-white bg-dark b-radius "><i
+                                    class=" text-warning bi bi-star-fill px-1 py-1"></i>4.9</p>
                         </div>
                     </div>
                     <h3 class="ps-2">Graphic Design</h3>
@@ -160,16 +175,17 @@
                     <div class="img-ciencia width-fondo ">
                         <a href="" class="btn btn-danger mt-1 ms-2">Sale</a>
                         <div class="d-flex w-auto hig-100  justify-content-center align-items-end">
-                            <div class="icons me-3"><i class="bi bi-heart "></i></div> 
+                            <div class="icons me-3"><i class="bi bi-heart "></i></div>
                             <div class="icons me-3"><i class="bi bi-cart3"></i></div>
                             <div class="icons "><i class="bi bi-eye-fill"></i></div>
                         </div>
-                        
+
                     </div>
                     <div class="d-flex align-items-center justify-content-between mt-3 px-2">
                         <p class="bluelight fw-bold">English Departement</p>
                         <div class="width-fit ">
-                            <p class="text-white bg-dark b-radius "><i class=" text-warning bi bi-star-fill px-1 py-1"></i>4.9</p>
+                            <p class="text-white bg-dark b-radius "><i
+                                    class=" text-warning bi bi-star-fill px-1 py-1"></i>4.9</p>
                         </div>
                     </div>
                     <h3 class="ps-2">Graphic Design</h3>
@@ -181,183 +197,284 @@
     <main class="container">
         <div class="mt-5">
             <p class="fw-bold bluelight">Practice Advice</p>
-            <h2 class="fw-bold size-4" >Pricing</h2>
+            <h2 class="fw-bold size-4">Pricing</h2>
             <div class="w-75">
-                <p>Problems trying resolve the conflict between the two major realms of Classical physics:<br>Newtonian mechanics
+                <p>Problems trying resolve the conflict between the two major realms of Classical physics:<br>Newtonian
+                    mechanics
                 </p>
             </div>
         </div>
-        <div class="container " >
-        <div class="row justify-content-center">
-            <div class="col-sm-12 col-md-10 col-lg-4 col-xl-4 bg-white py-4">
-                <div class="card border-0 shadow-sm p-3 mb-5 bg-body rounded">
-                    <div class="card-body">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" style="fill: rgba(30,88,241)"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.186 10.74L12 16.926 7.814 12.74a2.745 2.745 0 0 1 0-3.907 2.745 2.745 0 0 1 3.906 0l.28.279.279-.279a2.745 2.745 0 0 1 3.906 0 2.745 2.745 0 0 1 .001 3.907z"></path></svg>
+        <div class="container ">
+            <div class="row justify-content-center mr-0 ml-0">
+                <div class="col-sm-12 col-md-10 col-lg-4 col-xl-4 bg-white py-4">
+                    <div class="card border-0 shadow-sm py-3 mb-5 bg-body rounded">
+                        <div class="card-body">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24"
+                                style="fill: rgba(30,88,241)">
+                                <path
+                                    d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.186 10.74L12 16.926 7.814 12.74a2.745 2.745 0 0 1 0-3.907 2.745 2.745 0 0 1 3.906 0l.28.279.279-.279a2.745 2.745 0 0 1 3.906 0 2.745 2.745 0 0 1 .001 3.907z">
+                                </path>
+                            </svg>
 
-                        <h3 class="card-title fw-bold my-4">FREE</h3>
-                        <p class="card-text fw-bold" style="color: #737373">Organize across all apps by <br> hand</p>
-                        <h1 class="fw-bold text-primary">19$</h1>
-                        <h6 style="color: #8EC2F2;">Per Month</h6>
-                        <p class="my-4" style="color: #737373; line-height: 1.5">Slate helps you see how <br>
-                        many more days you <br> need...</p>
-                        <a href="#" class="btn btn-primary w-100 p-3 mb-4 fw-bold">Try for free</a>
+                            <h3 class="card-title fw-bold my-4">FREE</h3>
+                            <p class="card-text fw-bold" style="color: #737373">Organize across all apps by <br> hand
+                            </p>
+                            <h1 class="fw-bold text-primary">19$</h1>
+                            <h6 style="color: #8EC2F2;">Per Month</h6>
+                            <p class="my-4" style="color: #737373; line-height: 1.5">Slate helps you see how <br>
+                                many more days you <br> need...</p>
+                            <a href="#" class="btn btn-primary w-100 p-3 mb-4 fw-bold">Try for free</a>
 
-                        <div style="line-height: 1.5;">
+                            <div>
 
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
                                 </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
+                                </div>
+
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(189, 189, 189);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">1GB Cloud storage</p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113)"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
-                                </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
-                            </div>
-
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
-                                </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
-                            </div>
-
-
-                            <div class="d-flex  my-2">
-
-                                <div class="col-sm-2 col-lg-4 col-xl-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(189, 189, 189);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg> 
-                                </div>
-                                <p class="fw-bold p-2" style="font-size: 16px;">1GB Cloud storage</p>
-                                
-                            </div>
                         </div>
 
                     </div>
-
                 </div>
-            </div>
-            <div class="col-sm-12 col-md-10 col-lg-4 col-xl-4 bg-white py-4">
-                <div class="card border-0 shadow-sm p-3 mb-5 bg-body rounded">
-                    <div class="card-body">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" style="fill: rgba(30,88,241);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.186 10.74L12 16.926 7.814 12.74a2.745 2.745 0 0 1 0-3.907 2.745 2.745 0 0 1 3.906 0l.28.279.279-.279a2.745 2.745 0 0 1 3.906 0 2.745 2.745 0 0 1 .001 3.907z"></path></svg>
-                        <h3 class="card-title fw-bold my-4">FREE</h3>
-                        <p class="card-text fw-bold" style="color: #737373">Organize across all apps by <br> hand</p>
-                        <h1 class="fw-bold text-primary">19$</h1>
-                        <h6 style="color: #8EC2F2;">Per Month</h6>
-                        <p class="my-4 card-p" style="color: #737373; line-height: 1.5">Slate helps you see how <br> many more days you <br> need...</p>
-                        <a href="#" class="btn btn-primary w-100 p-3 mb-4 fw-bold">Try for free</a>
+                <div class="col-sm-12 col-md-10 col-lg-4 col-xl-4 bg-white py-4">
+                    <div class="card border-0 shadow-sm py-3 mb-5 bg-body rounded">
+                        <div class="card-body">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24"
+                                style="fill: rgba(30,88,241);">
+                                <path
+                                    d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.186 10.74L12 16.926 7.814 12.74a2.745 2.745 0 0 1 0-3.907 2.745 2.745 0 0 1 3.906 0l.28.279.279-.279a2.745 2.745 0 0 1 3.906 0 2.745 2.745 0 0 1 .001 3.907z">
+                                </path>
+                            </svg>
+                            <h3 class="card-title fw-bold my-4">FREE</h3>
+                            <p class="card-text fw-bold" style="color: #737373">Organize across all apps by <br> hand
+                            </p>
+                            <h1 class="fw-bold text-primary">19$</h1>
+                            <h6 style="color: #8EC2F2;">Per Month</h6>
+                            <p class="my-4 card-p" style="color: #737373; line-height: 1.5">Slate helps you see how <br>
+                                many more days you <br> need...</p>
+                            <a href="#" class="btn btn-primary w-100 p-3 mb-4 fw-bold">Try for free</a>
 
-                        <div style="line-height: 1.5;">
+                            <div>
 
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
                                 </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
+                                </div>
+
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(189, 189, 189);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">1GB Cloud storage</p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
-                                </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
-                            </div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
-                                </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
-                            </div>
-
-
-                            <div class="d-flex  my-2">
-
-                                <div class="col-sm-2 col-lg-4 col-xl-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(189, 189, 189);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg> 
-                                </div>
-                                <p class="fw-bold p-2" style="font-size: 16px;">1GB Cloud storage</p>
-                                
-                            </div>
                         </div>
-
-                        
                     </div>
                 </div>
-            </div>
 
-            <div class="col-sm-12 col-md-10 col-lg-4 col-xl-4 bg-white py-4">
-                <div class="card border-0 shadow-sm p-3 mb-3 bg-body rounded">
-                    <div class="card-body">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" style="fill: rgba(30,88,241);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.186 10.74L12 16.926 7.814 12.74a2.745 2.745 0 0 1 0-3.907 2.745 2.745 0 0 1 3.906 0l.28.279.279-.279a2.745 2.745 0 0 1 3.906 0 2.745 2.745 0 0 1 .001 3.907z"></path></svg>
-                        <h3 class="card-title fw-bold my-4">FREE</h3>
-                        <p class="card-text fw-bold" style="color: #737373">Organize across all apps by <br> hand</p>
-                        <h1 class="fw-bold text-primary">19$</h1>
-                        <h6 style="color: #8EC2F2;">Per Month</h6>
-                        <p class="my-4" style="color: #737373; line-height: 1.5">Slate helps you see how  <br> many more days you <br> need...</p>
-                        <a href="#" class="btn btn-primary w-100 p-3 mb-4 fw-bold">Try for free</a>
+                <div class="col-sm-12 col-md-10 col-lg-4 col-xl-4 bg-white py-4">
+                    <div class="card border-0 shadow-sm py-3 mb-3 bg-body rounded">
+                        <div class="card-body">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24"
+                                style="fill: rgba(30,88,241);">
+                                <path
+                                    d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm4.186 10.74L12 16.926 7.814 12.74a2.745 2.745 0 0 1 0-3.907 2.745 2.745 0 0 1 3.906 0l.28.279.279-.279a2.745 2.745 0 0 1 3.906 0 2.745 2.745 0 0 1 .001 3.907z">
+                                </path>
+                            </svg>
+                            <h3 class="card-title fw-bold my-4">FREE</h3>
+                            <p class="card-text fw-bold" style="color: #737373">Organize across all apps by <br> hand
+                            </p>
+                            <h1 class="fw-bold text-primary">19$</h1>
+                            <h6 style="color: #8EC2F2;">Per Month</h6>
+                            <p class="my-4" style="color: #737373; line-height: 1.5">Slate helps you see how <br> many
+                                more days you <br> need...</p>
+                            <a href="#" class="btn btn-primary w-100 p-3 mb-4 fw-bold">Try for free</a>
 
-                        <div style="line-height: 1.5;">
+                            <div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
                                 </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
+                                </div>
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">Unlimited product updates</p>
+                                    </div>
+                                </div>
+
+
+                                <div class="row mr-0 ml-0 py-2 align-items-center">
+
+                                    <div class="col-2 col-lg-4 col-xl-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+                                            viewBox="0 0 24 24" style="fill: rgba(189, 189, 189);">
+                                            <path
+                                                d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="col-10 col-lg-8 col-xl-10">
+                                        <p class="fw-bold fs-6 mb-0">1GB Cloud storage</p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
-                                </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
-                            </div>
-
-                            <div class="d-flex  my-2">
-                                <div class=" col-sm-2 col-lg-4 col-xl-2 ">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(45, 192, 113);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg>
-                                </div>
-                                
-                                <p class="fw-bold  p-2" style="font-size: 16px;">Unlimited product updates<p>                
-                            </div>
-
-
-                            <div class="d-flex  my-2">
-
-                                <div class="col-sm-2 col-lg-4 col-xl-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="43" height="43" viewBox="0 0 24 24" style="fill: rgba(189, 189, 189);transform: ;msFilter:;"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1.999 14.413-3.713-3.705L7.7 11.292l2.299 2.295 5.294-5.294 1.414 1.414-6.706 6.706z"></path></svg> 
-                                </div>
-                                <p class="fw-bold p-2" style="font-size: 16px;">1GB Cloud storage</p>
-                                
-                            </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </main>
-    
+
     <section>
         <div class="container w-75">
             <h6 class="fw-bold" style="color: #8EC2F2;">Practice Advice</h6>
             <h1 class="fw-bold my-3">Each client is important</h1>
-            <p style="color: #737373; line-height: 1.5;">Problems trying to resolve the conflict between <br> the two major realms of Clasical physics: Newtonian mechanics</p>
+            <p style="color: #737373; line-height: 1.5;">Problems trying to resolve the conflict between <br> the two
+                major realms of Clasical physics: Newtonian mechanics</p>
         </div>
     </section>
 
@@ -366,137 +483,252 @@
         <div class="row justify-content-center">
             <section class="col-sm-12 col-xl-3">
                 <div class="col text-center my-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
+                        </path>
+                    </svg>
                 </div>
 
-                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more days <br> you need to work to <br> reach your financial</p>
+                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
+                    days <br> you need to work to <br> reach your financial</p>
             </section>
 
             <section class="col-sm-12 col-xl-3 mx-5">
                 <div class="col  text-center my-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
+                        </path>
+                    </svg>
                 </div>
 
-                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more days <br> you need to work to <br> reach your financial</p>
+                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
+                    days <br> you need to work to <br> reach your financial</p>
             </section>
 
             <section class="col-sm-12 col-xl-3 ">
                 <div class="col  text-center my-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z"></path></svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" style="fill: rgba(244, 228, 9, 1);transform: ;msFilter:;"><path d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z"></path></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+                        </path>
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        style="fill: rgba(244, 228, 9, 1);">
+                        <path
+                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
+                        </path>
+                    </svg>
                 </div>
 
-                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more days <br> you need to work to <br> reach your financial</p>
+                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
+                    days <br> you need to work to <br> reach your financial</p>
             </section>
         </div>
     </section>
     <footer class="pt-5 pb-4">
 
-<div class="text-center mb-5">
-    <h6 class="fw-bold" style="color: #8EC2F2;">Newsletter</h6>
-    <h1 class="fw-bold">JOIN US</h1>
-</div>
-
-<div class="container text-md-left w-75">
-    <div class="row text-md-left">
-        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
-            <h5 class="fw-bold mb-4">Company info</h5>
-            <h6 class="fw-bold my-3" style="color: #737373">About Us</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Carrier</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">We are hiring</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Blog</h6>
+        <div class="text-center mb-5">
+            <h6 class="fw-bold" style="color: #8EC2F2;">Newsletter</h6>
+            <h1 class="fw-bold">JOIN US</h1>
         </div>
 
-        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
-            <h5 class="fw-bold mb-4">Legal</h5>
-            <h6 class="fw-bold my-3" style="color: #737373">About Us</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Carrier</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">We are hiring</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Blog</h6>
-        </div>
-
-        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
-            <h5 class="fw-bold mb-4">Features</h5>
-            <h6 class="fw-bold my-3" style="color: #737373">Business Marketing</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">User Analityc</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Live Chat</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Unlimited Support</h6>
-        </div>
-
-        <div class="col-sm-6 col-md-6 col-lg-2 col-xl-2 mx-auto mt-3">
-            <h5 class="fw-bold mb-4">Resources</h5>
-            <h6 class="fw-bold my-3" style="color: #737373">IOS & Android</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Watch a Demo</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">Customers</h6>
-            <h6 class="fw-bold my-3" style="color: #737373">API</h6>
-        </div>
-
-        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-4 mx-auto mt-3">
-            <h5 class="fw-bold mb-4">Get In Touch</h5>
-
-            <div class="d-flex">
-                <div class="fw-bold mx-1" style="color: #737373;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" style="fill: rgba(28, 78, 213, 1);transform: ;msFilter:;"><path d="M17.707 12.293a.999.999 0 0 0-1.414 0l-1.594 1.594c-.739-.22-2.118-.72-2.992-1.594s-1.374-2.253-1.594-2.992l1.594-1.594a.999.999 0 0 0 0-1.414l-4-4a.999.999 0 0 0-1.414 0L3.581 5.005c-.38.38-.594.902-.586 1.435.023 1.424.4 6.37 4.298 10.268s8.844 4.274 10.269 4.298h.028c.528 0 1.027-.208 1.405-.586l2.712-2.712a.999.999 0 0 0 0-1.414l-4-4.001zm-.127 6.712c-1.248-.021-5.518-.356-8.873-3.712-3.366-3.366-3.692-7.651-3.712-8.874L7 4.414 9.586 7 8.293 8.293a1 1 0 0 0-.272.912c.024.115.611 2.842 2.271 4.502s4.387 2.247 4.502 2.271a.991.991 0 0 0 .912-.271L17 14.414 19.586 17l-2.006 2.005z"></path></svg>
-                </div>
-                <p class="fw-bold" style="color: #737373">(480) 555-0103</p>
-            </div>
-            
-
-            <div class="d-flex">
-                <div class="fw-bold mx-1 mt-3" style="color: #737373">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" style="fill: rgba(28, 78, 213, 1);transform: ;msFilter:;"><path d="M12 14c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4zm0-6c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2z"></path><path d="M11.42 21.814a.998.998 0 0 0 1.16 0C12.884 21.599 20.029 16.44 20 10c0-4.411-3.589-8-8-8S4 5.589 4 9.995c-.029 6.445 7.116 11.604 7.42 11.819zM12 4c3.309 0 6 2.691 6 6.005.021 4.438-4.388 8.423-6 9.73-1.611-1.308-6.021-5.294-6-9.735 0-3.309 2.691-6 6-6z"></path></svg>
-                </div>
-                <p class="fw-bold" style="color: #737373">415 Washington Ave. Manchester, <br> Kentucky 39495</p>
-            </div>
-            
-            <div class="d-flex">
-                <div class="fw-bold mx-1" style="color: #737373; font-size: 15px">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" style="fill: rgba(28, 78, 213, 1);transform: ;msFilter:;"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.7-8 5.334L4 8.7V6.297l8 5.333 8-5.333V8.7z"></path></svg>
-                </div>
-                <p class="fw-bold" style="color: #737373">debra.holt@example.com</p>
-            </div>
-        </div>
-    </div>
-
-
-    
-    <div class="d-flex mt-5">
-
-        <div class="p-2">
-            <p class="fw-bold" style="color: #737373">Made With Love By Figmaland All Right Reserved</p>
-        </div>
-        
-        <div class="ms-auto p-2">
-            <div class="d-flex">
-                <div class="mx-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" style="fill: rgba(28, 78, 213, 1);transform: ;msFilter:;"><path d="M12.001 2.002c-5.522 0-9.999 4.477-9.999 9.999 0 4.99 3.656 9.126 8.437 9.879v-6.988h-2.54v-2.891h2.54V9.798c0-2.508 1.493-3.891 3.776-3.891 1.094 0 2.24.195 2.24.195v2.459h-1.264c-1.24 0-1.628.772-1.628 1.563v1.875h2.771l-.443 2.891h-2.328v6.988C18.344 21.129 22 16.992 22 12.001c0-5.522-4.477-9.999-9.999-9.999z"></path></svg>
+        <div class="container text-md-left w-75">
+            <div class="row text-md-left">
+                <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
+                    <h5 class="fw-bold mb-4">Company info</h5>
+                    <h6 class="fw-bold my-3" style="color: #737373">About Us</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Carrier</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">We are hiring</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Blog</h6>
                 </div>
 
-                <div class="mx-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" style="fill: rgba(28, 78, 213, 1);transform: ;msFilter:;"><path d="M20.947 8.305a6.53 6.53 0 0 0-.419-2.216 4.61 4.61 0 0 0-2.633-2.633 6.606 6.606 0 0 0-2.186-.42c-.962-.043-1.267-.055-3.709-.055s-2.755 0-3.71.055a6.606 6.606 0 0 0-2.185.42 4.607 4.607 0 0 0-2.633 2.633 6.554 6.554 0 0 0-.419 2.185c-.043.963-.056 1.268-.056 3.71s0 2.754.056 3.71c.015.748.156 1.486.419 2.187a4.61 4.61 0 0 0 2.634 2.632 6.584 6.584 0 0 0 2.185.45c.963.043 1.268.056 3.71.056s2.755 0 3.71-.056a6.59 6.59 0 0 0 2.186-.419 4.615 4.615 0 0 0 2.633-2.633c.263-.7.404-1.438.419-2.187.043-.962.056-1.267.056-3.71-.002-2.442-.002-2.752-.058-3.709zm-8.953 8.297c-2.554 0-4.623-2.069-4.623-4.623s2.069-4.623 4.623-4.623a4.623 4.623 0 0 1 0 9.246zm4.807-8.339a1.077 1.077 0 0 1-1.078-1.078 1.077 1.077 0 1 1 2.155 0c0 .596-.482 1.078-1.077 1.078z"></path><circle cx="11.994" cy="11.979" r="3.003"></circle></svg>
+                <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
+                    <h5 class="fw-bold mb-4">Legal</h5>
+                    <h6 class="fw-bold my-3" style="color: #737373">About Us</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Carrier</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">We are hiring</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Blog</h6>
                 </div>
 
-                <div class="mx-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24" style="fill: rgba(28, 78, 213, 1);transform: ;msFilter:;"><path d="M19.633 7.997c.013.175.013.349.013.523 0 5.325-4.053 11.461-11.46 11.461-2.282 0-4.402-.661-6.186-1.809.324.037.636.05.973.05a8.07 8.07 0 0 0 5.001-1.721 4.036 4.036 0 0 1-3.767-2.793c.249.037.499.062.761.062.361 0 .724-.05 1.061-.137a4.027 4.027 0 0 1-3.23-3.953v-.05c.537.299 1.16.486 1.82.511a4.022 4.022 0 0 1-1.796-3.354c0-.748.199-1.434.548-2.032a11.457 11.457 0 0 0 8.306 4.215c-.062-.3-.1-.611-.1-.923a4.026 4.026 0 0 1 4.028-4.028c1.16 0 2.207.486 2.943 1.272a7.957 7.957 0 0 0 2.556-.973 4.02 4.02 0 0 1-1.771 2.22 8.073 8.073 0 0 0 2.319-.624 8.645 8.645 0 0 1-2.019 2.083z"></path></svg>
+                <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
+                    <h5 class="fw-bold mb-4">Features</h5>
+                    <h6 class="fw-bold my-3" style="color: #737373">Business Marketing</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">User Analityc</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Live Chat</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Unlimited Support</h6>
+                </div>
+
+                <div class="col-sm-6 col-md-6 col-lg-6 col-xl-2 mx-auto mt-3">
+                    <h5 class="fw-bold mb-4">Resources</h5>
+                    <h6 class="fw-bold my-3" style="color: #737373">IOS & Android</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Watch a Demo</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">Customers</h6>
+                    <h6 class="fw-bold my-3" style="color: #737373">API</h6>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-12 col-xl-4 mx-auto mt-3">
+                    <h5 class="fw-bold mb-4">Get In Touch</h5>
+
+                    <div class="d-flex">
+                        <div class="fw-bold mx-1" style="color: #737373;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                style="fill: rgba(28, 78, 213, 1);">
+                                <path
+                                    d="M17.707 12.293a.999.999 0 0 0-1.414 0l-1.594 1.594c-.739-.22-2.118-.72-2.992-1.594s-1.374-2.253-1.594-2.992l1.594-1.594a.999.999 0 0 0 0-1.414l-4-4a.999.999 0 0 0-1.414 0L3.581 5.005c-.38.38-.594.902-.586 1.435.023 1.424.4 6.37 4.298 10.268s8.844 4.274 10.269 4.298h.028c.528 0 1.027-.208 1.405-.586l2.712-2.712a.999.999 0 0 0 0-1.414l-4-4.001zm-.127 6.712c-1.248-.021-5.518-.356-8.873-3.712-3.366-3.366-3.692-7.651-3.712-8.874L7 4.414 9.586 7 8.293 8.293a1 1 0 0 0-.272.912c.024.115.611 2.842 2.271 4.502s4.387 2.247 4.502 2.271a.991.991 0 0 0 .912-.271L17 14.414 19.586 17l-2.006 2.005z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="fw-bold" style="color: #737373">(480) 555-0103</p>
+                    </div>
+
+
+                    <div class="d-flex">
+                        <div class="fw-bold mx-1 mt-3" style="color: #737373">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                style="fill: rgba(28, 78, 213, 1);">
+                                <path
+                                    d="M12 14c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4zm0-6c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2z">
+                                </path>
+                                <path
+                                    d="M11.42 21.814a.998.998 0 0 0 1.16 0C12.884 21.599 20.029 16.44 20 10c0-4.411-3.589-8-8-8S4 5.589 4 9.995c-.029 6.445 7.116 11.604 7.42 11.819zM12 4c3.309 0 6 2.691 6 6.005.021 4.438-4.388 8.423-6 9.73-1.611-1.308-6.021-5.294-6-9.735 0-3.309 2.691-6 6-6z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="fw-bold" style="color: #737373">415 Washington Ave. Manchester, <br> Kentucky 39495
+                        </p>
+                    </div>
+
+                    <div class="d-flex">
+                        <div class="fw-bold mx-1" style="color: #737373; font-size: 15px">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"
+                                style="fill: rgba(28, 78, 213, 1);">
+                                <path
+                                    d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.7-8 5.334L4 8.7V6.297l8 5.333 8-5.333V8.7z">
+                                </path>
+                            </svg>
+                        </div>
+                        <p class="fw-bold" style="color: #737373">debra.holt@example.com</p>
+                    </div>
                 </div>
             </div>
+
+
+
+            <div class="d-flex mt-5">
+
+                <div class="p-2">
+                    <p class="fw-bold" style="color: #737373">Made With Love By Figmaland All Right Reserved</p>
+                </div>
+
+                <div class="ms-auto p-2">
+                    <div class="d-flex">
+                        <div class="mx-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"
+                                style="fill: rgba(28, 78, 213, 1);">
+                                <path
+                                    d="M12.001 2.002c-5.522 0-9.999 4.477-9.999 9.999 0 4.99 3.656 9.126 8.437 9.879v-6.988h-2.54v-2.891h2.54V9.798c0-2.508 1.493-3.891 3.776-3.891 1.094 0 2.24.195 2.24.195v2.459h-1.264c-1.24 0-1.628.772-1.628 1.563v1.875h2.771l-.443 2.891h-2.328v6.988C18.344 21.129 22 16.992 22 12.001c0-5.522-4.477-9.999-9.999-9.999z">
+                                </path>
+                            </svg>
+                        </div>
+
+                        <div class="mx-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"
+                                style="fill: rgba(28, 78, 213, 1);">
+                                <path
+                                    d="M20.947 8.305a6.53 6.53 0 0 0-.419-2.216 4.61 4.61 0 0 0-2.633-2.633 6.606 6.606 0 0 0-2.186-.42c-.962-.043-1.267-.055-3.709-.055s-2.755 0-3.71.055a6.606 6.606 0 0 0-2.185.42 4.607 4.607 0 0 0-2.633 2.633 6.554 6.554 0 0 0-.419 2.185c-.043.963-.056 1.268-.056 3.71s0 2.754.056 3.71c.015.748.156 1.486.419 2.187a4.61 4.61 0 0 0 2.634 2.632 6.584 6.584 0 0 0 2.185.45c.963.043 1.268.056 3.71.056s2.755 0 3.71-.056a6.59 6.59 0 0 0 2.186-.419 4.615 4.615 0 0 0 2.633-2.633c.263-.7.404-1.438.419-2.187.043-.962.056-1.267.056-3.71-.002-2.442-.002-2.752-.058-3.709zm-8.953 8.297c-2.554 0-4.623-2.069-4.623-4.623s2.069-4.623 4.623-4.623a4.623 4.623 0 0 1 0 9.246zm4.807-8.339a1.077 1.077 0 0 1-1.078-1.078 1.077 1.077 0 1 1 2.155 0c0 .596-.482 1.078-1.077 1.078z">
+                                </path>
+                                <circle cx="11.994" cy="11.979" r="3.003"></circle>
+                            </svg>
+                        </div>
+
+                        <div class="mx-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" viewBox="0 0 24 24"
+                                style="fill: rgba(28, 78, 213, 1);">
+                                <path
+                                    d="M19.633 7.997c.013.175.013.349.013.523 0 5.325-4.053 11.461-11.46 11.461-2.282 0-4.402-.661-6.186-1.809.324.037.636.05.973.05a8.07 8.07 0 0 0 5.001-1.721 4.036 4.036 0 0 1-3.767-2.793c.249.037.499.062.761.062.361 0 .724-.05 1.061-.137a4.027 4.027 0 0 1-3.23-3.953v-.05c.537.299 1.16.486 1.82.511a4.022 4.022 0 0 1-1.796-3.354c0-.748.199-1.434.548-2.032a11.457 11.457 0 0 0 8.306 4.215c-.062-.3-.1-.611-.1-.923a4.026 4.026 0 0 1 4.028-4.028c1.16 0 2.207.486 2.943 1.272a7.957 7.957 0 0 0 2.556-.973 4.02 4.02 0 0 1-1.771 2.22 8.073 8.073 0 0 0 2.319-.624 8.645 8.645 0 0 1-2.019 2.083z">
+                                </path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
 
-</footer>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
+        crossorigin="anonymous"></script>
 </body>
 </html>

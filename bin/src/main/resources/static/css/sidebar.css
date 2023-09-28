@@ -1,7 +1,6 @@
 /* Structure */
 body {
 	margin: 0;
-	height: 100%;
 	font-family: 'Poppins', sans-serif;
 	font-size: 1rem;
 	font-weight: 400;
@@ -10,10 +9,14 @@ body {
 	text-align: left;
 	background-color: #ffffff;
 }
+#wrapper{
+	height: 100vh;
+}
 
 #wrapper #content-wrapper {
 	width: 100%;
-	overflow-x: hidden;
+	overflow-x: auto;
+	margin-left: 14rem;
 }
 
 /* Logo */
@@ -23,10 +26,7 @@ body {
 
 .sidebar {
 	position: fixed;
-}
-
-.config-fixed {
-	margin-left: 19rem;
+	z-index: 2;
 }
 
 .sidebar .sidebar-brand {
@@ -34,7 +34,7 @@ body {
 	text-decoration: none;
 	font-size: 1.1rem;
 	font-weight: 700;
-	padding: 1.5rem 2rem;
+	padding: 1.5rem 0;
 	margin: 0 0 3.5rem 0;
 	text-align: center;
 	letter-spacing: 0.05rem;
@@ -43,6 +43,7 @@ body {
 
 .sidebar .nav-item .nav-link, .topbar .nav-item .nav-link {
 	position: relative;
+	width: 100%;
 }
 
 .nav-item>*:hover {

@@ -43,6 +43,9 @@ public class Cita {
 	@Column(name = "triaje")
 	private boolean triaje;
 	
+	@Column(name = "pago_est")
+	private String pago_est;
+	
 	@OneToOne(mappedBy = "id_cita") // Relación uno a uno con Receta
     private Receta receta;
 
@@ -50,7 +53,7 @@ public class Cita {
 	}
 
 	public Cita(Integer id, Users id_paciente, Users id_doctor, boolean estado, Date fecha_cita_creada,
-			Date fecha_de_cita, boolean triaje) {
+			Date fecha_de_cita, boolean triaje, String pago_est, Receta receta) {
 		super();
 		this.id = id;
 		this.id_paciente = id_paciente;
@@ -59,6 +62,8 @@ public class Cita {
 		this.fecha_cita_creada = fecha_cita_creada;
 		this.fecha_de_cita = fecha_de_cita;
 		this.triaje = triaje;
+		this.pago_est = pago_est;
+		this.receta = receta;
 	}
 
 	public Integer getId() {
@@ -116,6 +121,24 @@ public class Cita {
 	public void setTriaje(boolean triaje) {
 		this.triaje = triaje;
 	}
+
+	public String getPago_est() {
+		return pago_est;
+	}
+
+	public void setPago_est(String pago_est) {
+		this.pago_est = pago_est;
+	}
+
+	public Receta getReceta() {
+		return receta;
+	}
+
+	public void setReceta(Receta receta) {
+		this.receta = receta;
+	}
+
+	
 
 	
 	

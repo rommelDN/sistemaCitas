@@ -1,0 +1,238 @@
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org" xmlns:util="urn:java:com.example.MyUtils">
+	<div class="row justify-content-end mt-5">
+
+		<div class="mt-2 mb-2 row justify-content-end">
+			<nav class="navbar bg-body-tertiary row justify-content-end col-auto col-md-auto col-xl-auto">
+				<div>
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/horario}" method="get">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+							name="searchHorario" th:value="${searchHorario}">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+			<nav class="navbar bg-body-tertiary row justify-content-end col-auto col-md-auto col-xl-auto">
+				<div>
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/horario}"
+						method="get">
+						<input class="form-control me-2" type="date" name="searchDocHFh" th:value="${searchDocHFh}">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+
+			<div class="row justify-content-end mt-3 mb-3 col-auto col-md-auto col-xl-auto">
+				<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1"
+					data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop'">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+						class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+						<path
+							d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+					</svg>
+					<p class="ml-3">Crear Horario</p>
+				</a>
+			</div>
+
+
+		</div>
+
+		<div class="modal fade" th:attr="id='staticBackdrop'" data-bs-backdrop="static" data-bs-keyboard="false"
+			tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal-dialog" style="max-width: 600px;">
+
+				<div class="modal-content p-2">
+					<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+						<div class="col-auto">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+								style="width: 2rem; height: 2rem; background: none; border: none;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+									class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+									<path
+										d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+								</svg>
+							</button>
+						</div>
+					</div>
+
+					<form th:action="@{/healthylife/administrador/crear-horario}" method="POST" th:object="${hora}"
+						xmlns:sec="http://www.springframework.org/security/tags">
+						<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
+							th:text="${mensaje}" class="alert text-center">
+						</div>
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Especialidad:</p>
+								<select class="form-control" id="especialidadSelect" onclick="hiddenOption()"
+									onchange="hiddenOptionEspecialidad()">
+									<option>Seleccionar</option>
+									<option th:each="especialidad: ${yourSet}" th:value="${especialidad}"
+										th:text="${especialidad}"></option>
+								</select>
+							</div>
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Doctor:</p>
+								<select class="form-control" id="doctorSelect" name="id_doctor"
+									onchange="actualizarEnlace()" disabled>
+									<option>Seleccionar</option>
+									<option th:each="doctor : ${doctores}" th:value="${doctor.id}"
+										th:text="${doctor.nombre} + ' ' + ${doctor.apellido}"></option>
+								</select>
+							</div>
+						</div>
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Hora Entrada:</p>
+								<input name="horario_entrada" type="text" class="form-control input-class"
+									id="inputH_Entrada" placeholder="Ingrese hora de Ingreso">
+							</div>
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Hora Salida:</p>
+								<input name="horario_salida" type="text" class="form-control input-class" id="inputDni"
+									placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
+									th:value="${session.users != null ? session.users.dni : ''}">
+							</div>
+						</div>
+
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Turno:</p>
+								<input name="turno" type="text" class="form-control input-class" id="inputTurno"
+									placeholder="Ingrese la Especialidad">
+							</div>
+
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Fecha:</p>
+								<input name="dia" type="date" class="form-control input-class" id="inputDia"
+									placeholder="Ingrese el dia">
+
+							</div>
+						</div>
+						<div class="row justify-content-center">
+							<div class="col-auto p-0 mb-4">
+								<button class="btn btn-confirm-cita shadow-form" type="submit">Guardar</button>
+							</div>
+						</div>
+
+
+					</form>
+
+
+				</div>
+
+			</div>
+		</div>
+		
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Nombre</th>
+						<th scope="col">Apellido</th>
+						<th scope="col">Especialidad</th>
+						<th scope="col">H.Entrada</th>
+						<th scope="col">H.Salida</th>
+						<th scope="col">Turno</th>
+						<th scope="col">Dia</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="listaHoraUsers, rowStat : ${listaHoraUsers}">
+						<th scope="row" th:text="${rowStat.index + 1}"></th>
+						<td th:text="${listaHoraUsers.id_doctor.nombre}"></td>
+						<td th:text="${listaHoraUsers.id_doctor.apellido}"></td>
+						<td th:text="${listaHoraUsers.id_doctor.especialidad}"></td>
+						<td>
+							<span th:text="${listaHoraUsers.horario_entrada}"></span>
+							<span
+								th:text="${T(com.healthylife.model.applicationRuner.MyUtilis).getAmPm(listaHoraUsers.horario_entrada)}"></span>
+						</td>
+						<td>
+							<span th:text="${listaHoraUsers.horario_salida}"></span>
+							<span
+								th:text="${T(com.healthylife.model.applicationRuner.MyUtilis).getAmPm(listaHoraUsers.horario_salida)}"></span>
+						</td>
+						<td th:text="${listaHoraUsers.turno}"></td>
+						<!--<td th:text="${listaHoraUsers.dia}" th:attr="title=${#temporals.format(listaHoraUsers.dia, 'EEEE, d')}" data-toggle="tooltip"></td> -->
+						<td th:text="${listaHoraUsers.dia}"></td>
+					</tr>
+	
+				</tbody>
+			</table>
+		</div>
+
+
+	</div>
+
+	<nav aria-label="Page navigation example" th:if="${listaHoraUsers.totalPages > 1}" class="py-4">
+		<ul class="pagination justify-content-center">
+			<li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=0)}">&laquo; Inicio</a>
+			</li>
+			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaHoraUsers.totalPages - 1)}" th:classappend="${pageNumber == listaHoraUsers.number ? 'active' : ''}">
+				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+			</li>
+			<li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=${listaHoraUsers.totalPages - 1})}">Fin &raquo;</a>
+			</li>
+		</ul>
+   </nav>
+
+	<!-- Alerta -->
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationSuccess}" style="background-color: #36d300;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<script th:inline="javascript">
+
+		/* Obtener los doctores desde Thymeleaf y convertirlos a JSON */
+		var doctores = /*[[${doctores}]]*/ 'null';
+
+		/* Manejar la actualización del select de doctores al cambiar la especialidad */
+		document.getElementById('especialidadSelect').addEventListener('change', function () {
+			var selectedEspecialidad = this.value;
+			var doctorSelect = document.getElementById('doctorSelect');
+
+			// Eliminar las opciones existentes en el select de doctores
+			while (doctorSelect.options.length > 0) {
+				doctorSelect.remove(0);
+			}
+
+			// Filtrar los doctores por especialidad y agregar las opciones correspondientes
+			if (doctores !== 'null') {
+				for (var i = 0; i < doctores.length; i++) {
+					var doctor = doctores[i];
+					if (doctor.especialidad === selectedEspecialidad) {
+						var option = document.createElement('option');
+						option.value = doctor.id;
+						option.text = doctor.nombre + ' ' + doctor.apellido;
+						doctorSelect.appendChild(option);
+					}
+				}
+			}
+
+			// Actualizar la URL del botón al seleccionar una especialidad
+			if (doctorSelect.options.length > 0) {
+				var selectedDoctorId = doctorSelect.options[0].value;
+			}
+
+		});
+	</script>
+
+
+</div>

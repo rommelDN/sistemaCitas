@@ -1,8 +1,8 @@
-<div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org" style="margin-right: 11rem;">
+<div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org">
 	<div class="row justify-content-end">
-		<div class="col-7">
+		<div class="col-12 col-md-7 col-xl-7">
 			<div class="rounded-top rounded-4">
-				<form th:action="@{/healthylife/asistente/triajeDNI}" class="form-cita account-size" method="post">
+				<form th:action="@{/healthylife/asistente/triajes/DNI}" class="form-cita account-size" method="get">
 					<div class="row mb-4 mt-4 justify-content-center">
 						<div class="col-auto">
 							<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor"
@@ -15,9 +15,9 @@
 						</div>
 					</div>
 					<div class="row mb-4 justify-content-center">
-						<div class="col-5">
-							<div class="input-container">
-								<input type="number" class="form-control shadow-form" name="dni" placeholder="DNI" required>
+						<div class="col-10 col-md-5 col-xl-5">
+							<div class="input-container" style="width: 100%;">
+								<input type="number" class="form-control shadow-form" name="dni" th:value="${dni}" placeholder="DNI" required>
 								<button class="btn btn-confirm-cita fix-border-btn" type="submit">
 									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
 										class="bi bi-search fix-search-btn" viewBox="0 0 16 16">
@@ -28,187 +28,243 @@
 							</div>
 						</div>
 					</div>
+				</form>
+			</div>
 
-					<div th:each="item : ${listaTriajes}">
-						<div class="row justify-content-center">
-							<div class="col-12">
-								<div class="triaje-content">
-									<div class="row m-0 justify-content-between">
-										<div class="col-auto align-item-start">
-											<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-												fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16"
-												style="color: #3498DB;">
-												<path
-													d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z" />
-											</svg>
-										</div>
-										<div class="col-11">
-											<div class="row mb-2">
-												<div class="col-auto">
-													<div class="col-auto">
-														<p class="fw-bold text-secondary tx-medium">Talla:</p>
-													</div>
-													<div class="col-auto">
-														<p class="tx-black tx-medium" th:text="${item.talla}"></p>
-													</div>
-												</div>
-												<div class="col-auto">
-													<div class="col-auto">
-														<p class="fw-bold text-secondary tx-medium">Peso:</p>
-													</div>
-													<div class="col-auto">
-														<p class="tx-black tx-medium" th:text="${item.peso}"></p>
-													</div>
-												</div>
-												<div class="col-auto">
-													<div class="col-auto">
-														<p class="fw-bold text-secondary tx-medium">IMC:</p>
-													</div>
-													<div class="col-auto">
-														<p class="tx-black tx-small" th:text="${item.IMC}"></p>
-													</div>
-												</div>
-											</div>
-											<div class="row justify-content-between mt-3 align-items-end">
-												<div class="col-auto">
-													<p class="text-gray tx-medium"
-														th:text="${#dates.format(item.fecha, 'dd/MM/yyyy HH:mm')}"></p>
-												</div>
-												<a type="button" class="col-auto btn btn-confirm-cita"
-													data-bs-toggle="modal"
-													th:attr="data-bs-target='&#35;staticBackdrop' + ${item.id}">
-													Ver mas
-												</a>
-											</div>
-										</div>
-									</div>
+			<div th:if="${triajePage.empty}">
+						 <!-- Muestra dos elementos deshabilitados con líneas -->
+				<div class="row justify-content-center">
+					<div class="col-12">
+						<div class="triaje-content" style="background-color: #eeeeee;">
+							<!-- Primer elemento deshabilitado -->
+							<div class="row m-0 justify-content-between">
+								<div class="col-auto align-item-start">
+									<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+											 class="bi bi-person-lines-fill" viewBox="0 0 16 16">
+										<path
+														d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z" />
+									</svg>
 								</div>
-							</div>
-						</div>
-						<!-- Modal citas -->
-						<div class="modal fade" th:attr="id='staticBackdrop' + ${item.id}" data-bs-backdrop="static"
-							data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
-							aria-hidden="true">
-							<div class="modal-dialog" style="max-width: 700px;">
-
-								<div class="modal-content p-3">
-
-									<div class="row justify-content-end"
-										style="padding-right: 0.6rem; padding-top: 0.5rem;">
+								<div class="col-11">
+									<div class="row mb-2">
 										<div class="col-auto">
-											<button type="button" class="btn-close" data-bs-dismiss="modal"
-												aria-label="Close"
-												style="width: 2rem; height: 2rem; background: none; border: none;">
-												<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-													fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem"
-													viewBox="0 0 16 16">
-													<path
-														d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
-												</svg>
-											</button>
-										</div>
-									</div>
-									<!--<form method="post">-->
-										<div class="row m-0 justify-content-between">
-											<div class="col-12">
-												<div class="row mb-4 justify-content-center">
-													<div class="col-auto">
-														<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
-															fill="currentColor"
-															class="bi bi-person-lines-fill tx-color-violet"
-															viewBox="0 0 16 16">
-															<path
-																d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z" />
-														</svg>
-													</div>
-												</div>
-												<div class="row mb-2">
-													<div class="col-auto d-flex">
-														<p class="fw-bold text-secondary tx-medium">Nombres y Apellidos:
-														</p>
-														<div class="col-auto" th:with="prevPacienteId=${null}">
-															<p class="tx-black tx-medium"
-																th:each="paciente : ${listaPacientes}"
-																th:if="${paciente.id} == ${item.id_user}">
-																<span
-																	th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-																	<span th:text="${paciente.nombre + ' ' + paciente.apellido} "></span>
-																	<span th:with="prevDoctorId=${paciente.id}"></span>
-																</span>
-															</p>
-														</div>
-
-													</div>
-												</div>
-												<div class="row mb-2">
-													<div class="col-auto d-flex">
-														<p class="fw-bold text-secondary tx-medium">DNI:</p>
-														<div class="col-auto" th:with="prevPacienteId=${null}">
-															<p class="tx-black tx-medium"
-																th:each="paciente : ${listaPacientes}"
-																th:if="${paciente.id} == ${item.id_user}">
-																<span
-																	th:if="${prevPacienteId == null || prevPacienteId != paciente.id}">
-																	<span th:text="${paciente.dni} "></span>
-																	<span th:with="prevDoctorId=${paciente.id}"></span>
-																</span>
-															</p>
-														</div>
-														<p class="fw-bold text-secondary tx-medium ml-3">Edad:</p>
-														<p class="tx-black tx-medium ml-2" th:text="${item.edad}">20
-															años
-														</p>
-													</div>
-												</div>
-												<div class="row mb-2">
-													<div class="col-auto d-flex">
-														<p class="fw-bold text-secondary tx-medium">Talla:</p>
-														<p class="tx-black tx-medium ml-2" th:text="${item.talla}">1.7 m
-														</p>
-														<p class="fw-bold text-secondary tx-medium ml-3">Peso:</p>
-														<p class="tx-black tx-medium ml-2" th:text="${item.peso}">80 kg
-														</p>
-													</div>
-												</div>
-												<div class="row mb-2">
-													<div class="col-auto d-flex">
-														<p class="fw-bold text-secondary tx-medium">Tipo sanguineo:</p>
-														<p class="tx-black tx-medium ml-2"
-															th:text="${item.tipo_sanguineo}">O+</p>
-													</div>
-												</div>
-												<div class="row mb-2">
-													<div class="col-6">
-														<p class="fw-bold text-secondary tx-medium">Motivo:</p>
-													</div>
-												</div>
-												<div class="row mb-2">
-													<div class="col-12">
-														<textarea class="form-control" name="motivo" id="" cols="30"
-															rows="4" th:text="${item.motivo}"
-															disabled>Este es un motivo</textarea>
-													</div>
-												</div>
+											<div class="col-auto">
+												<p class="fw-bold text-secondary tx-medium">Talla:</p>
+											</div>
+											<div class="col-auto">
+												<hr class="line-placeholder" />
 											</div>
 										</div>
-									<!--</form>-->
-
+										<!-- Resto de los elementos deshabilitados  -->
+										<div class="col-auto">
+											<div class="col-auto">
+												<p class="fw-bold text-secondary tx-medium">Peso:</p>
+											</div>
+											<div class="col-auto">
+												<hr class="line-placeholder" />
+											</div>
+										</div>
+										<div class="col-auto">
+											<div class="col-auto">
+												<p class="fw-bold text-secondary tx-medium">IMC:</p>
+											</div>
+											<div class="col-auto">
+												<hr class="line-placeholder" />
+											</div>
+										</div>
+									</div>
+									<div class="row justify-content-between mt-3 align-items-end">
+										<div class="col-auto">
+											<hr class="line-placeholder" />
+										</div>
+										<a type="button" class="col-auto btn btn-secondary disabled" disabled>
+											Ver más
+										</a>
+									</div>
 								</div>
-
 							</div>
 						</div>
 					</div>
+				</div>
 
-
-
-				</form>
 			</div>
-		</div>
-		<div class="col-4"></div>
 
-		<div style="position: absolute; top: 18%; right: 7%;">
+
+			<div th:each="item : ${triajePage}">
+							<div class="row justify-content-center">
+								<div class="col-12">
+									<div class="triaje-content">
+										<div class="row m-0 justify-content-between">
+											<div class="col-auto align-item-start">
+												<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+													fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16"
+													style="color: #3498DB;">
+													<path
+														d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z" />
+												</svg>
+											</div>
+											<div class="col-12 col-md-11 col-xl-11">
+												<div class="row mb-2">
+													<div class="col-auto">
+														<div class="col-auto">
+															<p class="fw-bold text-secondary tx-medium">Talla:</p>
+														</div>
+														<div class="col-auto">
+															<p class="tx-black tx-medium" th:text="${item.talla}"></p>
+														</div>
+													</div>
+													<div class="col-auto">
+														<div class="col-auto">
+															<p class="fw-bold text-secondary tx-medium">Peso:</p>
+														</div>
+														<div class="col-auto">
+															<p class="tx-black tx-medium" th:text="${item.peso}"></p>
+														</div>
+													</div>
+													<div class="col-auto">
+														<div class="col-auto">
+															<p class="fw-bold text-secondary tx-medium">IMC:</p>
+														</div>
+														<div class="col-auto">
+															<!--th:text="${item.calcularIMC()}"-->
+															<p class="tx-black tx-medium" th:text="${item.imc}"></p>
+														</div>
+													</div>
+												</div>
+												<div class="row justify-content-between mt-3 align-items-end">
+													<div class="col-auto">
+														<p class="text-gray tx-medium"
+															th:text="${#dates.format(item.fecha, 'dd/MM/yyyy HH:mm a')}"></p>
+													</div>
+													<a type="button" class="col-auto btn btn-confirm-cita"
+														data-bs-toggle="modal"
+														th:attr="data-bs-target='&#35;staticBackdrop' + ${item.id}">
+														Ver mas
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								
+							</div>				
+							<!-- Modal citas -->
+							<div class="modal fade" th:attr="id='staticBackdrop' + ${item.id}" data-bs-backdrop="static"
+								data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
+								aria-hidden="true">
+								<div class="modal-dialog" style="max-width: 700px;">
+
+									<div class="modal-content p-3">
+
+										<div class="row justify-content-end"
+											style="padding-right: 0.6rem; padding-top: 0.5rem;">
+											<div class="col-auto">
+												<button type="button" class="btn-close" data-bs-dismiss="modal"
+													aria-label="Close"
+													style="width: 2rem; height: 2rem; background: none; border: none;">
+													<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+														fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem"
+														viewBox="0 0 16 16">
+														<path
+															d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+													</svg>
+												</button>
+											</div>
+										</div>
+										<!--<form method="post">-->
+											<div class="row m-0 justify-content-between">
+												<div class="col-12">
+													<div class="row mb-4 justify-content-center">
+														<div class="col-auto">
+															<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"
+																fill="currentColor"
+																class="bi bi-person-lines-fill tx-color-violet"
+																viewBox="0 0 16 16">
+																<path
+																	d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1h-4zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1h-2z" />
+															</svg>
+														</div>
+													</div>
+													<div class="row mb-2">
+														<div class="col-auto d-flex">
+															<p class="fw-bold text-secondary tx-medium">Nombres y Apellidos:
+															</p>
+															<div class="col-auto">
+																<p class="tx-black tx-medium" th:text="${item.id_user.nombre + ' ' + item.id_user.apellido}"></p>
+															</div>
+
+														</div>
+													</div>
+													<div class="row mb-2">
+														<div class="col-auto d-flex">
+															<p class="fw-bold text-secondary tx-medium">DNI:</p>
+															<div class="col-auto">
+																<p class="tx-black tx-medium" th:text="${item.id_user.dni}"></p>
+															</div>
+															<p class="fw-bold text-secondary tx-medium ml-3">Edad:</p>
+															<p class="tx-black tx-medium ml-2" th:text="${item.edad + ' años'}"></p>
+														</div>
+													</div>
+													<div class="row mb-2">
+														<div class="col-auto d-flex">
+															<p class="fw-bold text-secondary tx-medium">Talla:</p>
+															<p class="tx-black tx-medium ml-2" th:text="${item.talla}">1.7 m
+															</p>
+															<p class="fw-bold text-secondary tx-medium ml-3">Peso:</p>
+															<p class="tx-black tx-medium ml-2" th:text="${item.peso}">80 kg
+															</p>
+														</div>
+													</div>
+													<div class="row mb-2">
+														<div class="col-auto d-flex">
+															<p class="fw-bold text-secondary tx-medium">Tipo sanguineo:</p>
+															<p class="tx-black tx-medium ml-2"
+																th:text="${item.tipo_sanguineo}">O+</p>
+														</div>
+													</div>
+													<div class="row mb-2">
+														<div class="col-6">
+															<p class="fw-bold text-secondary tx-medium">Motivo:</p>
+														</div>
+													</div>
+													<div class="row mb-2">
+														<div class="col-12">
+															<textarea class="form-control" name="motivo" id="" cols="30"
+																rows="4" th:text="${item.motivo}"
+																disabled>Este es un motivo</textarea>
+														</div>
+													</div>
+												</div>
+											</div>
+										<!--</form>-->
+
+									</div>
+
+								</div>
+							</div>
+							
+			</div>
+
+			<nav th:if="${triajePage.totalPages > 1}" aria-label="Page navigation example" class="py-3">
+				<ul class="pagination justify-content-center">
+					<li class="page-item" >
+						<a class="page-link" th:href="@{/healthylife/asistente/triajes/DNI(dni=${dni}, page=0)}">&laquo; Inicio</a>
+					</li>
+					<li class="page-item" th:each="i : ${#numbers.sequence(0, triajePage.totalPages - 1)}" th:classappend="${i == triajePage.number ? 'active' : ''}">
+						<a class="page-link" th:href="@{/healthylife/asistente/triajes/DNI(dni=${dni}, page=${i})}" th:text="${i} + 1"></a>
+					</li>
+					<li class="page-item">
+						<a class="page-link" th:href="@{/healthylife/asistente/triajes/DNI(dni=${dni}, page=${triajePage.totalPages - 1})}">Fin &raquo;</a>
+					</li>
+				</ul>
+			</nav>		
+
+		</div>
+		
+
+		<div class="col-12 col-md-5 col-xl-5">
 			<footer class="sticky-footer bg-white">
-				<img class="img-center" th:src="@{/img/citas.png}" alt="citas" style="width: 450px;">
+				<img class="img-center" th:src="@{/img/citas.png}" alt="citas" style="width: 100%;">
 				<div class="container my-auto">
 					<div class="copyright text-center my-auto">
 						<span>Copyright &copy; Your Website 2023</span>

@@ -2,15 +2,14 @@ package com.healthylife.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-// import jakarta.validation.Valid;
+
+import jakarta.validation.Valid;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HashSet;
 
-// import java.util.Arrays;
-// import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -18,6 +17,7 @@ import java.util.Optional;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -33,6 +33,7 @@ import java.text.SimpleDateFormat;
 import com.healthylife.model.Cita;
 import com.healthylife.model.Horarios;
 import com.healthylife.model.Receta;
+import com.healthylife.model.StripePaymentRequest;
 import com.healthylife.model.TipoUser;
 import com.healthylife.model.Users;
 import com.healthylife.service.CitaService;
@@ -42,15 +43,14 @@ import com.healthylife.service.UserService;
 
 import java.util.ArrayList;
 import java.util.Set;
-// import java.util.logging.Logger;
+
 
 @Controller
-
 @RequestMapping("/healthylife")
 public class PacienteControlador {
-
-	// @Autowired
-	// private DoctorServicio doctorServicio;
+	
+	@Value("${stripe.api.publicKey}")
+    private String publicKey;
 
 	@Autowired
 	private RecetaService recetaService;
@@ -163,6 +163,7 @@ public class PacienteControlador {
 		return "redirect:/healthylife/paciente/horario";
 
 	}
+	
 
 	@PostMapping("/guardar-cita")
 	public String guardarCita(@ModelAttribute("cita") @Validated Cita cita,
@@ -173,13 +174,13 @@ public class PacienteControlador {
 		Integer idUser = user.getId();
 		Users id_paciente = cita.getId_paciente();
 		Users id_doctor = cita.getId_doctor();
-		
 		if(idUser == id_paciente.getId()) {
 			Cita newCita = new Cita();
 			newCita.setId_paciente(id_paciente);
 			newCita.setId_doctor(id_doctor);
 			newCita.setEstado(false);
 			newCita.setFecha_cita_creada(new Date());
+			newCita.setPago_est("Sin_Pagar");
 
 			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
 			// String fechaCreacionString = dateFormat.format(fechaCreacion);
@@ -190,11 +191,38 @@ public class PacienteControlador {
 			}
 			newCita.setTriaje(false);
 			citaService.create(newCita);
-			return "redirect:/healthylife/paciente/citas?create_success";
+			
+			model.addAttribute("id_paciente",id_paciente.toString());
+			//model.addAttribute("id_cita",newCita.getId());
+			model.addAttribute("email",authentication.getName());
+			model.addAttribute("amount",12);
+			model.addAttribute("productName","CitaReservada");
+			model.addAttribute("publicKey", publicKey);
+			return "paciente/checkout";
 		}else {
-			return "redirect:/healthylife/paciente/citas";
+			return null;
 		}
 	}
+	
+	/*@GetMapping("/")
+    public String prevfrom(Model model, Authentication authentication){
+		
+        model.addAttribute("request", new StripePaymentRequest());
+        return "paciente/prevfrom";
+    }*/
+	
+	@PostMapping("/")
+    public String showCard(@ModelAttribute @Valid StripePaymentRequest request,
+                               BindingResult bindingResult,
+                               Model model){
+        model.addAttribute("publicKey", publicKey);
+        model.addAttribute("amount", request.getAmount());
+        model.addAttribute("email", request.getEmail());
+        model.addAttribute("productName", request.getProductName());
+        model.addAttribute("id_paciente",request.getId_paciente());
+        return "paciente/checkout";
+    }
+
 
 	@GetMapping("/paciente/citas")
 	public String citas(Model model, HttpServletRequest request, Authentication authentication,

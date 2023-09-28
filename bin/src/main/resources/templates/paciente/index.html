@@ -1,15 +1,15 @@
-<div class="container mt-4" xmlns:th="http://www.thymeLeaf.org">
-	<div class="row justify-content-end">
-		<div class="col-4 mr-3">
+<div class="container mt-4 container-index-paciente" xmlns:th="http://www.thymeLeaf.org">
+	<div class="row justify-content-center">
+		<div class="col-9 col-md-6 col-xl-4">
 			<div class="create-cita rounded-top rounded-4">
-				<form action="/healthylife/guardar-cita" method="POST" th:object="${citaapi}">
+				<form action="/healthylife/paciente/redirect-horario" method="POST" th:object="${cita}">
 					<div class="row mb-4">
 						<input type="hidden" class="form-control shadow-form" name="id_paciente" th:value="${idPaciente}">
 					</div>
 					<div class="row mb-4">
 						<p class="t-sub-form mb-2 text-light">Especialidad:</p>
 						<select class="form-control shadow-form" id="especialidadSelect" onclick="hiddenOption()" onchange="hiddenOptionEspecialidad()"><!--name="especialidad" th:field="*{especialidad}"-->
-							<option disabled selected hidden>-- Especialidad --</option>
+							<option disabled selected hidden>Especialidad</option>
 							<option th:each="especialidad: ${yourSet}"
 										th:value="${especialidad}"
 										th:text="${especialidad}"></option>
@@ -26,33 +26,21 @@
 						<p class="t-sub-form mb-2 text-light">Fecha:</p>
 						<input type="date" id="fechaInput" class="form-control shadow-form" name="fecha_de_cita" disabled>
 					</div>
-					<!--<div class="row mb-4">
-						<p class="t-sub-form mb-2 text-light">Horario:</p>
-						<select id="disabledSelect"
-							class="form-control shadow-form">
-							<option th:each="horario : ${horarios}" th:value="${horario.id_horario}"
-								th:text="${horario.horario_entrada} + ' - ' + ${horario.horario_salida}"> </option>
-
-						</select>
-					</div> --><!--name="horario"  th:field="*{horario}"-->
 					<div class="row mb-4">
 						<div class="col-auto p-0">
-							<button id="btnGenerate" class="btn btn-confirm-cita shadow-form" type="submit" disabled>Generar cita</button>
-						</div>
-						<div class="col-auto p-0">
-							<a th:href="@{/healthylife/paciente/horario/1}" id="btnSchedule" class="btn btn-warning shadow-form disabled" type="submit"
-								 style="margin-left: 1rem;">
-								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-calendar-event-fill" viewBox="0 0 16 16">
-									<path d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4V.5zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zm-3.5-7h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5z"/>
+							<button id="btnGenerate" class="d-flex align-items-center btn btn-confirm-cita shadow-form" type="submit" disabled>
+								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right" viewBox="0 0 16 16">
+									<path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
 								</svg>
-							</a>
+								<p class="ml-3">Siguiente</p>
+							</button>
 						</div>
 					</div>
 				</form>
 
 			</div>
 		</div>
-		<div class="col-6 ml-3 mr-5 d-flex flex-column ">
+		<div class="col-6 d-flex flex-column ">
 			<img class="img-center" th:src="@{/img/citas.png}" alt="citas">
 			<footer class="sticky-footer bg-white">
 				<div class="container my-auto">
@@ -95,7 +83,6 @@
         // Actualizar la URL del botón al seleccionar una especialidad
         if (doctorSelect.options.length > 0) {
             var selectedDoctorId = doctorSelect.options[0].value;
-            btnSchedule.setAttribute("href", "/healthylife/paciente/horario/" + selectedDoctorId);
         }
 
     });

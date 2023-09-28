@@ -1,0 +1,99 @@
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org">
+	<div class="row justify-content-end mt-5">
+
+		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
+			<nav class="navbar bg-body-tertiary">
+				<div class="container-fluid">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/citas}" method="get">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+							name="searchCita" th:value="${searchCita}">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+
+		</div>
+
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Pac.Nombre</th>
+						<th scope="col">Pac.Apellido</th>
+						<th scope="col">Doc.Nombre</th>
+						<th scope="col">Doc.Apellido</th>
+						<th scope="col">Especilidad</th>
+						<th scope="col">Fecha de Cita</th>
+						<th scope="col">Fecha de Cita Creada</th>
+						<th scope="col">Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="cita, rowStat : ${listaCita}">
+						<th scope="row" th:text="${rowStat.index + 1}"></th>
+						<td th:text="${cita.id_paciente.nombre}"></td>
+						<td th:text="${cita.id_paciente.apellido}"></td>
+						<td th:text="${cita.id_doctor.nombre}"></td>
+						<td th:text="${cita.id_doctor.apellido}"></td>
+						<td th:text="${cita.id_doctor.especialidad}"></td>
+						<td th:text="${#dates.format(cita.fecha_de_cita, 'h:mm a - dd/MM/yyyy')}"></td>
+						<td th:text="${#dates.format(cita.fecha_cita_creada, 'h:mm a - dd/MM/yyyy')}"></td>
+						<td>
+							<div th:classappend="${cita.estado == false ? 'text-danger' : 'text-success'}">
+								<div th:if="${cita.estado == false}">
+									<span>Activo</span>
+								</div>
+								<div th:if="${cita.estado == true}">
+									<span>Concluido</span>
+								</div>
+							</div>
+						</td>
+
+						<!-- true : concluido -->
+					</tr>
+
+				</tbody>
+			</table>
+		</div>
+
+		
+
+	</div>
+
+	<nav aria-label="Page navigation example" th:if="${listaCita.totalPages > 1}" class="py-4">
+		<ul class="pagination justify-content-center">
+			<li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/administrador/citas(searchCita=${searchCita}, page=0)}">&laquo; Inicio</a>
+			</li>
+			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaCita.totalPages - 1)}" th:classappend="${pageNumber == listaCita.number ? 'active' : ''}">
+				<a class="page-link" th:href="@{/healthylife/administrador/citas(searchCita=${searchCita},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+			</li>
+			<li class="page-item" >
+				<a class="page-link" th:href="@{/healthylife/administrador/citas(searchCita=${searchCita}, page=${listaCita.totalPages - 1})}">Fin &raquo;</a>
+			</li>
+		</ul>
+   </nav>
+
+	<!-- Alerta -->
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationSuccess}" style="background-color: #36d300;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+
+</div>
