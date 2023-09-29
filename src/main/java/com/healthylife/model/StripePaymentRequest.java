@@ -24,6 +24,8 @@ public class StripePaymentRequest {
     private String productName;
     
     private String id_paciente;
+    private String id_doctor;
+    private String date_cita;
     
     //private Integer id_cita;
 
@@ -33,12 +35,15 @@ public class StripePaymentRequest {
 	}
 
 	public StripePaymentRequest(@NotNull @Min(4) Long amount, @Email String email,
-			@NotBlank @Size(min = 5, max = 200) String productName, String id_paciente) {
+			@NotBlank @Size(min = 5, max = 200) String productName, String id_paciente, String id_doctor,
+			String date_cita) {
 		super();
 		this.amount = amount;
 		this.email = email;
 		this.productName = productName;
 		this.id_paciente = id_paciente;
+		this.id_doctor = id_doctor;
+		this.date_cita = date_cita;
 	}
 
 	public Long getAmount() {
@@ -72,6 +77,24 @@ public class StripePaymentRequest {
 	public void setId_paciente(String id_paciente) {
 		this.id_paciente = id_paciente;
 	}
+
+	public String getId_doctor() {
+		return id_doctor;
+	}
+
+	public void setId_doctor(String id_doctor) {
+		this.id_doctor = id_doctor;
+	}
+
+	public String getDate_cita() {
+		return date_cita;
+	}
+
+	public void setDate_cita(String date_cita) {
+		this.date_cita = date_cita;
+	}
+
+	
 
 	
 

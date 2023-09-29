@@ -41,9 +41,8 @@ public class StripeWebhookController {
 	private CitaService citaService;
 
 	@PostMapping("/webhook/stripe")
-	public RedirectView handleStripeEvent(@RequestBody String payload,
-			@RequestHeader("Stripe-Signature") String signature, @ModelAttribute("cita") @Validated Cita cita,
-			@RequestParam("date_cita") String dateCita) {
+	public ResponseEntity<String> handleStripeEvent(@RequestBody String payload,
+			@RequestHeader("Stripe-Signature") String signature) {
 		// Verificar la firma de Stripe para asegurarse de que la solicitud proviene de
 		// Stripe
 		if (verificarFirma(payload, signature)) {
@@ -61,36 +60,39 @@ public class StripeWebhookController {
 
 					// Obtener el ID del paciente directamente de los metadatos del PaymentIntent
 					String pacienteIdStr = paymentIntent.getMetadata().get("id_paciente");
+					String doctorIdStr = paymentIntent.getMetadata().get("id_doctor");
+					String citaDateIdStr = paymentIntent.getMetadata().get("date_cita");
 
 					if (pacienteIdStr != null) {
-						Users id_paciente = cita.getId_paciente();
-						if(Integer.parseInt(pacienteIdStr) == id_paciente.getId()) {
-							Integer pacienteId = Integer.parseInt(pacienteIdStr);
-							Users id_doctor = cita.getId_doctor();
 
-							Cita nuevaCita = new Cita();
-							nuevaCita.setId_paciente(userService.findByid(pacienteId)); // Obtener el paciente desde el
-							nuevaCita.setId_doctor(id_doctor); // Obtener el doctor desde el servicio de usuarios
-							nuevaCita.setEstado(false); // Puedes establecer el estado inicial según tus necesidades
-							nuevaCita.setFecha_cita_creada(new Date()); // Fecha de creación de la cita
-							nuevaCita.setFecha_cita_creada(new Date());
-							nuevaCita.setTriaje(false); // Puedes establecer el triaje según tus necesidades
-							SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-							try {
-								nuevaCita.setFecha_de_cita(dateFormat.parse(dateCita));
-							} catch (ParseException e) {
-								e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
-							}
-							// Guardar la cita en la base de datos
-							citaService.create(nuevaCita);
-							return new RedirectView("/healthylife/paciente/citas?create_success");
+						Integer pacienteId = Integer.parseInt(pacienteIdStr);
+						Integer doctorId = Integer.parseInt(doctorIdStr);
+
+						Cita nuevaCita = new Cita();
+						nuevaCita.setId_paciente(userService.findByid(pacienteId));
+						nuevaCita.setId_doctor(userService.findByid(doctorId));
+						nuevaCita.setEstado(false);
+						nuevaCita.setFecha_cita_creada(new Date());
+						nuevaCita.setFecha_cita_creada(new Date());
+						nuevaCita.setTriaje(false);
+						SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+						try {
+							nuevaCita.setFecha_de_cita(dateFormat.parse(citaDateIdStr));
+						} catch (ParseException e) {
+							e.printStackTrace();
 						}
-						
-					} 
-				} 
-			} 
+						// Guardar la cita en la base de datos
+						citaService.create(nuevaCita);
+
+						// Enviar una respuesta exitosa a Stripe
+						return ResponseEntity.ok("Evento de Stripe manejado exitosamente.");
+					}
+				}
+			}
 		}
-		return new RedirectView("redirect:/healthylife/paciente/citas");
+
+		// Enviar una respuesta de error a Stripe
+		return ResponseEntity.badRequest().body("Error en el manejo del evento de Stripe.");
 	}
 
 	// Método para verificar la firma de Stripe (debes implementarlo)
@@ -98,9 +100,9 @@ public class StripeWebhookController {
 		try {
 			// Implementa la verificación de firma aquí
 			// Utiliza la clave secreta de webhook de Stripe
-			String secretKey = "your_stripe_webhook_secret";
+			String secretKey = "whsec_657bd960932a2cc9b32795c615bab255426d157d7a77b936e0f5a700d1302f60";
 			// Utiliza la librería de Stripe para verificar la firma
-			boolean firmaValida = Webhook.Signature.verifyHeader(payload, signature, secretKey, 0);
+			boolean firmaValida = Webhook.Signature.verifyHeader(payload, signature, secretKey,0);
 
 			return firmaValida; // La firma es válida
 		} catch (SignatureVerificationException e) {

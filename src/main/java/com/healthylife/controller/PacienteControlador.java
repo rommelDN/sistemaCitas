@@ -175,7 +175,7 @@ public class PacienteControlador {
 		Users id_paciente = cita.getId_paciente();
 		Users id_doctor = cita.getId_doctor();
 		if(idUser == id_paciente.getId()) {
-			Cita newCita = new Cita();
+			/*Cita newCita = new Cita();
 			newCita.setId_paciente(id_paciente);
 			newCita.setId_doctor(id_doctor);
 			newCita.setEstado(false);
@@ -190,10 +190,18 @@ public class PacienteControlador {
 				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
 			}
 			newCita.setTriaje(false);
-			citaService.create(newCita);
+			citaService.create(newCita);*/
+			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+			// String fechaCreacionString = dateFormat.format(fechaCreacion);
+			try {
+				model.addAttribute("date_cita",dateFormat.parse(dateCita));
+			} catch (ParseException e) {
+				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
+			}
 			
 			model.addAttribute("id_paciente",id_paciente.toString());
-			//model.addAttribute("id_cita",newCita.getId());
+			model.addAttribute("id_doctor",id_doctor.toString());
+			
 			model.addAttribute("email",authentication.getName());
 			model.addAttribute("amount",12);
 			model.addAttribute("productName","CitaReservada");

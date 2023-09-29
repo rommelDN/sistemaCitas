@@ -7,6 +7,8 @@ const request = {
     email: email,
     productName: productName,
     id_paciente: id_paciente, // Agregar el valor correspondiente de id_paciente
+    id_doctor: id_doctor,
+    date_cita: date_cita,
 }
 
 let elements;
