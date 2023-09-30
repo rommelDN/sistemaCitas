@@ -172,9 +172,9 @@ public class PacienteControlador {
 		model.addAttribute("doctores", listaDoctores);
 		Users user = userService.getUserByEmail(authentication.getName());
 		Integer idUser = user.getId();
-		Users id_paciente = cita.getId_paciente();
-		Users id_doctor = cita.getId_doctor();
-		if(idUser == id_paciente.getId()) {
+		Users paciente = cita.getId_paciente();
+		Users doctor = cita.getId_doctor();
+		if(idUser == paciente.getId()) {
 			/*Cita newCita = new Cita();
 			newCita.setId_paciente(id_paciente);
 			newCita.setId_doctor(id_doctor);
@@ -199,8 +199,8 @@ public class PacienteControlador {
 				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
 			}
 			
-			model.addAttribute("id_paciente",id_paciente.toString());
-			model.addAttribute("id_doctor",id_doctor.toString());
+			model.addAttribute("id_paciente",paciente.getId().toString()); //obtenemos el id del objeto paciente
+			model.addAttribute("id_doctor",doctor.getId().toString()); //obtenemos el id del objeto doctor
 			
 			model.addAttribute("email",authentication.getName());
 			model.addAttribute("amount",12);

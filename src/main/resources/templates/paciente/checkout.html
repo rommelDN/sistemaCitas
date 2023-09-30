@@ -28,10 +28,9 @@
 <body>
 <!-- Display a payment form -->
 <form id="payment-form">
-    <h2>Like the content: Support JavaWhizz</h2>
-    <span>You are about to make a payment of: </span>
-    <span th:text="*{amount}"></span>
-    <span>USD</span>
+    <h2>Confirmar cita:</h2>
+    <p>Estás a punto de realizar un pago de: <b th:text="*{amount}"></b> <b>USD</b>  </p>
+    
     <div id="link-authentication-element">
         <!--Stripe.js injects the Link Authentication Element-->
     </div>
