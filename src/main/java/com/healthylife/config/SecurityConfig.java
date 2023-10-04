@@ -50,6 +50,7 @@ public class SecurityConfig {
 						.requestMatchers("/healthylife/asistente/**").hasRole("ASISTENTE")
 						.requestMatchers("/healthylife/paciente/**").hasRole("PACIENTE")
 						.requestMatchers("/healthylife/administrador/**").hasRole("ADMINISTRADOR")
+						.requestMatchers("/api/grafico-barras/datos").hasRole("ADMINISTRADOR")
 						.requestMatchers("/healthylife/login", "/healthylife/registro").anonymous()
 
 						// MUY IMPORTANTE
