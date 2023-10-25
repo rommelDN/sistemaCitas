@@ -141,7 +141,7 @@
 						<th scope="row" th:text="${rowStat.index + 1}"></th>
 						<td th:text="${listaHoraUsers.id_doctor.nombre}"></td>
 						<td th:text="${listaHoraUsers.id_doctor.apellido}"></td>
-						<td th:text="${listaHoraUsers.id_doctor.especialidad}"></td>
+						<td th:text="${listaHoraUsers.id_doctor.id_esp.nom_esp}"></td>
 						<td>
 							<span th:text="${listaHoraUsers.horario_entrada}"></span>
 							<span
@@ -217,7 +217,7 @@
 			if (doctores !== 'null') {
 				for (var i = 0; i < doctores.length; i++) {
 					var doctor = doctores[i];
-					if (doctor.especialidad === selectedEspecialidad) {
+					if (doctor.id_esp.nom_esp === selectedEspecialidad) {
 						var option = document.createElement('option');
 						option.value = doctor.id;
 						option.text = doctor.nombre + ' ' + doctor.apellido;

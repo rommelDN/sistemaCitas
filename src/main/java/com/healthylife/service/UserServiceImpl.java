@@ -68,7 +68,7 @@ public class UserServiceImpl implements UserService{
 	public Set<String> espDoctor(List<Users> listDoctor) {
 		Set<String> yourSet = new HashSet<>();
 		for (Users doctor : listDoctor) {
-			yourSet.add(doctor.getEspecialidad());
+			yourSet.add(doctor.getId_esp().getNom_esp());
 		}
 		return yourSet;
 	}
@@ -153,8 +153,8 @@ public class UserServiceImpl implements UserService{
 		//obtener doctores
 		for(Cita c : citas){
 			//Integer idDoc = c.getId_doctor().getId();
-			if(!especialidades.contains(c.getId_doctor().getEspecialidad())){
-				especialidades.add(c.getId_doctor().getEspecialidad());
+			if(!especialidades.contains(c.getId_doctor().getId_esp().getNom_esp())){
+				especialidades.add(c.getId_doctor().getId_esp().getNom_esp());
 			}
 		}
 		

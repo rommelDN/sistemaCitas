@@ -31,12 +31,14 @@ import org.springframework.validation.annotation.Validated;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import com.healthylife.model.Cita;
+import com.healthylife.model.Especialidad;
 import com.healthylife.model.Horarios;
 import com.healthylife.model.Receta;
 import com.healthylife.model.StripePaymentRequest;
 import com.healthylife.model.TipoUser;
 import com.healthylife.model.Users;
 import com.healthylife.service.CitaService;
+import com.healthylife.service.EspecialidadService;
 import com.healthylife.service.HorariosService;
 import com.healthylife.service.RecetaService;
 import com.healthylife.service.UserService;
@@ -60,6 +62,10 @@ public class PacienteControlador {
 	private HorariosService horarioService;
 	@Autowired
 	private CitaService citaService;
+	@Autowired
+	private EspecialidadService especialidadService;
+	
+	
 
 	@GetMapping("/paciente")
 	public String home(Model model, HttpServletRequest request, Authentication authentication,
@@ -78,13 +84,14 @@ public class PacienteControlador {
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		// List<DoctorApi> listaDoctores = doctorServicio.Listar();
-		Set<String> yourSet = new HashSet<>();
+		//Set<String> yourSet = new HashSet<>();
 		List<Users> listaDoctores = userService.ListarUserDoc();
 		List<Horarios> listaHorarios = horarioService.ListarAllHorario();
 
-		for (Users doctor : listaDoctores) {
-			yourSet.add(doctor.getEspecialidad());
-		}
+		/*for (Users doctor : listaDoctores) {
+			yourSet.add(doctor.getId_esp().getNom_esp());
+		}*/
+		List<Especialidad>yourSet=especialidadService.ListarAllEsp();
 
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Inicio");
@@ -378,7 +385,8 @@ public class PacienteControlador {
 		String direccion = user.getDireccion();
 		Integer telefono = user.getTelefono();
 		String password = user.getPassword();
-		String especialidad = user.getEspecialidad();
+		//??
+		Especialidad especialidad = user.getId_esp();
 		TipoUser id_user = user.getId_tipouser();
 		
 		Users usuario = new Users();
@@ -390,7 +398,8 @@ public class PacienteControlador {
 		usuario.setDireccion(direccion);
 		usuario.setTelefono(telefono);
 		usuario.setPassword(password);
-		usuario.setEspecialidad(especialidad);
+		//??
+		usuario.setId_esp(especialidad);
 		usuario.setId_tipouser(id_user);
 		
 		model.addAttribute("user", usuario);

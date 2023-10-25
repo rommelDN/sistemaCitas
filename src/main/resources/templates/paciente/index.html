@@ -11,8 +11,8 @@
 						<select class="form-control shadow-form" id="especialidadSelect" onclick="hiddenOption()" onchange="hiddenOptionEspecialidad()"><!--name="especialidad" th:field="*{especialidad}"-->
 							<option disabled selected hidden>Especialidad</option>
 							<option th:each="especialidad: ${yourSet}"
-										th:value="${especialidad}"
-										th:text="${especialidad}"></option>
+										th:value="${especialidad.nom_esp}"
+										th:text="${especialidad.nom_esp}"></option>
 						</select>
 					</div>
 					<div class="row mb-4">
@@ -71,7 +71,7 @@
         if (doctores !== 'null') {
             for (var i = 0; i < doctores.length; i++) {
                 var doctor = doctores[i];
-                if (doctor.especialidad === selectedEspecialidad) {
+                if (doctor.id_esp.nom_esp === selectedEspecialidad) {
                     var option = document.createElement('option');
                     option.value = doctor.id;
                     option.text = doctor.nombre + ' ' + doctor.apellido;

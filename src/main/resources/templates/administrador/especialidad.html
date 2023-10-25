@@ -1,0 +1,128 @@
+<div class="container mt-1 pt-3" xmlns:th="http://www.thymeLeaf.org">
+	<div class="row justify-content-end mt-5">
+
+		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
+			<nav class="navbar bg-body-tertiary">
+				<div class="container-fluid">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/especialidad}"
+						method="get">
+						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+							name="searchEsp" th:value="${searchEsp}">
+						<button class="btn btn-outline-success" type="submit">Search</button>
+					</form>
+				</div>
+			</nav>
+
+			<div class="row justify-content-end mt-3 mb-3">
+				<a type="button" class="d-flex align-items-center col-auto btn btn-confirm-cita mr-1"
+					data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdrop'">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+						class="bi bi-plus-circle-fill" viewBox="0 0 16 16">
+						<path
+							d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z" />
+					</svg>
+					<p class="ml-3">Crear Especialidad</p>
+				</a>
+			</div>
+
+
+		</div>
+
+		<div class="modal fade" th:attr="id='staticBackdrop'" data-bs-backdrop="static" data-bs-keyboard="false"
+			tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+			<div class="modal-dialog" style="max-width: 600px;">
+
+				<div class="modal-content p-2">
+					<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+						<div class="col-auto">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+								style="width: 2rem; height: 2rem; background: none; border: none;">
+								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+									class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+									<path
+										d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+								</svg>
+							</button>
+						</div>
+					</div>
+
+					<form th:action="@{/healthylife/administrador/crear-esp}" method="POST" th:object="${esps}"
+						xmlns:sec="http://www.springframework.org/security/tags">
+						<div th:classappend="'alert-' + (${clase != null} ? ${clase} : info)" th:if="${mensaje != null}"
+							th:text="${mensaje}" class="alert text-center">
+						</div>
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Especialidad:</p>
+								<input name="nom_esp" type="text" class="form-control input-class" id="inputNombres"
+									placeholder="Ingrese el nombre">
+							</div>
+						</div>
+						<div class="row justify-content-center">
+							<div class="col-auto p-0 mb-4">
+								<button class="btn btn-confirm-cita shadow-form" type="submit">Guardar</button>
+							</div>
+						</div>
+					</form>
+
+
+				</div>
+
+			</div>
+		</div>
+
+		<div class="table-responsive">
+			<table class="table">
+				<thead>
+					<tr>
+						<th scope="col">#</th>
+						<th scope="col">Especialidad</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="listaEsps, rowStat : ${listaEsps}">
+						<th scope="row" th:text="${rowStat.index + 1}"></th>
+						<td th:text="${listaEsps.nom_esp}"></td>
+					</tr>
+	
+				</tbody>
+			</table>
+		</div>
+
+		<!--<nav aria-label="Page navigation example" th:if="${listaUsers.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchTerm=${searchDoc}, page=0)}">&laquo; Inicio</a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaUsers.totalPages - 1)}" th:classappend="${pageNumber == listaUsers.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				</li>
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc}, page=${listaUsers.totalPages - 1})}">Fin &raquo;</a>
+				</li>
+			</ul>
+	   </nav>-->
+	</div>
+
+	<!-- Alerta -->
+	<div  th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationSuccess}" style="background-color: #36d300;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+
+</div>

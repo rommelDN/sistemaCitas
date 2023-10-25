@@ -26,10 +26,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.client.HttpClientErrorException;
 
 import com.healthylife.model.Cita;
+import com.healthylife.model.Especialidad;
 import com.healthylife.model.Horarios;
 import com.healthylife.model.TipoUser;
 import com.healthylife.model.Users;
 import com.healthylife.service.CitaService;
+import com.healthylife.service.EspecialidadService;
 import com.healthylife.service.HorariosService;
 //import com.healthylife.service.TriajeService;
 import com.healthylife.service.UserService;
@@ -49,8 +51,9 @@ public class AdministradorController {
 	private HorariosService horarioService;
 	@Autowired
 	private CitaService citaService;
-	//@Autowired
-	//private TriajeService triajeService;
+	
+	@Autowired
+	private EspecialidadService especialidadService;
 
 	@GetMapping("/administrador")
 	public String home(Model model, HttpServletRequest request, Authentication authentication) {
@@ -116,7 +119,7 @@ public class AdministradorController {
 		Set<String> yourSet = new HashSet<>();
 		List<Users> lista = userService.ListarUserDoc();
 		for (Users doctor : lista) {
-			yourSet.add(doctor.getEspecialidad());
+			yourSet.add(doctor.getId_esp().getNom_esp());
 		}
 		
 		model.addAttribute("searchHorario", searchHorario); //parametro para buscar
@@ -156,6 +159,59 @@ public class AdministradorController {
 
 	}
 
+	@GetMapping("/administrador/especialidad")
+	public String especialidad(Model model, HttpServletRequest request, Authentication authentication,
+			@RequestParam(value = "searchEsp", required = false) String searchEsp/*,
+			@RequestParam(name = "page", defaultValue = "0") int page,
+	        @RequestParam(name = "size", defaultValue = "10") int size*/) {
+
+		Users user = userService.getUserByEmail(authentication.getName());
+		String apellidoUser = user.getApellido();
+		String nombreUser = user.getNombre();
+		String nombreUsuario = nombreUser + " " + apellidoUser;
+
+		//Pageable pageable = PageRequest.of(page, size);
+		//Page<Especialidad> listaEsps;
+		
+		/*if(searchEsp == null) {
+			
+			listaEsps = especialidadService.PageEspecialidad(pageable);
+			model.addAttribute("listaEsps", listaEsps);
+		}else {
+			listaEsps = especialidadService.serchEspecialidad(searchEsp, pageable);
+			model.addAttribute("listaEsps", listaEsps);
+		}*/
+		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
+		model.addAttribute("listaEsps", listaEsps);
+		model.addAttribute("searchEsp", searchEsp);
+		
+		String currentUrl = request.getRequestURI();
+		
+		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("title", "Administrador");
+		model.addAttribute("subtitle", "Especialidad");
+		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("sidebar", "administrador/sidebar.html");
+		model.addAttribute("content", "administrador/especialidad.html");
+		return "layout";
+	}
+	
+	@PostMapping("/administrador/crear-esp")
+	public String regisEsp(@Validated @ModelAttribute("esps") Especialidad esps,Model model) {
+
+			String esp = esps.getNom_esp();
+			
+			Especialidad newEsp = new Especialidad();
+			newEsp.setNom_esp(esp);
+
+			especialidadService.create(newEsp);
+
+			return "redirect:/healthylife/administrador/especialidad";
+
+	}
+
+	
+	
 	@GetMapping("/administrador/doctores")
 	public String doctor(Model model, HttpServletRequest request, Authentication authentication,
 			@RequestParam(value = "searchDoc", required = false) String searchDoc,
@@ -178,7 +234,8 @@ public class AdministradorController {
 			listaUsers = userService.serchUsersDoc(searchDoc, pageable);
 			model.addAttribute("listaUsers", listaUsers);
 		}
-		
+		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
+		model.addAttribute("listaEsps",listaEsps);
 		model.addAttribute("searchDoc", searchDoc);
 		
 		String currentUrl = request.getRequestURI();
@@ -262,65 +319,6 @@ public class AdministradorController {
 		return "layout";
 	}
 	
-	/*
-	@GetMapping("/administrador/searchHo")
-	public String searchHorario(@RequestParam("searchDocH") String searchTerm, Model model,
-			Authentication authentication) {
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
-		List<Horarios>listaHoraUsers = horarioService.serchHora(searchTerm);
-		
-		if (listaHoraUsers.isEmpty()) {
-			return "redirect:/healthylife/administrador/horario";
-		} else {
-			model.addAttribute("listaHoraUsers", listaHoraUsers);
-		}
-
-		model.addAttribute("subtitle", "Horarios");
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "administrador/sidebar.html");
-		model.addAttribute("content", "administrador/horarios.html");
-		return "layout";
-	}
-	*/
-	
-	/*
-	@GetMapping("/administrador/searchHoFh")
-	public String searcFecha(@RequestParam("searchDocHFh") String searchTerm, Model model,
-			Authentication authentication) {
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
-		LocalDate searchDate = null;
-		try {
-	        searchDate = LocalDate.parse(searchTerm); // Intentamos parsear searchTerm como fecha
-	    } catch (DateTimeParseException e) {
-	        // Si no es una fecha válida, la excepción será capturada y searchDate permanecerá en null
-	    }
-	    if (searchDate != null) {
-	    	List<Horarios> listaHoraUsers = horarioService.searchFecha(searchDate);
-	    	if(listaHoraUsers.isEmpty() || listaHoraUsers==null) {
-	    		return "redirect:/healthylife/administrador/horario";
-	    	}else {
-	    		model.addAttribute("listaHoraUsers", listaHoraUsers);
-	    	}
-	    	
-		}else {
-			return "redirect:/healthylife/administrador/horario";
-		}
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "administrador/sidebar.html");
-		model.addAttribute("content", "administrador/horarios.html");
-		return "layout";
-	}
-	*/
-	
-	
 
 	@PreAuthorize("isAnonymous()")
 	@GetMapping("/administrador/registrar")
@@ -367,7 +365,7 @@ public class AdministradorController {
 	}
 
 	@PostMapping("/administrador/crear-doctor")
-	public String regisDoc(@Validated @ModelAttribute("users") Users users,
+	public String regisDoc(@Validated @ModelAttribute("users") Users users,@RequestParam String id_esp,
 			@RequestParam("repeat_password") String r_password, BindingResult result, Model model,
 			HttpSession session) {
 
@@ -389,9 +387,15 @@ public class AdministradorController {
 			String dni = users.getDni();
 			String email = users.getEmail();
 			String direccion = users.getDireccion();
-			String especialidad = users.getEspecialidad();
 			Integer telefono = users.getTelefono();
 			String password = users.getPassword();
+			
+			
+			Integer idEsp = Integer.parseInt(id_esp);
+			Especialidad especialidad = especialidadService.FindById(idEsp) ;
+			
+			//String especialidad = users.getId_esp();
+			
 
 			// Crear un encriptador BCrypt
 			BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -405,7 +409,7 @@ public class AdministradorController {
 			newUser.setDni(dni);
 			newUser.setEmail(email);
 			newUser.setDireccion(direccion);
-			newUser.setEspecialidad(especialidad);
+			newUser.setId_esp(especialidad);
 			newUser.setTelefono(telefono);
 			newUser.setFecha_registro(new Date());
 			newUser.setPassword(encryptedPassword);

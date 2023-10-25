@@ -28,7 +28,8 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	@Query("SELECT u FROM Users u WHERE u.email = :email")
 	Users findByEmail(@Param("email") String email);
 	
-	@Query("SELECT u FROM Users u WHERE u.especialidad = :especialidad")
+	//POSIBLE ERROR
+	@Query("SELECT u FROM Users u WHERE u.id_esp.nom_esp = :especialidad")
 	List<Users> findByEspecialidad(@Param("especialidad") String especialidad);
 	
 	
@@ -36,15 +37,16 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	/* Medicos */
 	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 1")
 	Page<Users> PagefindAllDoctors(Pageable pageable);
-	@Query("SELECT u FROM Users u WHERE " +
-	           "(u.dni LIKE %:searchTerm% OR " +
-	           "u.especialidad LIKE %:searchTerm% OR " +
-	           "u.nombre LIKE %:searchTerm% OR " +
-	           "u.apellido LIKE %:searchTerm% OR " +
-	           "u.telefono LIKE %:searchTerm% OR " +
-	           "u.email LIKE %:searchTerm%) AND "+
-	           "u.id_tipouser.id = 1")
-	Page<Users>searchUsersDoc(@Param("searchTerm")String searchTerm, Pageable pageable);
+	@Query("SELECT u FROM Users u " +
+		       "LEFT JOIN u.id_esp e " +
+		       "WHERE (u.dni LIKE %:searchTerm% OR " +
+		              "e.nom_esp LIKE %:searchTerm% OR " +
+		              "u.nombre LIKE %:searchTerm% OR " +
+		              "u.apellido LIKE %:searchTerm% OR " +
+		              "u.telefono LIKE %:searchTerm% OR " +
+		              "u.email LIKE %:searchTerm%) AND " +
+		              "u.id_tipouser.id = 1")
+		Page<Users> searchUsersDoc(@Param("searchTerm") String searchTerm, Pageable pageable);
 	
 	/* Enfermeras */
 	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 2")

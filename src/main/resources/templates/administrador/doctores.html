@@ -4,8 +4,7 @@
 		<div class="mt-2 mb-2" style="display: flex;flex-direction: row;justify-content: flex-start;">
 			<nav class="navbar bg-body-tertiary">
 				<div class="container-fluid">
-					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/doctores}"
-						method="get">
+					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/doctores}" method="get">
 						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
 							name="searchDoc" th:value="${searchDoc}">
 						<button class="btn btn-outline-success" type="submit">Search</button>
@@ -74,11 +73,15 @@
 							</div>
 
 							<div class="col-10 col-md-5 col-xl-5 mb-4">
-								<p class="t-sub-form mb-2 text-dark">Especialidad:</p>
-								<input name="especialidad" type="text" class="form-control input-class" id="inputEspe"
-									placeholder="Ingrese la Especialidad"
-									th:value="${session.users != null ? session.users.especialidad : ''}"
-									autocomplete="new-espe">
+								<p class="t-sub-form mb-2 text-light">Especialidad:</p>
+								<select name="id_esp" class="form-control shadow-form" id="especialidadSelect"
+									onclick="hiddenOption()"
+									onchange="hiddenOptionEspecialidad()"><!--name="especialidad" th:field="*{especialidad}"-->
+									<option disabled selected hidden>Especialidad</option>
+									<option th:each="listaEsps: ${listaEsps}" th:value="${listaEsps.id}"
+										th:text="${listaEsps.nom_esp}"></option>
+								</select>
+
 							</div>
 						</div>
 						<div class="row justify-content-center">
@@ -157,33 +160,40 @@
 						<th scope="row" th:text="${rowStat.index + 1}"></th>
 						<td th:text="${listaUsers.apellido}"></td>
 						<td th:text="${listaUsers.nombre}"></td>
-						<td th:text="${listaUsers.especialidad}"></td>
+						<td th:text="${listaUsers.id_esp.nom_esp}"></td>
 						<td th:text="${listaUsers.dni}"></td>
 						<td th:text="${listaUsers.telefono}"></td>
 						<td th:text="${listaUsers.email}"></td>
 					</tr>
-	
+
 				</tbody>
 			</table>
 		</div>
 
 		<nav aria-label="Page navigation example" th:if="${listaUsers.totalPages > 1}" class="py-4">
 			<ul class="pagination justify-content-center">
-				<li class="page-item" >
-					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchTerm=${searchDoc}, page=0)}">&laquo; Inicio</a>
+				<li class="page-item">
+					<a class="page-link"
+						th:href="@{/healthylife/administrador/doctores(searchTerm=${searchDoc}, page=0)}">&laquo;
+						Inicio</a>
 				</li>
-				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaUsers.totalPages - 1)}" th:classappend="${pageNumber == listaUsers.number ? 'active' : ''}">
-					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaUsers.totalPages - 1)}"
+					th:classappend="${pageNumber == listaUsers.number ? 'active' : ''}">
+					<a class="page-link"
+						th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc},page=${pageNumber})}"
+						th:text="${pageNumber} + 1"></a>
 				</li>
-				<li class="page-item" >
-					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc}, page=${listaUsers.totalPages - 1})}">Fin &raquo;</a>
+				<li class="page-item">
+					<a class="page-link"
+						th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc}, page=${listaUsers.totalPages - 1})}">Fin
+						&raquo;</a>
 				</li>
 			</ul>
-	   </nav>
+		</nav>
 	</div>
 
 	<!-- Alerta -->
-	<div  th:if="${searchError}" class="notification show-notification alert alert-warning">
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
 		<span th:text="${searchError}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
 	</div>

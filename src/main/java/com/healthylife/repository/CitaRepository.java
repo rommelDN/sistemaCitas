@@ -21,14 +21,15 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor")
 	List<Cita> findAllByIdDoctor(@Param("id_doctor") Integer id_doctor);
 	
-	
-	@Query("SELECT c FROM Cita c WHERE "+
-			"c.id_paciente.nombre LIKE %:searchTerm% OR "+
-			"c.id_paciente.apellido LIKE %:searchTerm% OR "+
-			"c.id_doctor.nombre LIKE %:searchTerm% OR "+
-			"c.id_doctor.apellido LIKE %:searchTerm% OR "+
-			"c.id_doctor.especialidad LIKE %:searchTerm%")
-	Page<Cita>searchCita(@Param("searchTerm")String searchTerm, Pageable pageable);
+	@Query("SELECT c FROM Cita c " +
+		       "JOIN c.id_doctor doctor " +
+		       "JOIN doctor.id_esp especialidad " +
+		       "WHERE c.id_paciente.nombre LIKE %:searchTerm% OR " +
+		             "c.id_paciente.apellido LIKE %:searchTerm% OR " +
+		             "doctor.nombre LIKE %:searchTerm% OR " +
+		             "doctor.apellido LIKE %:searchTerm% OR " +
+		             "especialidad.nom_esp LIKE %:searchTerm%")
+		Page<Cita> searchCita(@Param("searchTerm") String searchTerm, Pageable pageable);
 	
 	
 	@Query("SELECT c FROM Cita c WHERE "+
@@ -47,12 +48,23 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 	Page<Cita> findByIdDoctor(@Param("id_doctor") Integer id_doctor, Pageable pageable); //para doctores
 	
 	// Filtrar citas por especialidad
-	@Query("SELECT c FROM Cita c WHERE c.id_doctor.especialidad = :especialidad")
+	@Query("SELECT c FROM Cita c " +
+		       "JOIN c.id_doctor doctor " +
+		       "JOIN doctor.id_esp especialidad " +
+		       "WHERE especialidad.nom_esp LIKE %:especialidad%")
 	Page<Cita> PageCitasByEspecialidad(@Param("especialidad") String especialidad, Pageable pageable);
+
+	
 	
 	// -------------filtrar citas por especialidad - paciente
-	@Query("SELECT c FROM Cita c WHERE c.id_doctor.especialidad = :especialidad AND c.id_paciente.id = :id_paciente ORDER BY c.id DESC")
+	@Query("SELECT c FROM Cita c " +
+		       "JOIN c.id_doctor doctor " +
+		       "JOIN doctor.id_esp especialidad " +
+		       "WHERE especialidad.nom_esp LIKE %:especialidad% AND " +
+		             "c.id_paciente.id = :id_paciente " +
+		       "ORDER BY c.id DESC")
 	Page<Cita> PageCitasByEspecialidadUser(@Param("especialidad") String especialidad, @Param("id_paciente") Integer id_paciente, Pageable pageable);
+
 	
 	@Query("SELECT c FROM Cita c WHERE c.estado = :estado AND c.id_paciente.id = :id_paciente ORDER BY c.id DESC")
 	Page<Cita> PageCitasByEstadoUser(@Param("estado") Boolean estado, @Param("id_paciente") Integer id_paciente, Pageable pageable);

@@ -48,9 +48,14 @@ public class Users {
     
 	@Column(name = "password",nullable = false,length = 200)
     private String password;
+	
+	@ManyToOne
+	@JoinColumn(name = "id_esp")
+	private Especialidad id_esp;
+	
     
-	@Column(name = "especialidad",nullable = true,length = 200)
-    private String especialidad;
+	/*@Column(name = "especialidad",nullable = true,length = 200)
+    private String especialidad;*/
 	
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private  Date fecha_registro ;
@@ -60,14 +65,14 @@ public class Users {
 	
 	@OneToMany(mappedBy = "id_paciente")
 	private List<Cita> citas;
-    
-    
+
 	public Users() {
+		super();
+		// TODO Auto-generated constructor stub
 	}
 
-
 	public Users(Integer id, TipoUser id_tipouser, String nombre, String apellido, String dni, String email,
-			String direccion, Integer telefono, String password, String especialidad, Date fecha_registro,
+			String direccion, Integer telefono, String password, Especialidad id_esp, Date fecha_registro,
 			List<Triaje> trijaes, List<Cita> citas) {
 		super();
 		this.id = id;
@@ -79,141 +84,118 @@ public class Users {
 		this.direccion = direccion;
 		this.telefono = telefono;
 		this.password = password;
-		this.especialidad = especialidad;
+		this.id_esp = id_esp;
 		this.fecha_registro = fecha_registro;
 		this.trijaes = trijaes;
 		this.citas = citas;
 	}
-
 
 	public Integer getId() {
 		return id;
 	}
 
-
 	public void setId(Integer id) {
 		this.id = id;
 	}
-
 
 	public TipoUser getId_tipouser() {
 		return id_tipouser;
 	}
 
-
 	public void setId_tipouser(TipoUser id_tipouser) {
 		this.id_tipouser = id_tipouser;
 	}
-
 
 	public String getNombre() {
 		return nombre;
 	}
 
-
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
 	}
-
 
 	public String getApellido() {
 		return apellido;
 	}
 
-
 	public void setApellido(String apellido) {
 		this.apellido = apellido;
 	}
-
 
 	public String getDni() {
 		return dni;
 	}
 
-
 	public void setDni(String dni) {
 		this.dni = dni;
 	}
-
 
 	public String getEmail() {
 		return email;
 	}
 
-
 	public void setEmail(String email) {
 		this.email = email;
 	}
-
 
 	public String getDireccion() {
 		return direccion;
 	}
 
-
 	public void setDireccion(String direccion) {
 		this.direccion = direccion;
 	}
-
 
 	public Integer getTelefono() {
 		return telefono;
 	}
 
-
 	public void setTelefono(Integer telefono) {
 		this.telefono = telefono;
 	}
-
 
 	public String getPassword() {
 		return password;
 	}
 
-
 	public void setPassword(String password) {
 		this.password = password;
 	}
 
-
-	public String getEspecialidad() {
-		return especialidad;
+	public Especialidad getId_esp() {
+		return id_esp;
 	}
 
-
-	public void setEspecialidad(String especialidad) {
-		this.especialidad = especialidad;
+	public void setId_esp(Especialidad id_esp) {
+		this.id_esp = id_esp;
 	}
-
 
 	public Date getFecha_registro() {
 		return fecha_registro;
 	}
 
-
 	public void setFecha_registro(Date fecha_registro) {
 		this.fecha_registro = fecha_registro;
 	}
-
 
 	public List<Triaje> getTrijaes() {
 		return trijaes;
 	}
 
-
 	public void setTrijaes(List<Triaje> trijaes) {
 		this.trijaes = trijaes;
 	}
-
 
 	public List<Cita> getCitas() {
 		return citas;
 	}
 
-
 	public void setCitas(List<Cita> citas) {
 		this.citas = citas;
 	}
+    
+    
+	
 
 	
 	

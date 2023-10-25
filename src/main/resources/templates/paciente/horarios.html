@@ -30,7 +30,7 @@
 
 			<div class="row mt-2 justify-content-center">
 				<div class="col">
-					<h2 class="text-center text-light" th:text="${doctor.especialidad}" style="font-size: 15px;"></h2>
+					<h2 class="text-center text-light" th:text="${doctor.id_esp.nom_esp}" style="font-size: 15px;"></h2>
 				</div>
 			</div>
 
@@ -155,7 +155,7 @@
 										<input type="hidden" class="form-control shadow-form" name="id_doctor"
 											th:value="${doctor.id}">
 										<input type="hidden" class="form-control shadow-form" name="especialidad"
-											th:value="${doctor.especialidad}">
+											th:value="${doctor.id_esp.nom_esp}">
 										<input type="hidden" class="form-control shadow-form" name="date_cita"
 											th:with="fechaCita=${horario.dia} + ' ' + ${horario.horario_entrada}"
 											th:value="${fechaCita}">
@@ -214,7 +214,7 @@
 				if (doctores !== 'null') {
 					for (var i = 0; i < doctores.length; i++) {
 						var doctor = doctores[i];
-						if (doctor.especialidad === selectedEspecialidad) {
+						if (doctor.id_esp.nom_esp === selectedEspecialidad) {
 							var option = document.createElement('option');
 							option.value = doctor.id;
 							option.text = doctor.nombre + ' ' + doctor.apellido;
