@@ -39,7 +39,10 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 
 	/* PAGE */
 	@Query("SELECT c FROM Cita c ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> findAll(Pageable pageable); //para asistentes
+	Page<Cita> findAll(Pageable pageable);
+	
+	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id_esp.id = :id_esp ORDER BY c.id DESC")
+	Page<Cita> findByIdEsp(Integer id_esp, Pageable pageable); //para pacientes
 	
 	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente ORDER BY c.id DESC")
 	Page<Cita> findByIdPaciente(Integer id_paciente, Pageable pageable); //para pacientes
@@ -89,18 +92,18 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 	Page<Cita> DoctorCitasDniUsuario(@Param("id_doctor") Integer id_doctor, @Param("dni") String dni, Pageable pageable);
 
 	// ---------Asistente---------
-	@Query("SELECT c FROM Cita c WHERE c.id_paciente.dni = :dni ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> AsistenteCitasDniPaciente(@Param("dni") String dni, Pageable pageable);
+	@Query("SELECT c FROM Cita c WHERE c.id_paciente.dni = :dni AND c.id_doctor.id_esp.id = :id_esp ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> AsistenteCitasDniPaciente(@Param("dni") String dni,Integer id_esp, Pageable pageable);
 
-	@Query("SELECT c FROM Cita c ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> AsistenteFilterCitasDesc(Pageable pageable);
+	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id_esp.id = :id_esp ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> AsistenteFilterCitasDesc(Integer id_esp,Pageable pageable);
 
-	@Query("SELECT c FROM Cita c ORDER BY c.fecha_de_cita ASC")
-	Page<Cita> AsistenteFilterCitasAsc(Pageable pageable);
+	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id_esp.id = :id_esp ORDER BY c.fecha_de_cita ASC")
+	Page<Cita> AsistenteFilterCitasAsc(Integer id_esp,Pageable pageable);
 
-	@Query("SELECT c FROM Cita c WHERE c.triaje = :triaje ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> AsistenteFilterCitasTriaje(@Param("triaje") Boolean triaje, Pageable pageable);
+	@Query("SELECT c FROM Cita c WHERE c.triaje = :triaje AND c.id_doctor.id_esp.id = :id_esp ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> AsistenteFilterCitasTriaje(@Param("triaje") Boolean triaje,Integer id_esp, Pageable pageable);
 
-	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor ORDER BY c.fecha_de_cita DESC")
-	Page<Cita> AsistenteFilterCitasIdDoctor(@Param("id_doctor") Integer id_doctor, Pageable pageable);
+	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor AND c.id_doctor.id_esp.id = :id_esp ORDER BY c.fecha_de_cita DESC")
+	Page<Cita> AsistenteFilterCitasIdDoctor(@Param("id_doctor") Integer id_doctor,Integer id_esp, Pageable pageable);
 }

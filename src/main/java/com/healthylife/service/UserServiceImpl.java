@@ -161,6 +161,11 @@ public class UserServiceImpl implements UserService{
 		return especialidades;
 	}
 
+	@Override
+	public List<Users> findDoctorsIdEsp(Integer id_esp) {
+		return userRepository.findDoctorsByEspecialidad(id_esp);
+	}
+
 
 	/*
 	@Override

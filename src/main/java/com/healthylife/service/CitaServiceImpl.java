@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import com.healthylife.model.Cita;
 import com.healthylife.model.Users;
 import com.healthylife.repository.CitaRepository;
+import com.healthylife.repository.EspecialidadRepository;
 import com.healthylife.repository.UserRepository;
 
 import jakarta.persistence.EntityManager;
@@ -146,24 +147,30 @@ public class CitaServiceImpl implements CitaService{
 	}
 
 	@Override
-	public Page<Cita> AsistentePageCitasByDni(String dni, Pageable page){
-		return citaRepository.AsistenteCitasDniPaciente(dni, page);
+	public Page<Cita> AsistentePageCitasByDni(String dni,Integer id_esp, Pageable page){
+		return citaRepository.AsistenteCitasDniPaciente(dni,id_esp, page);
 	}
 
 	@Override
-	public Page<Cita> AsistentePageCitasFilterTriaje(Boolean triaje, Pageable pageable){
-		return citaRepository.AsistenteFilterCitasTriaje(triaje, pageable);
+	public Page<Cita> AsistentePageCitasFilterTriaje(Boolean triaje,Integer id_esp, Pageable pageable){
+		return citaRepository.AsistenteFilterCitasTriaje(triaje,id_esp, pageable);
 	}
 	@Override
-	public Page<Cita> AsistentePageCitasFilterAsc(Pageable pageable){
-		return citaRepository.AsistenteFilterCitasAsc(pageable);
+	public Page<Cita> AsistentePageCitasFilterAsc(Integer id_esp, Pageable pageable){
+		return citaRepository.AsistenteFilterCitasAsc(id_esp,pageable);
 	}
 	@Override
-	public Page<Cita> AsistentePageCitasFilterDesc(Pageable pageable){
-		return citaRepository.AsistenteFilterCitasDesc(pageable);
+	public Page<Cita> AsistentePageCitasFilterDesc(Integer id_esp,Pageable pageable){
+		return citaRepository.AsistenteFilterCitasDesc(id_esp,pageable);
 	}
 	@Override
-	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id, Pageable pageable){
-		return citaRepository.AsistenteFilterCitasIdDoctor(id, pageable);
+	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id_doctor,Integer id_esp, Pageable pageable){
+		return citaRepository.AsistenteFilterCitasIdDoctor(id_doctor, id_esp,pageable);
+	}
+
+	// for index asistente
+	@Override
+	public Page<Cita> ListarByIdEsp(Integer id_esp, Pageable pageable) {
+		return citaRepository.findByIdEsp(id_esp, pageable);
 	}
 }

@@ -79,3 +79,15 @@ body {
 	font-size: 15px;
 	color: rgb(67, 67, 67);
 }
+
+@media (max-width: 1023px){
+	.sidebar{
+		position: absolute ;
+		top: 0;
+		left: -14rem ;
+		transition: 0.4s ;
+	}
+	.sidebar.visible{
+		left: 0rem ;
+	}
+}

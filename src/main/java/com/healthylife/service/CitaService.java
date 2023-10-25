@@ -23,6 +23,8 @@ public interface CitaService {
 	public List<Cita>searchCitaFech(Date searchDate);
 	
 	public Page<Cita> ListarAllCitas(Pageable pageable);
+	
+	public Page<Cita> ListarByIdEsp(Integer id_esp, Pageable pageable);
 	public Page<Cita> ListarByIdPaciente(Integer id, Pageable pageable);
 	public Page<Cita> ListarByIdDoctor(Integer id, Pageable pageable);
 	//public Page<Cita> PageListarByEspecialidad(Integer id_doctor, Integer id_paciente, Pageable pageable);
@@ -40,9 +42,9 @@ public interface CitaService {
 	public Page<Cita> DoctorPageCitasByDNI(Integer id_doctor, String dni, Pageable page);
 
 	/* -----------Filtro Asistente--------------*/
-	public Page<Cita> AsistentePageCitasByDni(String dni, Pageable page);
-	public Page<Cita> AsistentePageCitasFilterTriaje(Boolean triaje, Pageable pageable);
-	public Page<Cita> AsistentePageCitasFilterAsc(Pageable pageable);
-	public Page<Cita> AsistentePageCitasFilterDesc(Pageable pageable);
-	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id, Pageable pageable);
+	public Page<Cita> AsistentePageCitasByDni(String dni, Integer id_esp, Pageable page);
+	public Page<Cita> AsistentePageCitasFilterTriaje(Boolean triaje, Integer id_esp, Pageable pageable);
+	public Page<Cita> AsistentePageCitasFilterAsc(Integer id_esp,Pageable pageable);
+	public Page<Cita> AsistentePageCitasFilterDesc(Integer id_esp,Pageable pageable);
+	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id_doctor,Integer id_esp, Pageable pageable);
 }

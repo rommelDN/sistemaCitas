@@ -61,28 +61,30 @@ public class AsistenteControlador {
 		Pageable pageable = PageRequest.of(page, size); 
 		Page<Cita> citaPage;
 		if(dni != null && !dni.isEmpty()){
-			citaPage = citaService.AsistentePageCitasByDni(dni, pageable);
+			citaPage = citaService.AsistentePageCitasByDni(dni,user.getId_esp().getId(), pageable);
 		}else if(doctor != null && !doctor.isEmpty()){
-			citaPage = citaService.AsistentePageCitasFilterDoctor(Integer.parseInt(doctor), pageable);
+			citaPage = citaService.AsistentePageCitasFilterDoctor(Integer.parseInt(doctor),user.getId_esp().getId(), pageable);
 		}else if(triaje != null && !triaje.isEmpty()){
-			citaPage = citaService.AsistentePageCitasFilterTriaje(Boolean.parseBoolean(triaje), pageable);
+			citaPage = citaService.AsistentePageCitasFilterTriaje(Boolean.parseBoolean(triaje),user.getId_esp().getId(), pageable);
 		}else if(order != null && !order.isEmpty()){
 			if(order.equals("asc")){
-				citaPage = citaService.AsistentePageCitasFilterAsc(pageable);
+				citaPage = citaService.AsistentePageCitasFilterAsc(user.getId_esp().getId(),pageable);
 			}else if(order.equals("desc")){
-				citaPage = citaService.AsistentePageCitasFilterDesc(pageable);
+				citaPage = citaService.AsistentePageCitasFilterDesc(user.getId_esp().getId(),pageable);
 			}else{
 				return "redirect:/healthylife/asistente";
 			}
 		}else{
-			citaPage = citaService.ListarAllCitas(pageable);
+			citaPage = citaService.ListarByIdEsp(user.getId_esp().getId(),pageable);
 		}
 		model.addAttribute("citaPage", citaPage);
 		model.addAttribute("order", order);
 		model.addAttribute("triaje", triaje);
 		model.addAttribute("doctor", doctor);
 
-		List<Users> doctores = this.ListarDoctores();
+		//doctores in citas
+		List<Users> doctores = userService.findDoctorsIdEsp(user.getId_esp().getId());
+		
 		model.addAttribute("doctores", doctores);
 		model.addAttribute("dni", dni);
 		model.addAttribute("nombreUsuario", user.getNombre() + " " +  user.getApellido());

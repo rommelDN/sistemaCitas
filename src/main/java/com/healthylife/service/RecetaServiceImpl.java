@@ -47,6 +47,7 @@ public class RecetaServiceImpl implements RecetaService{
 		return recetaRepository.findByPacienteId(id_paciente);
 	}
 
+	// POR ARREGLAR 
 	@Override
 	public List<Receta> findByIdPacienteAndEspecialidad(Integer id_paciente, String especialidad) {
 		List<Users> usersWithEspecialidad = userRepository.findByEspecialidad(especialidad);

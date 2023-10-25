@@ -482,6 +482,8 @@ public class AdministradorController {
 			model.addAttribute("listaUsers", ListaUserEfr);
 		}
 
+		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
+		model.addAttribute("listaEsps",listaEsps);
 		String currentUrl = request.getRequestURI();
 		model.addAttribute("searchEfr", searchEfr);
 		model.addAttribute("ListaUserEfr", ListaUserEfr);
@@ -580,6 +582,7 @@ public class AdministradorController {
 			newUser.setFecha_registro(new Date());
 			newUser.setPassword(encryptedPassword);
 			newUser.setId_tipouser(tipoUser);
+			newUser.setId_esp(users.getId_esp());
 
 			// Validar el número de teléfono
 			if (String.valueOf(users.getTelefono()).length() < 9) {

@@ -32,6 +32,8 @@ public interface UserService {
 	
 	public List<String> listarEspecialidadPaciente(Integer id_paciente);
 	
+	public List<Users> findDoctorsIdEsp(Integer id_esp);
+	
 	/* Pagination */
 	public Page<Users> PageUserDoc(Pageable pageable);
 	public Page<Users> serchUsersDoc(String searchTerm, Pageable pageable);

@@ -33,6 +33,8 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	List<Users> findByEspecialidad(@Param("especialidad") String especialidad);
 	
 	
+	@Query("SELECT u FROM Users u WHERE u.id_esp.id = :id_esp AND u.id_tipouser.id = 1 ")
+	List<Users> findDoctorsByEspecialidad(@Param("id_esp") Integer id_esp);
 
 	/* Medicos */
 	@Query("SELECT u from Users u WHERE u.id_tipouser.id = 1")

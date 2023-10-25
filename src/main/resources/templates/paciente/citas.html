@@ -75,6 +75,7 @@
 		<div th:if="${citaPage}" th:each="cita : ${citaPage}">
 
 			<!-- Objeto de cita -->
+			
 			<div class="cita-content">
 
 				<div class="row m-0 justify-content-between">
@@ -97,7 +98,7 @@
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
 							<div class="col-auto">
-								<p class="tx-black tx-medium" th:text="${cita.id_doctor.especialidad}"></p>
+								<p class="tx-black tx-medium" th:text="${cita.id_doctor.id_esp.nom_esp}"></p>
 							</div>
 						</div>
 						<div class="row mb-2">
@@ -309,7 +310,7 @@
 	</div>
 	
 	
-    
+    <!--  
 	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
 	     <ul class="pagination justify-content-center">
 	        <li class="page-item" >
@@ -322,7 +323,7 @@
 				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estado},triaje=${triaje}, order=${order},page=${citaPage.totalPages - 1})}"> &raquo;</a>
 			</li>
 	     </ul>
-    </nav>
+    </nav>-->
 
 	
 

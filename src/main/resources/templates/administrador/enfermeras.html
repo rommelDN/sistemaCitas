@@ -87,11 +87,22 @@
 							</div>
 						</div>
 						<div class="row justify-content-center">
-							<div class="col-10 mb-4">
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Direccion:</p>
 								<input name="direccion" type="text" class="form-control input-class"
 									placeholder="Ingrese su direccion"
 									th:value="${session.users != null ? session.users.direccion : ''}">
+							</div>
+							<div class="col-10 col-md-5 col-xl-5 mb-4">
+								<p class="t-sub-form mb-2 text-light">Especialidad:</p>
+								<select name="id_esp" class="form-control shadow-form" id="especialidadSelect"
+									onclick="hiddenOption()"
+									onchange="hiddenOptionEspecialidad()"><!--name="especialidad" th:field="*{especialidad}"-->
+									<option disabled selected hidden>Especialidad</option>
+									<option th:each="listaEsps: ${listaEsps}" th:value="${listaEsps.id}"
+										th:text="${listaEsps.nom_esp}"></option>
+								</select>
+
 							</div>
 						</div>
 

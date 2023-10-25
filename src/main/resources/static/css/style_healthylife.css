@@ -84,7 +84,7 @@
 }
 .grid-3{
     display: grid;
-    grid-template-columns: repeat(1,300px);
+    grid-template-columns: repeat(3,300px);
     justify-content: center;
     column-gap: 4rem;
     row-gap: 1rem;
@@ -136,16 +136,14 @@
 .mt-8{
     margin-top: 3rem;
 }
-.cont-btn-cita{
-    margin-right: 4rem;
-}
+
 .menu{
     margin-right: 1.5rem;
 }
 .btn-cita{
     position: absolute;
 }
-@media (min-width: 768px){
+@media (max-width: 768px){
     .btn-cita{
         position: absolute;
         padding: 10px 8px;
@@ -178,7 +176,7 @@
     }
     .grid-3{
         display: grid;
-        grid-template-columns: repeat(3,340px);
+        grid-template-columns: repeat(1,340px);
         justify-content: center;
         column-gap: 4rem;
     }
@@ -337,4 +335,5 @@ i,.pointer{
     #btn-hamburger.text-white{
         color: #000 !important;
     }
+   
 }
