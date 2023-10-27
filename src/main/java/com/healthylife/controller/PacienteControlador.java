@@ -114,12 +114,30 @@ public class PacienteControlador {
 
 		Integer doctorId = (Integer) session.getAttribute("doctorId");
 		Date citaDateTime = (Date) session.getAttribute("citaDateTime");
-		LocalDate localDate = convertDateToLocalDate(citaDateTime);
+		LocalDate citalocalDate = convertDateToLocalDate(citaDateTime);
 		
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		String citaDateTimeString = sdf.format(citaDateTime);
 		//horarios para el dia y doctor seleccionado
-		List<Horarios> listaHorario = horarioService.ListarHorariosById(doctorId,localDate);
+		
+		LocalDate currentDate = LocalDate.now();
+		
+		List<Horarios> listaHorario = new ArrayList<Horarios>();
+		//horarios segun el doctor y fecha seleccionado
+		List<Horarios> horarios = horarioService.ListarHorariosByIdAndDay(doctorId,citalocalDate);
+		//si no encuentra horarios para el dia seleccionado
+		if(horarios.isEmpty()) {
+			List<Horarios> allHorarios = horarioService.ListarHorariosById(doctorId);
+			for(Horarios h : allHorarios) {
+				
+				if(!h.getDia().isBefore(currentDate)) {
+					listaHorario.add(h);
+				}
+			}
+			model.addAttribute("messageResult", "Horarios recomendados: ");
+		}else {
+			listaHorario.addAll(horarios);
+		}
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		Users doctor = userService.findByid(doctorId);

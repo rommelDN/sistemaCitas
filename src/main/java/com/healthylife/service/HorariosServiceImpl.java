@@ -41,8 +41,8 @@ public class HorariosServiceImpl implements HorariosService{
 
 
 	@Override
-	public List<Horarios> ListarHorariosById(Integer id_doctor, LocalDate dia) {
-		return horariosRepository.findAllByDoctorId(id_doctor, dia);
+	public List<Horarios> ListarHorariosByIdAndDay(Integer id_doctor, LocalDate dia) {
+		return horariosRepository.findAllByDoctorIdAndDay(id_doctor, dia);
 	}
 
 
@@ -73,6 +73,12 @@ public class HorariosServiceImpl implements HorariosService{
 	@Override
 	public Page<Horarios> PagesearchFecha(LocalDate searchDate, Pageable pageable) {
 		return horariosRepository.PagesearchHoraFeh(searchDate, pageable);
+	}
+
+
+	@Override
+	public List<Horarios> ListarHorariosById(Integer id_doctor) {
+		return horariosRepository.findAllByDoctorId(id_doctor);
 	}
 	
 

@@ -13,7 +13,8 @@ public interface HorariosService {
 	public Horarios saveHorariosWithCheck(Horarios horarios);
 	
 	public List<Horarios>ListarAllHorario();
-	public List<Horarios> ListarHorariosById(Integer id_doctor, LocalDate dia);
+	public List<Horarios> ListarHorariosByIdAndDay(Integer id_doctor, LocalDate dia);
+	public List<Horarios> ListarHorariosById(Integer id_doctor);
 	
 	public List<Horarios>serchHora(String searchTerm);
 	public List<Horarios>searchFecha(LocalDate searchDate);
