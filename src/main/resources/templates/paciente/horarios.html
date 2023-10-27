@@ -38,11 +38,11 @@
 
 		<div class="col-10 col-md-8 col-xl-8" style="overflow: auto; max-height: 71.4vh;">
 
-			<div class="alert alert-warning" role="alert" th:if="${listaHorario.isEmpty()}">
+			<div class="alert alert-warning" role="alert" th:if="${messageResult}">
 				<div class="row m-0 justify-content-between">
 					<div class="col-auto p-2 flex-grow-1 bd-highlight">
 						<strong><span th:text="${doctor.nombre} + ' ' + ${doctor.apellido}"></span> </strong> no tiene
-						horarios registrados en el sistema para el día seleccionado.
+						horarios registrados para el día seleccionado.
 					</div>
 					<div class="col-auto p-2 bd-highlight">
 						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"
@@ -54,13 +54,15 @@
 							</svg>
 						</button>
 					</div>
-				</div>
+				</div>		
 			</div>
+			
+			<h5 th:if="${messageResult}" th:text="${messageResult}" class="py-2"></h5>
 
 			<div th:if="${listaHorario}" th:each="horario : ${listaHorario}">
 
 				<!-- Objeto de cita -->
-				<div class="cita-content" style="width: 100%;">
+				<div class="cita-content">
 					<div class="row m-0 mb-2 justify-content-between">
 						<div class="col-auto align-item-start">
 							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
