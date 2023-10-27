@@ -75,7 +75,7 @@ public class StripeWebhookController {
                 break;
             default:
             	System.out.println("Unhandled event type: " + event.getType());
-        }
+			}
 		} catch (SignatureVerificationException e) {
 			e.printStackTrace();
 		}

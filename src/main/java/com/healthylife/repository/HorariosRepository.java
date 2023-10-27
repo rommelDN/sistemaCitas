@@ -14,8 +14,8 @@ import com.healthylife.model.Horarios;
 @Repository
 public interface HorariosRepository extends JpaRepository<Horarios, Integer> {
 	
-	@Query("SELECT h FROM Horarios h WHERE h.id_doctor.id = :id_doctor")
-	List<Horarios> findAllByDoctorId(@Param("id_doctor") Integer id_doctor);
+	@Query("SELECT h FROM Horarios h WHERE h.id_doctor.id = :id_doctor AND h.dia = :dia")
+	List<Horarios> findAllByDoctorId(@Param("id_doctor") Integer id_doctor, LocalDate dia);
 	
 	@Query("SELECT h FROM Horarios h " +
 		       "JOIN h.id_doctor doctor " +

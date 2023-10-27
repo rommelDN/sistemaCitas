@@ -41,8 +41,8 @@ public class HorariosServiceImpl implements HorariosService{
 
 
 	@Override
-	public List<Horarios> ListarHorariosById(Integer id_doctor) {
-		return horariosRepository.findAllByDoctorId(id_doctor);
+	public List<Horarios> ListarHorariosById(Integer id_doctor, LocalDate dia) {
+		return horariosRepository.findAllByDoctorId(id_doctor, dia);
 	}
 
 

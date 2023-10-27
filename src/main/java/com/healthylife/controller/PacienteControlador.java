@@ -65,7 +65,11 @@ public class PacienteControlador {
 	@Autowired
 	private EspecialidadService especialidadService;
 	
-	
+	public static LocalDate convertDateToLocalDate(Date date) {
+        Instant instant = date.toInstant();
+        ZoneId zoneId = ZoneId.systemDefault(); // O puedes especificar una zona horaria específica si es necesario
+        return instant.atZone(zoneId).toLocalDate();
+    }
 
 	@GetMapping("/paciente")
 	public String home(Model model, HttpServletRequest request, Authentication authentication,
@@ -83,14 +87,9 @@ public class PacienteControlador {
 		}
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		// List<DoctorApi> listaDoctores = doctorServicio.Listar();
-		//Set<String> yourSet = new HashSet<>();
+
 		List<Users> listaDoctores = userService.ListarUserDoc();
 		List<Horarios> listaHorarios = horarioService.ListarAllHorario();
-
-		/*for (Users doctor : listaDoctores) {
-			yourSet.add(doctor.getId_esp().getNom_esp());
-		}*/
 		List<Especialidad>yourSet=especialidadService.ListarAllEsp();
 
 		model.addAttribute("title", "Paciente");
@@ -115,29 +114,23 @@ public class PacienteControlador {
 
 		Integer doctorId = (Integer) session.getAttribute("doctorId");
 		Date citaDateTime = (Date) session.getAttribute("citaDateTime");
+		LocalDate localDate = convertDateToLocalDate(citaDateTime);
+		
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 		String citaDateTimeString = sdf.format(citaDateTime);
-
-		List<Horarios> listaHorario = horarioService.ListarHorariosById(doctorId);
+		//horarios para el dia y doctor seleccionado
+		List<Horarios> listaHorario = horarioService.ListarHorariosById(doctorId,localDate);
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		Users doctor = userService.findByid(doctorId);
 
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		Integer idPac = user.getId();
-
-		String currentUrl = request.getRequestURI();
-
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Horarios");
-		model.addAttribute("currentUrl", currentUrl);
-
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("doctor", doctor);
 		model.addAttribute("listaHorario", listaHorario);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("idPaciente", idPac);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
+		model.addAttribute("idPaciente", user.getId());
 		model.addAttribute("citaDateTimeString", citaDateTimeString);
 
 		model.addAttribute("sidebar", "paciente/sidebar.html");
@@ -168,7 +161,6 @@ public class PacienteControlador {
 		session.setAttribute("doctorId", doctorId);
 		session.setAttribute("citaDateTime", citaDateTime);
 		return "redirect:/healthylife/paciente/horario";
-
 	}
 	
 
@@ -182,33 +174,14 @@ public class PacienteControlador {
 		Users paciente = cita.getId_paciente();
 		Users doctor = cita.getId_doctor();
 		if(idUser == paciente.getId()) {
-			/*Cita newCita = new Cita();
-			newCita.setId_paciente(id_paciente);
-			newCita.setId_doctor(id_doctor);
-			newCita.setEstado(false);
-			newCita.setFecha_cita_creada(new Date());
-			newCita.setPago_est("Sin_Pagar");
-
 			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-			// String fechaCreacionString = dateFormat.format(fechaCreacion);
-			try {
-				newCita.setFecha_de_cita(dateFormat.parse(dateCita));
-			} catch (ParseException e) {
-				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
-			}
-			newCita.setTriaje(false);
-			citaService.create(newCita);*/
-			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-			// String fechaCreacionString = dateFormat.format(fechaCreacion);
 			try {
 				model.addAttribute("date_cita",dateFormat.parse(dateCita));
 			} catch (ParseException e) {
 				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
 			}
-			
 			model.addAttribute("id_paciente",paciente.getId().toString()); //obtenemos el id del objeto paciente
 			model.addAttribute("id_doctor",doctor.getId().toString()); //obtenemos el id del objeto doctor
-			
 			model.addAttribute("email",authentication.getName());
 			model.addAttribute("amount",12);
 			model.addAttribute("productName","CitaReservada");
@@ -218,13 +191,6 @@ public class PacienteControlador {
 			return null;
 		}
 	}
-	
-	/*@GetMapping("/")
-    public String prevfrom(Model model, Authentication authentication){
-		
-        model.addAttribute("request", new StripePaymentRequest());
-        return "paciente/prevfrom";
-    }*/
 	
 	@PostMapping("/")
     public String showCard(@ModelAttribute @Valid StripePaymentRequest request,

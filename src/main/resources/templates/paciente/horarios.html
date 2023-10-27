@@ -18,7 +18,7 @@
 			<div class="row mt-3 justify-content-center">
 				<div class="col">
 					<h2 class="text-center" th:text="${doctor.nombre} + ' ' + ${doctor.apellido}"
-						style="font-size: 26px; font-weight: bolder; color: black;"></h2>
+						style="font-size: 26px; font-weight: bolder; color: #fff;"></h2>
 				</div>
 			</div>
 
@@ -42,7 +42,7 @@
 				<div class="row m-0 justify-content-between">
 					<div class="col-auto p-2 flex-grow-1 bd-highlight">
 						<strong><span th:text="${doctor.nombre} + ' ' + ${doctor.apellido}"></span> </strong> no tiene
-						horarios registrados en el sistema.
+						horarios registrados en el sistema para el día seleccionado.
 					</div>
 					<div class="col-auto p-2 bd-highlight">
 						<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"
