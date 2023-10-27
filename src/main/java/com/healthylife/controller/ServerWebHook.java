@@ -40,7 +40,7 @@ public class ServerWebHook {
                     System.out.println("Tipo de evento no manejado: " + event.getType());
             }
 
-            return ResponseEntity.status(HttpStatus.OK).body("Evento de Stripe manejado exitosamente.");
+            return ResponseEntity.status(HttpStatus.OK).body("Evento de Stripe manejado exitosamente. 200 OK");
         } catch (JsonSyntaxException | SignatureVerificationException e) {
             // Maneja errores de JSON o firma inválida
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error en el manejo del evento de Stripe.");
