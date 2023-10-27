@@ -15,12 +15,12 @@
         
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
 
+	
 </head>
 <body>
 
     <div class="cont-small"></div>
     <div class="cont-big"></div>
-
 
 
     <!-- Nav Bootstrap -->
@@ -46,10 +46,10 @@
                         <a href="" class="fw-bold text-black-50 nav-link">Citas</a>
                     </li>
                     <li class="nav-item d-flex align-items-center justify-content-center">
-                        <a href="" class="fw-bold text-black-50 nav-link">Méritos</a>
+                        <a href="#meritos" class="fw-bold text-black-50 nav-link">Méritos</a>
                     </li>
                     <li class="nav-item d-flex align-items-center justify-content-center">
-                        <a href="" class="fw-bold text-black-50 nav-link">Contactanos</a>
+                        <a href="#footer" class="fw-bold text-black-50 nav-link">Contactanos</a>
                     </li>
                     
                     <li class="nav-item">
@@ -59,11 +59,8 @@
 		                </a>
                     </li>
                 </ul>
-
-                
             </div>
         </div>
-
     </nav>
 
     <header class="container z-index ">
@@ -78,11 +75,11 @@
                 </div>
             </section>
             <section class="col-12 col-md-6 col-xl-6">
-                <img th:src="@{/img/none.png}" alt="" class="img-doc">
+                <img th:src="@{/img/none.png}" class="w-100">
             </section>
         </div>
-        <div class="grid-3 position-relative margin-negative">
-            <section class="bg-white cont-wv-sec cards sombra">
+        <div class="grid-autofit-300 position-relative margin-negative">
+            <section class="bg-white cards w-100 sombra">
                 <div class="cont head">
                     <img th:src="@{/img/003-cardiogram.png}" alt="">
                 </div>
@@ -90,7 +87,7 @@
                 <div class="bar-ms mt-3"></div>
                 <p class="m-0 mt-3">The gradual accumulation of information about atomic and small-scale behaviur...</p>
             </section>
-            <section class="bg-white cont-wv-sec cards sombra">
+            <section class="bg-white cards sombra">
                 <div class="cont tab">
                     <img th:src="@{/img/005-medical-history.png}" alt="">
                 </div>
@@ -98,7 +95,7 @@
                 <div class="bar-ms mt-3"></div>
                 <p class="m-0 mt-3">The gradual accumulation of information about atomic and small-scale behaviur...</p>
             </section>
-            <section class="bg-white cont-wv-sec cards sombra">
+            <section class="bg-white cards sombra">
                 <div class="cont sniker">
                     <img th:src="@{/img/icon cool-icon-n11.png}" alt="">
                 </div>
@@ -109,11 +106,11 @@
         </div>
     </header>
 
-    <section class="container mh-100 flex ">
-        <div>
-            <img th:src="@{/img/thumb-concept.png}" alt="" class="img-asis">
+    <div class="m-auto w-75 flex-column mh-100 row justify-content-center">
+        <div class="col-12 col-xl-4 m-auto">
+            <img th:src="@{/img/thumb-concept.png}" alt="" class="w-100">
         </div>
-        <div>
+        <div class="col-12 col-xl-4 m-auto">
             <div class="bar-big"></div>
             <h2 class="mt-4">Our Activity</h2>
             <div class="w-75">
@@ -127,7 +124,7 @@
             </div>
 
         </div>
-    </section>
+    </div>
 
     <div class="color-back d-flex align-items-center mt-2">
         <section class="container">
@@ -137,9 +134,9 @@
                 <p class="text-white">Problems tying to resolve the conflict between the two major realms of Classical
                     pypsics. Newronian mechanics</p>
             </div>
-            <div class="grid-3 mt-8">
+            <div class="grid-autofit-300 mt-8">
                 <section class="back-c-wh">
-                    <div class="img-petri width-fondo ">
+                    <div class="img-petri width-fondo w-100">
                         <a href="" class="btn btn-danger mt-1 ms-2">Sale</a>
                         <div class="d-flex w-auto hig-100  justify-content-center align-items-end">
                             <div class="icons me-3"><i class="bi bi-heart "></i></div>
@@ -157,7 +154,7 @@
                     <h3 class="ps-2">Graphic Design</h3>
                 </section>
                 <section class="back-c-wh">
-                    <div class="img-ambulancia width-fondo ">
+                    <div class="img-ambulancia width-fondo w-100">
                         <a href="" class="btn btn-danger mt-1 ms-2">Sale</a>
                         <div class="d-flex w-auto hig-100  justify-content-center align-items-end">
                             <div class="icons me-3"><i class="bi bi-heart "></i></div>
@@ -176,7 +173,7 @@
                     <h3 class="ps-2">Graphic Design</h3>
                 </section>
                 <section class="back-c-wh">
-                    <div class="img-ciencia width-fondo ">
+                    <div class="img-ciencia width-fondo w-100">
                         <a href="" class="btn btn-danger mt-1 ms-2">Sale</a>
                         <div class="d-flex w-auto hig-100  justify-content-center align-items-end">
                             <div class="icons me-3"><i class="bi bi-heart "></i></div>
@@ -473,134 +470,134 @@
         </div>
     </main>
 
-    <section>
-        <div class="container w-75">
-            <h6 class="fw-bold" style="color: #8EC2F2;">Practice Advice</h6>
-            <h1 class="fw-bold my-3">Each client is important</h1>
-            <p style="color: #737373; line-height: 1.5;">Problems trying to resolve the conflict between <br> the two
-                major realms of Clasical physics: Newtonian mechanics</p>
-        </div>
-    </section>
+    <section class="py-5" id="meritos">
+		<div class="container w-75">
+	         <h6 class="fw-bold" style="color: #8EC2F2;">Practice Advice</h6>
+	         <h1 class="fw-bold my-3">Each client is important</h1>
+	         <p style="color: #737373; line-height: 1.5;">Problems trying to resolve the conflict between <br> the two
+	                major realms of Clasical physics: Newtonian mechanics</p>
+	    </div>
 
 
-    <section class="container w-75" style="margin-top: 150px;margin-bottom: 150px;">
-        <div class="row justify-content-center">
-            <section class="col-sm-12 col-xl-3">
-                <div class="col text-center my-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
-                        </path>
-                    </svg>
-                </div>
-
-                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
-                    days <br> you need to work to <br> reach your financial</p>
-            </section>
-
-            <section class="col-sm-12 col-xl-3 mx-5">
-                <div class="col  text-center my-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
-                        </path>
-                    </svg>
-                </div>
-
-                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
-                    days <br> you need to work to <br> reach your financial</p>
-            </section>
-
-            <section class="col-sm-12 col-xl-3 ">
-                <div class="col  text-center my-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
-                        </path>
-                    </svg>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                        style="fill: rgba(244, 228, 9, 1);">
-                        <path
-                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
-                        </path>
-                    </svg>
-                </div>
-
-                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
-                    days <br> you need to work to <br> reach your financial</p>
-            </section>
-        </div>
-    </section>
-    <footer class="pt-5 pb-4">
+	    <div class="container w-75 py-5">
+	        <div class="row justify-content-center">
+	            <section class="col-sm-12 col-xl-3">
+	                <div class="col text-center my-2">
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
+	                        </path>
+	                    </svg>
+	                </div>
+	
+	                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
+	                    days <br> you need to work to <br> reach your financial</p>
+	            </section>
+	
+	            <section class="col-sm-12 col-xl-3 mx-5">
+	                <div class="col  text-center my-2">
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
+	                        </path>
+	                    </svg>
+	                </div>
+	
+	                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
+	                    days <br> you need to work to <br> reach your financial</p>
+	            </section>
+	
+	            <section class="col-sm-12 col-xl-3 ">
+	                <div class="col  text-center my-2">
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="M21.947 9.179a1.001 1.001 0 0 0-.868-.676l-5.701-.453-2.467-5.461a.998.998 0 0 0-1.822-.001L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.213 4.107-1.49 6.452a1 1 0 0 0 1.53 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082c.297-.268.406-.686.278-1.065z">
+	                        </path>
+	                    </svg>
+	                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+	                        style="fill: rgba(244, 228, 9, 1);">
+	                        <path
+	                            d="m6.516 14.323-1.49 6.452a.998.998 0 0 0 1.529 1.057L12 18.202l5.445 3.63a1.001 1.001 0 0 0 1.517-1.106l-1.829-6.4 4.536-4.082a1 1 0 0 0-.59-1.74l-5.701-.454-2.467-5.461a.998.998 0 0 0-1.822 0L8.622 8.05l-5.701.453a1 1 0 0 0-.619 1.713l4.214 4.107zm2.853-4.326a.998.998 0 0 0 .832-.586L12 5.43l1.799 3.981a.998.998 0 0 0 .832.586l3.972.315-3.271 2.944c-.284.256-.397.65-.293 1.018l1.253 4.385-3.736-2.491a.995.995 0 0 0-1.109 0l-3.904 2.603 1.05-4.546a1 1 0 0 0-.276-.94l-3.038-2.962 4.09-.326z">
+	                        </path>
+	                    </svg>
+	                </div>
+	
+	                <p class="text-center" style="line-height: 1.5;color: #737373">Slate helps you see <br> how many more
+	                    days <br> you need to work to <br> reach your financial</p>
+	            </section>
+	        </div>
+	    </div>
+	</section>
+    <footer class="pt-5 pb-4" id="footer">
 
         <div class="text-center mb-5">
             <h6 class="fw-bold" style="color: #8EC2F2;">Newsletter</h6>
