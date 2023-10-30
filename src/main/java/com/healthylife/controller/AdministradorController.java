@@ -5,6 +5,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,35 +55,23 @@ public class AdministradorController {
 	
 	@Autowired
 	private EspecialidadService especialidadService;
+	
+	public static int contar(List<Users> listaUser) {
+		return listaUser.size();
+	}
 
 	@GetMapping("/administrador")
 	public String home(Model model, HttpServletRequest request, Authentication authentication) {
-
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
-		String currentUrl = request.getRequestURI();
-
-		List<Users> listaDoc = userService.ListarUserDoc();
-		List<Users> listaEfer = userService.ListarUserEfr();
-		int cantEfr = contar(listaEfer);
-		int cantDoc = contar(listaDoc);
-		model.addAttribute("cantEfr", cantEfr);
-		model.addAttribute("cantDoc", cantDoc);
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("cantEfr", contar(userService.ListarUserEfr()));
+		model.addAttribute("cantDoc", contar(userService.ListarUserDoc()));
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Inicio");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("sidebar", "administrador/sidebar.html");
 		model.addAttribute("content", "administrador/index.html");
 		return "layout";
-
-	}
-
-	public static int contar(List<Users> listaUser) {
-		return listaUser.size();
 	}
 
 	@GetMapping("/administrador/horario")
@@ -94,43 +83,33 @@ public class AdministradorController {
 		) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		String currentUrl = request.getRequestURI();
-		
-		Pageable pageable = PageRequest.of(page, size);
+
 		Page<Horarios> listaHoraUsers;
-		
 		if(searchHorario != null) {
-			listaHoraUsers = horarioService.PageserchHora(searchHorario, pageable);
-			model.addAttribute("listaHoraUsers", listaHoraUsers);
+			listaHoraUsers = horarioService.PageserchHora(searchHorario, PageRequest.of(page, size));
 		}else if (searchDocHFh != null){
-			listaHoraUsers = horarioService.PagesearchFecha(searchDocHFh, pageable);
-			model.addAttribute("listaHoraUsers", listaHoraUsers);
+			listaHoraUsers = horarioService.PagesearchFecha(searchDocHFh, PageRequest.of(page, size));
 		}else {
-			listaHoraUsers = horarioService.PageAllHorarios(pageable);
-			model.addAttribute("listaHoraUsers", listaHoraUsers);
+			listaHoraUsers = horarioService.PageAllHorarios(PageRequest.of(page, size));
 		}
 		
-		// For create : horario
+		model.addAttribute("listaHoraUsers", listaHoraUsers);
+		model.addAttribute("searchHorario", searchHorario);
+		model.addAttribute("searchDocHFh", searchDocHFh);
+		
 		List<Users> doctores = userService.ListarUserDoc();
-
 		Set<String> yourSet = new HashSet<>();
 		List<Users> lista = userService.ListarUserDoc();
 		for (Users doctor : lista) {
 			yourSet.add(doctor.getId_esp().getNom_esp());
 		}
 		
-		model.addAttribute("searchHorario", searchHorario); //parametro para buscar
-		model.addAttribute("searchDocHFh", searchDocHFh);
-		
 		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("doctores", doctores);
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Horarios");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("sidebar", "administrador/sidebar.html");
 		model.addAttribute("content", "administrador/horarios.html");
 		return "layout";
@@ -139,77 +118,58 @@ public class AdministradorController {
 	@PostMapping("/administrador/crear-horario")
 	public String savehorario(Model model, @Validated @ModelAttribute("hora") Horarios hora, HttpServletRequest request,
 			Authentication authentication) {
-
-		Users id_dotor = hora.getId_doctor();
-		String horario_entrada = hora.getHorario_entrada();
-		String horario_salida = hora.getHorario_salida();
-		String turno = hora.getTurno();
-		LocalDate dia = hora.getDia();
-
 		Horarios newHorario = new Horarios();
-		newHorario.setHorario_entrada(horario_entrada);
-		newHorario.setHorario_salida(horario_salida);
-		newHorario.setTurno(turno);
-		newHorario.setDia(dia);
-		newHorario.setId_doctor(id_dotor);
-
+		newHorario.setHorario_entrada(hora.getHorario_entrada());
+		newHorario.setHorario_salida(hora.getHorario_salida());
+		newHorario.setTurno(hora.getTurno());
+		newHorario.setDia(hora.getDia());
+		newHorario.setId_doctor(hora.getId_doctor());
 		horarioService.saveHorariosWithCheck(newHorario);
-
 		return "redirect:/healthylife/administrador/horario";
-
 	}
 
 	@GetMapping("/administrador/especialidad")
 	public String especialidad(Model model, HttpServletRequest request, Authentication authentication,
-			@RequestParam(value = "searchEsp", required = false) String searchEsp/*,
+			@RequestParam(value = "searchEsp", required = false) String searchEsp,
+			@RequestParam(required = false) String error,
+			@RequestParam(required = false) String save,
 			@RequestParam(name = "page", defaultValue = "0") int page,
-	        @RequestParam(name = "size", defaultValue = "10") int size*/) {
-
+	        @RequestParam(name = "size", defaultValue = "10") int size) {
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-
-		//Pageable pageable = PageRequest.of(page, size);
-		//Page<Especialidad> listaEsps;
-		
-		/*if(searchEsp == null) {
-			
-			listaEsps = especialidadService.PageEspecialidad(pageable);
-			model.addAttribute("listaEsps", listaEsps);
+		if (error != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "La especialidad ya existe.");
+		}else if(save != null){
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Especialidad creada exitosamente.");
+		}
+		Page<Especialidad> listaEsps;
+		if(searchEsp == null) {
+			listaEsps = especialidadService.PageEspecialidad(PageRequest.of(page, size));
 		}else {
-			listaEsps = especialidadService.serchEspecialidad(searchEsp, pageable);
-			model.addAttribute("listaEsps", listaEsps);
-		}*/
-		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
+			listaEsps = especialidadService.serchEspecialidad(searchEsp, PageRequest.of(page, size));
+		}
 		model.addAttribute("listaEsps", listaEsps);
 		model.addAttribute("searchEsp", searchEsp);
-		
-		String currentUrl = request.getRequestURI();
-		
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Especialidad");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("sidebar", "administrador/sidebar.html");
 		model.addAttribute("content", "administrador/especialidad.html");
 		return "layout";
 	}
 	
 	@PostMapping("/administrador/crear-esp")
-	public String regisEsp(@Validated @ModelAttribute("esps") Especialidad esps,Model model) {
-
-			String esp = esps.getNom_esp();
-			
-			Especialidad newEsp = new Especialidad();
-			newEsp.setNom_esp(esp);
-
-			especialidadService.create(newEsp);
-
-			return "redirect:/healthylife/administrador/especialidad";
-
+	public String regisEsp(@Validated @ModelAttribute("esps") Especialidad esps, Model model) {
+		Optional<Especialidad> especialidad = especialidadService.VerifyNombEsp(esps.getNom_esp());
+		if(especialidad.isPresent()) {
+			return "redirect:/healthylife/administrador/especialidad?error";
+		}else {
+			especialidadService.create(esps);
+			return "redirect:/healthylife/administrador/especialidad?save";
+		}	
 	}
-
 	
 	
 	@GetMapping("/administrador/doctores")
@@ -219,9 +179,7 @@ public class AdministradorController {
 	        @RequestParam(name = "size", defaultValue = "10") int size) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
+		String nombreUsuario = user.getNombre() + " " + user.getApellido();
 
 		Pageable pageable = PageRequest.of(page, size);
 		Page<Users> listaUsers;
@@ -234,8 +192,8 @@ public class AdministradorController {
 			listaUsers = userService.serchUsersDoc(searchDoc, pageable);
 			model.addAttribute("listaUsers", listaUsers);
 		}
-		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
-		model.addAttribute("listaEsps",listaEsps);
+
+		model.addAttribute("listaEsps",especialidadService.ListarAllEsp());
 		model.addAttribute("searchDoc", searchDoc);
 		
 		String currentUrl = request.getRequestURI();
@@ -257,9 +215,7 @@ public class AdministradorController {
 			) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
+		String nombreUsuario = user.getNombre() + " " + user.getApellido();
 
 		Pageable pageable = PageRequest.of(page, size);
 		Page<Users> listaUsers;
@@ -289,7 +245,7 @@ public class AdministradorController {
 	public String listCita(Model model, HttpServletRequest request, Authentication authentication,
 			@RequestParam(value = "searchCita", required = false) String searchCita,
 			@RequestParam(name = "page", defaultValue = "0") int page,
-	        @RequestParam(name = "size", defaultValue = "7") int size) {
+	        @RequestParam(name = "size", defaultValue = "10") int size) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		String apellidoUser = user.getApellido();

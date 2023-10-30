@@ -58,6 +58,7 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	           "u.nombre LIKE %:searchTerm% OR " +
 	           "u.apellido LIKE %:searchTerm% OR " +
 	           "u.telefono LIKE %:searchTerm% OR " +
+	           "u.id_esp.nom_esp LIKE %:searchTerm% OR " +
 	           "u.email LIKE %:searchTerm%) AND "+
 	           "u.id_tipouser.id = 2")
 	Page<Users>searchUsersEfr(@Param("searchTerm")String searchTerm, Pageable pageable);

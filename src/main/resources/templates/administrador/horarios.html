@@ -160,23 +160,58 @@
 				</tbody>
 			</table>
 		</div>
-
-
+	</div>
+	
+	<div th:if="${searchHorario == null and searchDocHFh == null }">
+		<nav aria-label="Page navigation example" th:if="${listaHoraUsers.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(page=0)}">&laquo; Inicio</a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaHoraUsers.totalPages - 1)}" th:classappend="${pageNumber == listaHoraUsers.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				</li>
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(page=${listaHoraUsers.totalPages - 1})}">Fin &raquo;</a>
+				</li>
+			</ul>
+	   </nav>
+	</div>
+	
+	
+	<div th:if="${searchHorario}">
+		<nav aria-label="Page navigation example" th:if="${listaHoraUsers.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=0)}">&laquo; Inicio</a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaHoraUsers.totalPages - 1)}" th:classappend="${pageNumber == listaHoraUsers.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				</li>
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=${listaHoraUsers.totalPages - 1})}">Fin &raquo;</a>
+				</li>
+			</ul>
+	   </nav>
+	</div>
+	
+	<div th:if="${searchDocHFh}">
+		<nav aria-label="Page navigation example" th:if="${listaHoraUsers.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(searchDocHFh=${searchDocHFh}, page=0)}">&laquo; Inicio</a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaHoraUsers.totalPages - 1)}" th:classappend="${pageNumber == listaHoraUsers.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(searchDocHFh=${searchDocHFh},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				</li>
+				<li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/administrador/horario(searchDocHFh=${searchDocHFh}, page=${listaHoraUsers.totalPages - 1})}">Fin &raquo;</a>
+				</li>
+			</ul>
+	   </nav>
 	</div>
 
-	<nav aria-label="Page navigation example" th:if="${listaHoraUsers.totalPages > 1}" class="py-4">
-		<ul class="pagination justify-content-center">
-			<li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=0)}">&laquo; Inicio</a>
-			</li>
-			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaHoraUsers.totalPages - 1)}" th:classappend="${pageNumber == listaHoraUsers.number ? 'active' : ''}">
-				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
-			</li>
-			<li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/administrador/horario(searchHorario=${searchHorario}, page=${listaHoraUsers.totalPages - 1})}">Fin &raquo;</a>
-			</li>
-		</ul>
-   </nav>
+	
 
 	<!-- Alerta -->
 	<div th:if="${searchError}" class="notification show-notification alert alert-warning">

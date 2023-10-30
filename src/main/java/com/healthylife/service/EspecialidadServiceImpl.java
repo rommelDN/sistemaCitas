@@ -34,7 +34,13 @@ public class EspecialidadServiceImpl implements EspecialidadService{
 		return espOptional.orElse(null);
 	}
 
-	/*@Override
+	@Override
+	public Optional<Especialidad> VerifyNombEsp(String esp) {
+		Optional<Especialidad> especialidad = especialidadRepository.findByNomEsp(esp);
+		return especialidad;	
+	}
+
+	@Override
 	public Page<Especialidad> PageEspecialidad(Pageable pageable) {
 		return especialidadRepository.PagefindAll(pageable);
 	}
@@ -43,7 +49,7 @@ public class EspecialidadServiceImpl implements EspecialidadService{
 	public Page<Especialidad> serchEspecialidad(String searchTerm, Pageable pageable) {
 		return especialidadRepository.searchEspecialidad(searchTerm,pageable);
 	}
-	*/
+	
 	
 
 }

@@ -36,7 +36,7 @@
 						<td th:text="${cita.id_paciente.apellido}"></td>
 						<td th:text="${cita.id_doctor.nombre}"></td>
 						<td th:text="${cita.id_doctor.apellido}"></td>
-						<td th:text="${cita.id_doctor.especialidad}"></td>
+						<td th:text="${cita.id_doctor.id_esp.nom_esp}"></td>
 						<td th:text="${#dates.format(cita.fecha_de_cita, 'h:mm a - dd/MM/yyyy')}"></td>
 						<td th:text="${#dates.format(cita.fecha_cita_creada, 'h:mm a - dd/MM/yyyy')}"></td>
 						<td>

@@ -89,26 +89,23 @@
 			</table>
 		</div>
 
-		<!--<nav aria-label="Page navigation example" th:if="${listaUsers.totalPages > 1}" class="py-4">
+	</div>
+	<nav aria-label="Page navigation example" th:if="${listaEsps.totalPages > 1}" class="py-4">
 			<ul class="pagination justify-content-center">
 				<li class="page-item" >
-					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchTerm=${searchDoc}, page=0)}">&laquo; Inicio</a>
+					<a class="page-link" th:href="@{/healthylife/administrador/especialidad(searchEsp=${searchEsp}, page=0)}">&laquo; Inicio</a>
 				</li>
-				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaUsers.totalPages - 1)}" th:classappend="${pageNumber == listaUsers.number ? 'active' : ''}">
-					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, listaEsps.totalPages - 1)}" th:classappend="${pageNumber == listaEsps.number ? 'active' : ''}">
+					<a class="page-link" th:href="@{/healthylife/administrador/especialidad(searchEsp=${searchEsp},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
 				</li>
 				<li class="page-item" >
-					<a class="page-link" th:href="@{/healthylife/administrador/doctores(searchDoc=${searchDoc}, page=${listaUsers.totalPages - 1})}">Fin &raquo;</a>
+					<a class="page-link" th:href="@{/healthylife/administrador/especialidad(searchEsp=${searchEsp}, page=${listaEsps.totalPages - 1})}">Fin &raquo;</a>
 				</li>
 			</ul>
-	   </nav>-->
-	</div>
+	   </nav>
 
 	<!-- Alerta -->
-	<div  th:if="${searchError}" class="notification show-notification alert alert-warning">
-		<span th:text="${searchError}"></span>
-		<span class="close-icon" onclick="closeNotification()">X</span>
-	</div>
+	
 	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
 		<span th:text="${notificationMessage}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
