@@ -106,6 +106,10 @@
 
 	<!-- Alerta -->
 	
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
 	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
 		<span th:text="${notificationMessage}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>

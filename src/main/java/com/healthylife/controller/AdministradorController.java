@@ -2,6 +2,7 @@ package com.healthylife.controller;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
@@ -116,16 +117,70 @@ public class AdministradorController {
 	}
 
 	@PostMapping("/administrador/crear-horario")
-	public String savehorario(Model model, @Validated @ModelAttribute("hora") Horarios hora, HttpServletRequest request,
-			Authentication authentication) {
-		Horarios newHorario = new Horarios();
-		newHorario.setHorario_entrada(hora.getHorario_entrada());
-		newHorario.setHorario_salida(hora.getHorario_salida());
-		newHorario.setTurno(hora.getTurno());
-		newHorario.setDia(hora.getDia());
-		newHorario.setId_doctor(hora.getId_doctor());
-		horarioService.saveHorariosWithCheck(newHorario);
-		return "redirect:/healthylife/administrador/horario";
+	public String saveHorarios(@Validated @ModelAttribute("hora") Horarios hora,
+			HttpServletRequest request, Authentication authentication,
+			@RequestParam(value = "fechasHorario", required = false) List<LocalDate> fechasHorario, Model model,
+			BindingResult result, HttpSession session) {
+
+		try {
+			// Validar campos vacios
+			if (result.hasErrors() || isAnyFieldEmptyH(hora)) {
+				String firstEmptyField = getFirstEmptyFieldH(hora);
+				session.setAttribute("horaapi", hora);
+				session.setAttribute("fechasHorario", fechasHorario);
+				return "redirect:/healthylife/administrador/horario?error_field=" + firstEmptyField;
+			}
+			// Validar la lista de fechas
+			if (fechasHorario == null || fechasHorario.isEmpty()) {
+				session.setAttribute("fechasHorario", fechasHorario);
+				return "redirect:/healthylife/administrador/horario?error_fechas" + fechasHorario;
+
+			}
+
+			if (!hora.getHorario_entrada().matches("^([01]?[0-9]|2[0-3]):[0-5][0-9]$")
+					|| !hora.getHorario_salida().matches("^([01]?[0-9]|2[0-3]):[0-5][0-9]$")) {
+				return "redirect:/healthylife/administrador/horario?error_formato";
+			}
+
+			Users id_dotor = hora.getId_doctor();
+			String horario_entrada = hora.getHorario_entrada();
+			String horario_salida = hora.getHorario_salida();
+			String turno = hora.getTurno();
+
+			Integer idDoctor = id_dotor.getId();
+			List<LocalDate> fechasValidas = new ArrayList<>();
+			for (LocalDate fecha : fechasHorario) {
+				if (fecha.isAfter(LocalDate.now())) {
+					fechasValidas.add(fecha);
+				} else {
+					return "redirect:/healthylife/administrador/horario?error_fechasExiste";
+				}
+			}
+
+			for (LocalDate fecha : fechasValidas) {
+				if (!horarioService.existeHorarioParaFechaYDoctor(fecha, idDoctor)) {
+					Horarios newHorario = new Horarios();
+					newHorario.setHorario_entrada(horario_entrada);
+					newHorario.setHorario_salida(horario_salida);
+					newHorario.setTurno(turno);
+					newHorario.setDia(fecha);
+					newHorario.setId_doctor(id_dotor);
+
+					// Guarda el horario en la base de datos utilizando horarioService
+					horarioService.saveHorariosWithCheck(newHorario);
+				} else {
+					return "redirect:/healthylife/administrador/horario?error_HorarioExiste";
+				}
+			}
+
+			// Almacena la alerta en la sesión
+			return "redirect:/healthylife/administrador/horario";
+
+		} catch (Exception e) {
+			return null;
+		}
+		
+
 	}
 
 	@GetMapping("/administrador/especialidad")
@@ -176,7 +231,14 @@ public class AdministradorController {
 	public String doctor(Model model, HttpServletRequest request, Authentication authentication,
 			@RequestParam(value = "searchDoc", required = false) String searchDoc,
 			@RequestParam(name = "page", defaultValue = "0") int page,
-	        @RequestParam(name = "size", defaultValue = "10") int size) {
+	        @RequestParam(name = "size", defaultValue = "10") int size,
+	        @RequestParam(required = false) String error_field,
+			@RequestParam(required = false) String error_email_unique,
+			@RequestParam(required = false) String error_dni_unique,
+			@RequestParam(required = false) String id_esp_not_present, 
+			@RequestParam(required = false) String error_dni,
+			@RequestParam(required = false) String error_phone, 
+			@RequestParam(required = false) String error_password) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		String nombreUsuario = user.getNombre() + " " + user.getApellido();
@@ -193,9 +255,37 @@ public class AdministradorController {
 			model.addAttribute("listaUsers", listaUsers);
 		}
 
-		model.addAttribute("listaEsps",especialidadService.ListarAllEsp());
+		List<Especialidad> listaEsps = especialidadService.ListarAllEsp();
+		model.addAttribute("listaEsps", listaEsps);
 		model.addAttribute("searchDoc", searchDoc);
-		
+		if (error_field != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
+		}
+		if (error_email_unique != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "El email ya se encuentra registrado");
+		}
+		if (error_dni_unique != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "El dni ya se encuentra registrado");
+		}
+		if (error_dni != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "El dni lleva 8 digitos");
+		}
+		if (error_phone != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "El telefono lleva 9 digitos");
+		}
+		if (id_esp_not_present != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "Campo Especialidad Vacio");
+		}
+		if (error_password != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Las contraseñas no coinciden");
+		}
 		String currentUrl = request.getRequestURI();
 		
 		model.addAttribute("nombreUsuario", nombreUsuario);
@@ -274,65 +364,19 @@ public class AdministradorController {
 		model.addAttribute("content", "administrador/hisCitas.html");
 		return "layout";
 	}
-	
-
-	@PreAuthorize("isAnonymous()")
-	@GetMapping("/administrador/registrar")
-	public String registro(@RequestParam(required = false) String error_field,
-			@RequestParam(required = false) String error_email_unique,
-			@RequestParam(required = false) String error_dni_unique, @RequestParam(required = false) String error_dni,
-			@RequestParam(required = false) String error_phone, @RequestParam(required = false) String error_password,
-			Model model, Authentication authentication) {
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		if (error_field != null) {
-			model.addAttribute("showNotificationDanger", true);
-			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
-		}
-		if (error_email_unique != null) {
-			model.addAttribute("showNotificationWarning", true);
-			model.addAttribute("notificationMessage", "El email ya se encuentra registrado");
-		}
-		if (error_dni_unique != null) {
-			model.addAttribute("showNotificationWarning", true);
-			model.addAttribute("notificationMessage", "El dni ya se encuentra registrado");
-		}
-		if (error_dni != null) {
-			model.addAttribute("showNotificationWarning", true);
-			model.addAttribute("notificationMessage", "El dni lleva 8 digitos");
-		}
-		if (error_phone != null) {
-			model.addAttribute("showNotificationWarning", true);
-			model.addAttribute("notificationMessage", "El telefono lleva 9 digitos");
-		}
-		if (error_password != null) {
-			model.addAttribute("showNotificationDanger", true);
-			model.addAttribute("notificationMessage", "Las contraseñas no coinciden");
-		}
-
-		model.addAttribute("subtitle", "Doctores");
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("sidebar", "administrador/sidebar.html");
-		model.addAttribute("content", "administrador/doctores.html");
-		model.addAttribute("userapi", new Users());
-		return "layout";
-	}
 
 	@PostMapping("/administrador/crear-doctor")
-	public String regisDoc(@Validated @ModelAttribute("users") Users users,@RequestParam String id_esp,
-			@RequestParam("repeat_password") String r_password, BindingResult result, Model model,
-			HttpSession session) {
-
+	public String regisDoc(@Validated @ModelAttribute("users") Users users,
+			@RequestParam(required = false) String id_esp, @RequestParam("repeat_password") String r_password,
+			BindingResult result, Model model, HttpSession session) {
 		try {
 
 			// Validar campos vacios
-			if (result.hasErrors() || isAnyFieldEmpty(users)) {
+			if (result.hasErrors() || isAnyFieldEmpty(users) || id_esp == null || id_esp.isEmpty()) {
 				String firstEmptyField = getFirstEmptyField(users);
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registrar?error_field=" + firstEmptyField;
+				return "redirect:/healthylife/administrador/doctores?error_field=" + firstEmptyField;
 			}
 
 			TipoUser tipoUser = new TipoUser();
@@ -345,13 +389,9 @@ public class AdministradorController {
 			String direccion = users.getDireccion();
 			Integer telefono = users.getTelefono();
 			String password = users.getPassword();
-			
-			
+
 			Integer idEsp = Integer.parseInt(id_esp);
-			Especialidad especialidad = especialidadService.FindById(idEsp) ;
-			
-			//String especialidad = users.getId_esp();
-			
+			Especialidad especialidad = especialidadService.FindById(idEsp);
 
 			// Crear un encriptador BCrypt
 			BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
@@ -375,21 +415,21 @@ public class AdministradorController {
 			if (String.valueOf(users.getTelefono()).length() < 9) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registrar?error_phone";
+				return "redirect:/healthylife/administrador/doctores?error_phone";
 			}
 
 			// Validar el DNI
 			if (String.valueOf(users.getDni()).length() < 8) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registrar?error_dni";
+				return "redirect:/healthylife/administrador/doctores?error_dni";
 			}
 
 			// Validar contraseñas
 			if (!r_password.equals(users.getPassword())) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registrar?error_password";
+				return "redirect:/healthylife/administrador/doctores?error_password";
 			}
 
 			userService.create(newUser);
@@ -403,11 +443,11 @@ public class AdministradorController {
 			if (errorMessage.contains("user with this dni already exists.")) {
 				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registrar?error_dni_unique";
+				return "redirect:/healthylife/administrador/doctores?error_dni_unique";
 			} else if (errorMessage.contains("user with this email already exists.")) {
 				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registrar?error_email_unique";
+				return "redirect:/healthylife/administrador/doctores?error_email_unique";
 			} else {
 				return errorMessage;
 			}
@@ -419,7 +459,14 @@ public class AdministradorController {
 	public String enfermeras(Model model, HttpServletRequest request, Authentication authentication,
 			@RequestParam(value = "searchEfr", required = false) String searchEfr,
 			@RequestParam(name = "page", defaultValue = "0") int page,
-	        @RequestParam(name = "size", defaultValue = "10") int size) {
+	        @RequestParam(name = "size", defaultValue = "10") int size,
+	        @RequestParam(required = false) String error_field,
+			@RequestParam(required = false) String error_email_unique,
+			@RequestParam(required = false) String error_dni_unique,
+			@RequestParam(required = false) String id_esp_not_present, 
+			@RequestParam(required = false) String error_dni,
+			@RequestParam(required = false) String error_phone, 
+			@RequestParam(required = false) String error_password) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		String apellidoUser = user.getApellido();
@@ -437,32 +484,6 @@ public class AdministradorController {
 			ListaUserEfr = userService.serchUsersEfr(searchEfr, pageable);
 			model.addAttribute("listaUsers", ListaUserEfr);
 		}
-
-		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
-		model.addAttribute("listaEsps",listaEsps);
-		String currentUrl = request.getRequestURI();
-		model.addAttribute("searchEfr", searchEfr);
-		model.addAttribute("ListaUserEfr", ListaUserEfr);
-		model.addAttribute("nombreUsuario", nombreUsuario);
-		model.addAttribute("title", "Administrador");
-		model.addAttribute("subtitle", "Enfermeras");
-		model.addAttribute("currentUrl", currentUrl);
-		model.addAttribute("sidebar", "administrador/sidebar.html");
-		model.addAttribute("content", "administrador/enfermeras.html");
-		return "layout";
-	}
-
-	@PreAuthorize("isAnonymous()")
-	@GetMapping("/administrador/registro")
-	public String registrar(@RequestParam(required = false) String error_field,
-			@RequestParam(required = false) String error_email_unique,
-			@RequestParam(required = false) String error_dni_unique, @RequestParam(required = false) String error_dni,
-			@RequestParam(required = false) String error_phone, @RequestParam(required = false) String error_password,
-			Model model, Authentication authentication) {
-		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
 		if (error_field != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
@@ -483,16 +504,26 @@ public class AdministradorController {
 			model.addAttribute("showNotificationWarning", true);
 			model.addAttribute("notificationMessage", "El telefono lleva 9 digitos");
 		}
+		if (id_esp_not_present != null) {
+			model.addAttribute("showNotificationWarning", true);
+			model.addAttribute("notificationMessage", "Campo Especialidad Vacio");
+		}
 		if (error_password != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "Las contraseñas no coinciden");
 		}
 
-		model.addAttribute("subtitle", "Enfermeras");
+		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
+		model.addAttribute("listaEsps",listaEsps);
+		String currentUrl = request.getRequestURI();
+		model.addAttribute("searchEfr", searchEfr);
+		model.addAttribute("ListaUserEfr", ListaUserEfr);
 		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("title", "Administrador");
+		model.addAttribute("subtitle", "Enfermeras");
+		model.addAttribute("currentUrl", currentUrl);
 		model.addAttribute("sidebar", "administrador/sidebar.html");
 		model.addAttribute("content", "administrador/enfermeras.html");
-		model.addAttribute("userapi", new Users());
 		return "layout";
 	}
 
@@ -508,7 +539,7 @@ public class AdministradorController {
 				String firstEmptyField = getFirstEmptyField(users);
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registro?error_field=" + firstEmptyField;
+				return "redirect:/healthylife/administrador/enfermeras?error_field=" + firstEmptyField;
 			}
 
 			TipoUser tipoUser = new TipoUser();
@@ -544,21 +575,21 @@ public class AdministradorController {
 			if (String.valueOf(users.getTelefono()).length() < 9) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registro?error_phone";
+				return "redirect:/healthylife/administrador/enfermeras?error_phone";
 			}
 
 			// Validar el DNI
 			if (String.valueOf(users.getDni()).length() < 8) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registro?error_dni";
+				return "redirect:/healthylife/administrador/enfermeras?error_dni";
 			}
 
 			// Validar contraseñas
 			if (!r_password.equals(users.getPassword())) {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registro?error_password";
+				return "redirect:/healthylife/administrador/enfermeras?error_password";
 			}
 
 			userService.create(newUser);
@@ -572,17 +603,18 @@ public class AdministradorController {
 			if (errorMessage.contains("user with this dni already exists.")) {
 				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registro?error_dni_unique";
+				return "redirect:/healthylife/administrador/enfermeras?error_dni_unique";
 			} else if (errorMessage.contains("user with this email already exists.")) {
 				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/registro?error_email_unique";
+				return "redirect:/healthylife/administrador/enfermeras?error_email_unique";
 			} else {
 				return errorMessage;
 			}
 		}
 
 	}
+
 
 	private boolean isAnyFieldEmpty(Users users) {
 		return users.getNombre().isEmpty() || users.getApellido().isEmpty() || users.getEmail().isEmpty()
@@ -605,6 +637,24 @@ public class AdministradorController {
 			return "direccion";
 		} else if (users.getPassword().isEmpty()) {
 			return "password";
+		}
+		return "";
+	}
+	
+	private boolean isAnyFieldEmptyH(Horarios hora) {
+		return hora.getHorario_entrada().isEmpty() || hora.getHorario_salida().isEmpty() || hora.getId_doctor() == null
+				|| hora.getTurno().isEmpty();
+	}
+
+	private String getFirstEmptyFieldH(Horarios hora) {
+		if (hora.getHorario_entrada().isEmpty()) {
+			return "Hora Entrada";
+		} else if (hora.getHorario_salida().isEmpty()) {
+			return "Hora Salida";
+		} else if (hora.getTurno().isEmpty()) {
+			return "Turno";
+		} else if (hora.getId_doctor() == null) {
+			return "Doctor";
 		}
 		return "";
 	}

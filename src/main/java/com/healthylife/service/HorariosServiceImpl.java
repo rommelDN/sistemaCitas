@@ -80,6 +80,13 @@ public class HorariosServiceImpl implements HorariosService{
 	public List<Horarios> ListarHorariosById(Integer id_doctor) {
 		return horariosRepository.findAllByDoctorId(id_doctor);
 	}
+
+
+	@Override
+	public boolean existeHorarioParaFechaYDoctor(LocalDate fecha, Integer idDoctor) {
+        List<Horarios> horarios = horariosRepository.findByDiaAndIdDoctor(fecha, idDoctor);
+        return !horarios.isEmpty();
+    }
 	
 
 

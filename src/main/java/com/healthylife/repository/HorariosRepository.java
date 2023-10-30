@@ -55,4 +55,8 @@ public interface HorariosRepository extends JpaRepository<Horarios, Integer> {
 	@Query("SELECT h FROM Horarios h WHERE  h.dia = :searchTerm")
 	Page<Horarios> PagesearchHoraFeh(@Param("searchTerm") LocalDate searchTerm, Pageable pageable);
 	
+	@Query("SELECT h FROM Horarios h WHERE h.dia = :fecha AND h.id_doctor.id = :idDoctor")
+    List<Horarios> findByDiaAndIdDoctor(@Param("fecha") LocalDate fecha, @Param("idDoctor") Integer idDoctor);
+	
+	
 }

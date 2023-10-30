@@ -180,6 +180,24 @@
 	   </nav>
 
 	</div>
+	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
+		<span th:text="${searchError}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div class="notification show-notification" th:if="${showNotificationDanger}" style="background-color: #bb2828;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationWarning}" style="background-color: #d37200;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+
+	<div class="notification show-notification" th:if="${showNotificationSuccess}" style="background-color: #36d300;">
+		<span th:text="${notificationMessage}"></span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
 
 
 

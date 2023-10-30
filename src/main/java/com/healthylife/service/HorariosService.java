@@ -22,4 +22,7 @@ public interface HorariosService {
 	public Page<Horarios> PageAllHorarios(Pageable pageable);
 	public Page<Horarios> PageserchHora(String searchTerm, Pageable pageable);
 	public Page<Horarios> PagesearchFecha(LocalDate searchDate, Pageable pageable);
+	
+
+	public boolean existeHorarioParaFechaYDoctor(LocalDate fecha, Integer idDoctor);
 }
