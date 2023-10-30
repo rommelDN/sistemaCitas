@@ -99,13 +99,27 @@
 								<input name="turno" type="text" class="form-control input-class" id="inputTurno"
 									placeholder="Ingrese la Especialidad">
 							</div>
-
-							<div class="col-10 col-md-5 col-xl-5 mb-4">
-								<p class="t-sub-form mb-2 text-dark">Fecha:</p>
-								<input name="dia" type="date" class="form-control input-class" id="inputDia"
-									placeholder="Ingrese el dia">
-
+							<div class="row justify-content-center">
+								<div class="col-10 col-md-5 col-xl-5 mb-4">
+									<p class="t-sub-form mb-2 text-dark">Fechas de Horario:</p>
+									<input type="date" id="fechaHorario" class="form-control">
+									<button type="button" id="agregarFecha" class="btn btn-primary">Agregar
+										Fecha</button>
+								</div>
 							</div>
+							<div class="row justify-content-center">
+								<table id="fechasTable" class="table">
+									<thead>
+										<tr>
+											<th>Fecha</th>
+											<th>Acciones</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+
 						</div>
 						<div class="row justify-content-center">
 							<div class="col-auto p-0 mb-4">
@@ -267,6 +281,57 @@
 
 		});
 	</script>
+	<script type="text/javascript">
+		function eliminarFila(button) {
+			const row = button.closest("tr");
+			row.remove();
+		}
+		document.addEventListener("DOMContentLoaded", function () {
+			const fechaHorarioInput = document.getElementById("fechaHorario");
+			const agregarFechaButton = document.getElementById("agregarFecha");
+			const fechasTable = document.getElementById("fechasTable");
+			const tbody = fechasTable.querySelector("tbody");
+
+			agregarFechaButton.addEventListener("click", function () {
+				const fecha = fechaHorarioInput.value;
+				if (fecha) {
+					// Verificar si la fecha ya existe en la lista
+					if (!existeFechaEnLista(fecha)) {
+						const row = document.createElement("tr");
+						row.innerHTML = `
+                    <td>${fecha}</td>
+                    <td>
+                        <button type="button" class="btn btn-danger" onclick="eliminarFila(this)">Eliminar</button>
+                        <input type="hidden" name="fechasHorario" value="${fecha}">
+                    </td>
+                `;
+						tbody.appendChild(row);
+						fechaHorarioInput.value = "";
+					} else {
+						alert("La fecha ya ha sido agregada.");
+					}
+				}
+			});
+
+			function existeFechaEnLista(fecha) {
+				// Obtener todas las filas existentes en la tabla
+				const filas = tbody.querySelectorAll("tr");
+
+				// Verificar si la fecha ya existe en alguna fila
+				for (const fila of filas) {
+					const fechaEnFila = fila.querySelector("td:first-child").textContent;
+					if (fechaEnFila === fecha) {
+						return true;
+					}
+				}
+				return false;
+			}
+
+
+		});
+
+	</script>
+
 
 
 </div>

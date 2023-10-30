@@ -80,8 +80,13 @@ public class AdministradorController {
 		@RequestParam(value = "searchHorario", required = false) String searchHorario,
 		@RequestParam(value = "searchDocHFh", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate searchDocHFh,
 		@RequestParam(name = "page", defaultValue = "0") int page,
-	    @RequestParam(name = "size", defaultValue = "10") int size
+	    @RequestParam(name = "size", defaultValue = "10") int size,
+	    @RequestParam(required = false) String error_field,
+		@RequestParam(required = false) String error_fechas,
+		@RequestParam(required = false) String error_formato
 		) {
+		
+		
 
 		Users user = userService.getUserByEmail(authentication.getName());
 
@@ -105,6 +110,19 @@ public class AdministradorController {
 			yourSet.add(doctor.getId_esp().getNom_esp());
 		}
 		
+		if (error_field != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
+		}
+		if (error_fechas != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "El campo " + error_fechas + " esta vacio");
+		}
+		if (error_formato != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "El campo " + error_formato + " esta vacio");
+		}
+		
 		model.addAttribute("yourSet", yourSet);
 		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("doctores", doctores);
@@ -122,7 +140,7 @@ public class AdministradorController {
 			@RequestParam(value = "fechasHorario", required = false) List<LocalDate> fechasHorario, Model model,
 			BindingResult result, HttpSession session) {
 
-		try {
+		
 			// Validar campos vacios
 			if (result.hasErrors() || isAnyFieldEmptyH(hora)) {
 				String firstEmptyField = getFirstEmptyFieldH(hora);
@@ -148,16 +166,8 @@ public class AdministradorController {
 			String turno = hora.getTurno();
 
 			Integer idDoctor = id_dotor.getId();
-			List<LocalDate> fechasValidas = new ArrayList<>();
-			for (LocalDate fecha : fechasHorario) {
-				if (fecha.isAfter(LocalDate.now())) {
-					fechasValidas.add(fecha);
-				} else {
-					return "redirect:/healthylife/administrador/horario?error_fechasExiste";
-				}
-			}
 
-			for (LocalDate fecha : fechasValidas) {
+			for (LocalDate fecha : fechasHorario) {
 				if (!horarioService.existeHorarioParaFechaYDoctor(fecha, idDoctor)) {
 					Horarios newHorario = new Horarios();
 					newHorario.setHorario_entrada(horario_entrada);
@@ -169,17 +179,11 @@ public class AdministradorController {
 					// Guarda el horario en la base de datos utilizando horarioService
 					horarioService.saveHorariosWithCheck(newHorario);
 				} else {
-					return "redirect:/healthylife/administrador/horario?error_HorarioExiste";
+					return "redirect:/healthylife/administrador/horario?error_HorarioExiste="+fecha ;
 				}
 			}
 
-			// Almacena la alerta en la sesión
 			return "redirect:/healthylife/administrador/horario";
-
-		} catch (Exception e) {
-			return null;
-		}
-		
 
 	}
 
@@ -642,19 +646,18 @@ public class AdministradorController {
 	}
 	
 	private boolean isAnyFieldEmptyH(Horarios hora) {
-		return hora.getHorario_entrada().isEmpty() || hora.getHorario_salida().isEmpty() || hora.getId_doctor() == null
-				|| hora.getTurno().isEmpty();
+		return hora.getId_doctor() == null || hora.getHorario_entrada().isEmpty() || hora.getHorario_salida().isEmpty() || hora.getTurno().isEmpty();
 	}
 
 	private String getFirstEmptyFieldH(Horarios hora) {
-		if (hora.getHorario_entrada().isEmpty()) {
-			return "Hora Entrada";
-		} else if (hora.getHorario_salida().isEmpty()) {
-			return "Hora Salida";
-		} else if (hora.getTurno().isEmpty()) {
-			return "Turno";
-		} else if (hora.getId_doctor() == null) {
+		 if (hora.getId_doctor() == null) {
 			return "Doctor";
+		}else if (hora.getHorario_entrada().isEmpty()) {
+			return "Hora Entrada";
+		}else if (hora.getHorario_salida().isEmpty()) {
+			return "Hora Salida";
+		}else if (hora.getTurno().isEmpty()) {
+			return "Turno";
 		}
 		return "";
 	}
