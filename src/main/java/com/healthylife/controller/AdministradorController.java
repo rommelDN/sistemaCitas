@@ -192,9 +192,14 @@ public class AdministradorController {
 			@RequestParam(value = "searchEsp", required = false) String searchEsp,
 			@RequestParam(required = false) String error,
 			@RequestParam(required = false) String save,
+			@RequestParam(required = false) String campoVacio,
 			@RequestParam(name = "page", defaultValue = "0") int page,
 	        @RequestParam(name = "size", defaultValue = "10") int size) {
 		Users user = userService.getUserByEmail(authentication.getName());
+		if (campoVacio != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Campos Vacios.");
+		}
 		if (error != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "La especialidad ya existe.");
@@ -220,7 +225,16 @@ public class AdministradorController {
 	}
 	
 	@PostMapping("/administrador/crear-esp")
-	public String regisEsp(@Validated @ModelAttribute("esps") Especialidad esps, Model model) {
+	public String regisEsp(@Validated @ModelAttribute("esps") Especialidad esps,BindingResult bindingResult, Model model) {
+		
+		if (bindingResult.hasErrors()) {
+	        return "redirect:/healthylife/administrador/especialidad?error";
+	    }
+		
+		if (esps.getNom_esp() == null || esps.getNom_esp().isEmpty()) {
+	        return "redirect:/healthylife/administrador/especialidad?campoVacio";
+	    }
+		
 		Optional<Especialidad> especialidad = especialidadService.VerifyNombEsp(esps.getNom_esp());
 		if(especialidad.isPresent()) {
 			return "redirect:/healthylife/administrador/especialidad?error";
