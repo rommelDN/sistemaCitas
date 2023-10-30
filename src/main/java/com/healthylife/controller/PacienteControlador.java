@@ -75,36 +75,25 @@ public class PacienteControlador {
 	public String home(Model model, HttpServletRequest request, Authentication authentication,
 		   @RequestParam(required = false) String error_field,
 		   @RequestParam(required = false) String error_date) {
-
 		if (error_field != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
 		}
-
 		if (error_date != null) {
 			model.addAttribute("showNotificationWarning", true);
 			model.addAttribute("notificationMessage", "La fecha esta desfazada");
 		}
-
 		Users user = userService.getUserByEmail(authentication.getName());
-
-		List<Users> listaDoctores = userService.ListarUserDoc();
-		List<Horarios> listaHorarios = horarioService.ListarAllHorario();
-		List<Especialidad>yourSet=especialidadService.ListarAllEsp();
-
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Inicio");
 		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("idPaciente", user.getId());
-
-		model.addAttribute("yourSet", yourSet);
-		model.addAttribute("doctores", listaDoctores);
-		model.addAttribute("horarios", listaHorarios);
+		model.addAttribute("yourSet", especialidadService.ListarAllEsp());
+		model.addAttribute("doctores", userService.ListarUserDoc());
+		model.addAttribute("horarios", horarioService.ListarAllHorario());
 		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
-
 		model.addAttribute("sidebar", "paciente/sidebar.html");
 		model.addAttribute("content", "paciente/index.html");
-
 		return "layout";
 	}
 
@@ -185,13 +174,11 @@ public class PacienteControlador {
 	@PostMapping("/guardar-cita")
 	public String guardarCita(@ModelAttribute("cita") @Validated Cita cita,
 		  @RequestParam("date_cita") String dateCita, Model model, Authentication authentication) {
-		List<Users> listaDoctores = userService.ListarUserDoc();
-		model.addAttribute("doctores", listaDoctores);
-		Users user = userService.getUserByEmail(authentication.getName());
-		Integer idUser = user.getId();
+		model.addAttribute("doctores", userService.ListarUserDoc());
+		Users userSession = userService.getUserByEmail(authentication.getName());
 		Users paciente = cita.getId_paciente();
 		Users doctor = cita.getId_doctor();
-		if(idUser == paciente.getId()) {
+		if(userSession.getId() == paciente.getId()) {
 			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
 			try {
 				model.addAttribute("date_cita",dateFormat.parse(dateCita));
@@ -245,29 +232,23 @@ public class PacienteControlador {
 			model.addAttribute("notificationMessage", "La cita se cancelo correctamente");
 		}
 
-		String currentUrl = request.getRequestURI();
 		Users user = userService.getUserByEmail(authentication.getName());
-		Pageable pageable = PageRequest.of(page, size);
-		
-		//Parsear para filtrar
-		Boolean estadoParse = Boolean.parseBoolean(estado);
-		Boolean triajeParse = Boolean.parseBoolean(triaje);
-		
+
 		Page<Cita> citaPage;
 		if(especialidad != null  && !especialidad.isEmpty()) {
-			citaPage = citaService.PageCitasByEspecialidadAndUser(especialidad, user.getId(), pageable);
+			citaPage = citaService.PageCitasByEspecialidadAndUser(especialidad, user.getId(), PageRequest.of(page, size));
 		}else if(estado != null && !estado.isEmpty()) {
-			citaPage = citaService.PageCitasByEstadoAndUser(estadoParse, user.getId(), pageable);
+			citaPage = citaService.PageCitasByEstadoAndUser(Boolean.parseBoolean(estado), user.getId(), PageRequest.of(page, size));
 		} else if(triaje != null && !triaje.isEmpty()) {
-			citaPage = citaService.PageCitasByTriajeAndUser(triajeParse, user.getId(), pageable);
+			citaPage = citaService.PageCitasByTriajeAndUser(Boolean.parseBoolean(triaje), user.getId(), PageRequest.of(page, size));
 		} else if(order != null && !order.isEmpty()) {
 			if(order.equals("asc")) {
-				citaPage = citaService.PageCitasByFechaAsc(user.getId(), pageable);
+				citaPage = citaService.PageCitasByFechaAsc(user.getId(), PageRequest.of(page, size));
 			}else {
-				citaPage = citaService.PageCitasByFechaDesc(user.getId(), pageable);
+				citaPage = citaService.PageCitasByFechaDesc(user.getId(), PageRequest.of(page, size));
 			}
 		}else {
-			citaPage = citaService.ListarByIdPaciente(user.getId(), pageable);
+			citaPage = citaService.ListarByIdPaciente(user.getId(), PageRequest.of(page, size));
 		}
 		
 		
@@ -292,7 +273,7 @@ public class PacienteControlador {
 		model.addAttribute("listaCitas", listaCitas);
 		model.addAttribute("title", "Paciente");
 		model.addAttribute("subtitle", "Mis citas");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("sidebar", "paciente/sidebar.html");
 		model.addAttribute("content", "paciente/citas.html");

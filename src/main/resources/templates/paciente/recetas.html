@@ -98,7 +98,7 @@
 								<p class="fw-bold text-secondary tx-medium">Especialidad:</p>
 							</div>
 							<div class="col-12">
-								<p style="margin-top: 2px !important;" class="tx-black tx-medium" th:text="${receta.id_cita.id_doctor.especialidad}"></p>
+								<p style="margin-top: 2px !important;" class="tx-black tx-medium" th:text="${receta.id_cita.id_doctor.id_esp.nom_esp}"></p>
 							</div>
 
 						</div>
@@ -177,7 +177,7 @@
 										<div class="col-auto">
 
 											<p class="tx-black tx-medium" style="margin-top: 2px !important;"
-											th:text="${receta.id_cita.id_doctor.especialidad}"></p>
+											th:text="${receta.id_cita.id_doctor.id_esp.nom_esp}"></p>
 										</div>
 									</div>
 

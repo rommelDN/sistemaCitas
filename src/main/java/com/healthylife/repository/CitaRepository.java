@@ -65,14 +65,14 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 		       "JOIN doctor.id_esp especialidad " +
 		       "WHERE especialidad.nom_esp LIKE %:especialidad% AND " +
 		             "c.id_paciente.id = :id_paciente " +
-		       "ORDER BY c.id DESC")
+		       "ORDER BY c.fecha_cita_creada DESC")
 	Page<Cita> PageCitasByEspecialidadUser(@Param("especialidad") String especialidad, @Param("id_paciente") Integer id_paciente, Pageable pageable);
 
 	
-	@Query("SELECT c FROM Cita c WHERE c.estado = :estado AND c.id_paciente.id = :id_paciente ORDER BY c.id DESC")
+	@Query("SELECT c FROM Cita c WHERE c.estado = :estado AND c.id_paciente.id = :id_paciente ORDER BY c.fecha_cita_creada DESC")
 	Page<Cita> PageCitasByEstadoUser(@Param("estado") Boolean estado, @Param("id_paciente") Integer id_paciente, Pageable pageable);
 
-	@Query("SELECT c FROM Cita c WHERE c.triaje = :triaje AND c.id_paciente.id = :id_paciente ORDER BY c.id DESC")
+	@Query("SELECT c FROM Cita c WHERE c.triaje = :triaje AND c.id_paciente.id = :id_paciente ORDER BY c.fecha_cita_creada DESC")
 	Page<Cita> PageCitasByTriajeUser(@Param("triaje") Boolean triaje, @Param("id_paciente") Integer id_paciente, Pageable pageable);
 
 	@Query("SELECT c FROM Cita c WHERE c.id_paciente.id = :id_paciente ORDER BY c.fecha_de_cita DESC")

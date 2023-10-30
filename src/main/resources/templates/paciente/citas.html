@@ -306,25 +306,85 @@
 			</div>
 
 		</div>
-
 	</div>
 	
+	<div th:if="${#strings.isEmpty(especialidad) and #strings.isEmpty(estado) and #strings.isEmpty(triaje) and #strings.isEmpty(order) }" >
+		<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+			<ul class="pagination justify-content-center">
+			    <li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(page=0)}">&laquo; </a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+			        <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber} )}" th:text="${pageNumber} + 1"></a>
+			    </li>
+				<li class="page-item">
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(page=${citaPage.totalPages - 1})}"> &raquo;</a>
+				</li>
+			</ul>
+		</nav>
+	</div>
 	
-    
-	<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
-	     <ul class="pagination justify-content-center">
-	        <li class="page-item" >
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estado},triaje=${triaje},order=${order},page=0)}">&laquo; </a>
-			</li>
-			<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
-	            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, especialidad=${especialidad}, estado=${estado}, triaje=${triaje}, order=${order} )}" th:text="${pageNumber} + 1"></a>
-	        </li>
-			<li class="page-item">
-				<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},estado=${estado},triaje=${triaje}, order=${order},page=${citaPage.totalPages - 1})}"> &raquo;</a>
-			</li>
-	     </ul>
-    </nav>
-
+	<div th:if="${especialidad}">
+		<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+		     <ul class="pagination justify-content-center">
+		        <li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},page=0)}">&laquo; </a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+		            <a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},page=${pageNumber} )}" th:text="${pageNumber} + 1"></a>
+		        </li>
+				<li class="page-item">
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(especialidad=${especialidad},page=${citaPage.totalPages - 1})}"> &raquo;</a>
+				</li>
+		     </ul>
+	    </nav>
+	</div>
+	
+	<div th:if="${estado}">
+		<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+		     <ul class="pagination justify-content-center">
+		        <li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(estado=${estado},page=0)}">&laquo; </a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+		            <a class="page-link" th:href="@{/healthylife/paciente/citas(estado=${estado},page=${pageNumber}  )}" th:text="${pageNumber} + 1"></a>
+		        </li>
+				<li class="page-item">
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(estado=${estado},page=${citaPage.totalPages - 1})}"> &raquo;</a>
+				</li>
+		     </ul>
+	    </nav>
+	</div>
+	<div th:if="${triaje}">
+		<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+		     <ul class="pagination justify-content-center">
+		        <li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(triaje=${triaje},page=0)}">&laquo; </a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+		            <a class="page-link" th:href="@{/healthylife/paciente/citas(triaje=${triaje},page=${pageNumber})}" th:text="${pageNumber} + 1"></a>
+		        </li>
+				<li class="page-item">
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(triaje=${triaje},page=${citaPage.totalPages - 1})}"> &raquo;</a>
+				</li>
+		     </ul>
+	    </nav>
+	</div>
+    <div th:if="${order}">
+		<nav aria-label="Page navigation example" th:if="${citaPage.totalPages > 1}" class="py-4">
+		     <ul class="pagination justify-content-center">
+		        <li class="page-item" >
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(order=${order},page=0)}">&laquo; </a>
+				</li>
+				<li class="page-item" th:each="pageNumber : ${#numbers.sequence(0, citaPage.totalPages - 1)}" th:classappend="${pageNumber == citaPage.number ? 'active' : ''}">
+		            <a class="page-link" th:href="@{/healthylife/paciente/citas(page=${pageNumber}, order=${order} )}" th:text="${pageNumber} + 1"></a>
+		        </li>
+				<li class="page-item">
+					<a class="page-link" th:href="@{/healthylife/paciente/citas(order=${order},page=${citaPage.totalPages - 1})}"> &raquo;</a>
+				</li>
+		     </ul>
+	    </nav>
+	</div>
 	
 
 	
