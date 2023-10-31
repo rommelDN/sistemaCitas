@@ -166,17 +166,9 @@ public class UserServiceImpl implements UserService{
 		return userRepository.findDoctorsByEspecialidad(id_esp);
 	}
 
-
-	/*
 	@Override
-	public Set<Integer> espCita(List<Cita> listCitas) {
-		
-		Set<Integer> doctorIds = new HashSet<>(); // Almacena los IDs únicos de los doctores
-		for (Cita cita : listCitas) {
-			doctorIds.add(cita.getId_doctor());
-		}
-		return doctorIds;
-	}*/
-	
+	public Optional<Users> findBydniUnique(String dni) {
+		return userRepository.findByDniUnique(dni);
+	}
 
 }

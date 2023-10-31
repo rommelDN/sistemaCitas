@@ -1,6 +1,7 @@
 package com.healthylife.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -24,6 +25,9 @@ public interface UserRepository extends JpaRepository<Users, Integer> {
 	
 	@Query("SELECT u FROM Users u WHERE u.dni = :dni")
 	List<Users> findByDni(@Param("dni") String dni);
+	
+	@Query("SELECT u FROM Users u WHERE u.dni = :dni")
+	Optional<Users> findByDniUnique(@Param("dni") String dni);
 	
 	@Query("SELECT u FROM Users u WHERE u.email = :email")
 	Users findByEmail(@Param("email") String email);
