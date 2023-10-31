@@ -531,7 +531,7 @@ public class AdministradorController {
 		}
 		if(save != null){
 			model.addAttribute("showNotificationSuccess", true);
-			model.addAttribute("notificationMessage", "Doctor agregado exitosamente.");
+			model.addAttribute("notificationMessage", "Enfermera agregada exitosamente.");
 		}
 
 		model.addAttribute("listaEsps",especialidadService.ListarAllEsp());
