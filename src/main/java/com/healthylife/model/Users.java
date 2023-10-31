@@ -53,10 +53,6 @@ public class Users {
 	@JoinColumn(name = "id_esp")
 	private Especialidad id_esp;
 	
-    
-	/*@Column(name = "especialidad",nullable = true,length = 200)
-    private String especialidad;*/
-	
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private  Date fecha_registro ;
 	

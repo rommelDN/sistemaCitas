@@ -13,7 +13,7 @@
 						</div>
 					</div>
 				</a>
-				<a th:href="@{/healthylife/administrador/doctores}" style="text-decoration: none;">
+				<a th:href="@{/healthylife/administrador/enfermeras}" style="text-decoration: none;">
 					<div class="card mb-3 mr-3 shadow-form" style="max-width: 10rem;border: rgb(141, 171, 248) ;">
 						<div class="card-header" style="background-color: rgb(141, 171, 248);color: black;">Count. Efer
 						</div>
@@ -25,7 +25,41 @@
 				</a>
 
 			</div>
-			<canvas id="graficoBarras" width="400" height="200"></canvas>
+
+			<div style="width: 80%; margin: auto;">
+				<div class="contenedor-graficos">
+					<div class="float-right">
+						<select id="seleccionGrafico">
+							<option value="graficoBarras">Citas por Mes</option>
+							<option value="usuariosPorMesChart">Usuarios por Mes</option>
+						</select>
+					</div>
+					<canvas id="graficoBarras" class="grafico" style="width: 90%;"></canvas>
+					<canvas id="usuariosPorMesChart" class="grafico" style="width: 90%; display: none;"></canvas>
+				</div>
+			</div>
+
+
+			<script>
+				// Función para mostrar u ocultar el gráfico seleccionado
+				function mostrarOcultarGrafico() {
+					const seleccion = document.getElementById("seleccionGrafico");
+					const graficos = document.querySelectorAll(".grafico");
+
+					for (const grafico of graficos) {
+						grafico.style.display = "none";
+					}
+
+					const graficoSeleccionado = document.getElementById(seleccion.value);
+					graficoSeleccionado.style.display = "block";
+				}
+
+				// Llama a la función para mostrar el gráfico seleccionado al cargar la página
+				mostrarOcultarGrafico();
+
+				// Agrega un evento para cambiar el gráfico cuando se seleccione una opción diferente
+				document.getElementById("seleccionGrafico").addEventListener("change", mostrarOcultarGrafico);
+			</script>
 
 			<script>
 				// Función para obtener datos y crear el gráfico
@@ -42,6 +76,23 @@
 						const meses = datos.map(dato => dato.mes);
 						const cantidadCitas = datos.map(dato => dato.citas);
 
+						// Crea un conjunto completo de meses (de enero a diciembre)
+						const mesesCompletos = [
+							'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+							'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+						];
+
+						// Rellena con ceros los meses para los que no haya datos
+						const cantidadCitasCompletas = new Array(12).fill(0);
+
+						// Sustituye los valores disponibles en el conjunto completo
+						meses.forEach((mes, index) => {
+							const idx = mesesCompletos.indexOf(mes);
+							if (idx !== -1) {
+								cantidadCitasCompletas[idx] = cantidadCitas[index];
+							}
+						});
+
 						// Crea el contexto del gráfico en el elemento canvas
 						const ctx = document.getElementById('graficoBarras').getContext('2d');
 
@@ -49,10 +100,10 @@
 						const graficoBarras = new Chart(ctx, {
 							type: 'bar',
 							data: {
-								labels: meses, // Etiquetas en el eje X (meses)
+								labels: mesesCompletos, // Etiquetas en el eje X (todos los meses)
 								datasets: [{
 									label: 'Citas por Mes',
-									data: cantidadCitas, // Datos en el eje Y (cantidad de citas)
+									data: cantidadCitasCompletas, // Datos en el eje Y (cantidad de citas)
 									backgroundColor: 'rgba(75, 192, 192, 0.2)', // Color de las barras
 									borderColor: 'rgba(75, 192, 192, 1)', // Color del borde de las barras
 									borderWidth: 1
@@ -74,6 +125,63 @@
 				// Llama a la función para obtener datos y crear el gráfico al cargar la página
 				obtenerDatosYCrearGrafico();
 			</script>
+
+
+			<script>
+				const mesesNombres = [
+					'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+					'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+				];
+
+				async function obtenerDatosYDibujarGrafico() {
+					try {
+						const response = await fetch('/api/grafico-barras/usersPorMes');
+						const data = await response.json();
+
+						const mesesNumeros = data.datos.map(dato => dato.mes);
+						const usuarios = data.datos.map(dato => dato.usuarios);
+
+						// Crear un objeto que mapee los meses con la cantidad de usuarios
+						const datosPorMes = {};
+						mesesNumeros.forEach((mesNumero, index) => {
+							const mesNombre = mesesNombres[mesNumero - 1];
+							datosPorMes[mesNombre] = usuarios[index];
+						});
+
+						// Crear un conjunto completo de meses y rellenar con ceros
+						const mesesCompletos = mesesNombres.map(mesNombre => datosPorMes[mesNombre] || 0);
+
+						const ctx = document.getElementById('usuariosPorMesChart').getContext('2d');
+						const chart = new Chart(ctx, {
+							type: 'line',
+							data: {
+								labels: mesesNombres, // Utiliza los nombres de los meses completos
+								datasets: [{
+									label: 'Usuarios por Mes',
+									data: mesesCompletos, // Utiliza los datos completos
+									fill: false,
+									borderColor: 'rgb(75, 192, 192)',
+									tension: 0.1
+								}]
+							},
+							options: {
+								scales: {
+									y: {
+										beginAtZero: true
+									}
+								}
+							}
+						});
+					} catch (error) {
+						console.error('Error al obtener y dibujar el gráfico:', error);
+					}
+				}
+
+				obtenerDatosYDibujarGrafico();
+			</script>
+
+
+
 
 		</div>
 
