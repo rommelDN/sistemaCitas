@@ -2,6 +2,8 @@ package com.healthylife.controller;
 
 import jakarta.servlet.http.HttpSession;
 import java.util.Date;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -121,7 +123,6 @@ public class LoginControlador {
 			@RequestParam("repeat_password") String r_password, BindingResult result, Model model,
 			HttpSession session) {
 
-		try {
 
 			// Validar campos vacios
 			if (result.hasErrors() || isAnyFieldEmpty(users)) {
@@ -134,29 +135,18 @@ public class LoginControlador {
 			TipoUser tipoUser = new TipoUser();
 			tipoUser.setId(3);
 
-			String nombre = users.getNombre();
-			String apellido = users.getApellido();
-			String dni = users.getDni();
-			String email = users.getEmail();
-			String direccion = users.getDireccion();
-			Integer telefono = users.getTelefono();
-			String password = users.getPassword();
-
 			// Crear un encriptador BCrypt
 			BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-			// Encriptar la contraseña
-			String encryptedPassword = passwordEncoder.encode(password);
-
 			Users newUser = new Users();
-			newUser.setNombre(nombre);
-			newUser.setApellido(apellido);
-			newUser.setDni(dni);
-			newUser.setEmail(email);
-			newUser.setDireccion(direccion);
-			newUser.setTelefono(telefono);
+			newUser.setNombre(users.getNombre());
+			newUser.setApellido(users.getApellido());
+			newUser.setDni(users.getDni());
+			newUser.setEmail(users.getEmail());
+			newUser.setDireccion(users.getDireccion());
+			newUser.setTelefono(users.getTelefono());
 			newUser.setFecha_registro(new Date());
-			newUser.setPassword(encryptedPassword);
+			newUser.setPassword(passwordEncoder.encode(users.getPassword()));
 			newUser.setId_tipouser(tipoUser);
 
 			// Validar el número de teléfono
@@ -179,28 +169,23 @@ public class LoginControlador {
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_password";
 			}
-
-			userService.create(newUser);
-
-			return "redirect:/healthylife/login?success";
-
-		} catch (HttpClientErrorException.BadRequest ex) {
-
-			// Validar dni y email unicos
-			String errorMessage = ex.getResponseBodyAsString();
-			if (errorMessage.contains("user with this dni already exists.")) {
-				session.setAttribute("users", users);
-				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/registro?error_dni_unique";
-			} else if (errorMessage.contains("user with this email already exists.")) {
+			
+			
+			Users searchUserEmail = userService.getUserByEmail(users.getEmail());
+			Optional<Users> searchUserDNI = userService.findBydniUnique(users.getDni());
+			
+			if(searchUserEmail != null) { //si devuelve un objeto es porque si existe anteriormente.
 				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/registro?error_email_unique";
-			} else {
-				return errorMessage;
+			}else if(searchUserDNI.isPresent()) {
+				session.setAttribute("users", users);
+				session.setAttribute("r_password", r_password);
+				return "redirect:/healthylife/registro?error_dni_unique";
 			}
-		}
 
+			userService.create(newUser);
+			return "redirect:/healthylife/login?success";
 	}
 
 	private boolean isAnyFieldEmpty(Users users) {
