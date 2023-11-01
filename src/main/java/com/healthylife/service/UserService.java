@@ -18,6 +18,7 @@ public interface UserService {
 	public Users getUserByEmail(String email);
 	public Users findByid(Integer id);
 	public List<Users> findBydni(String dni);
+	public Optional<Users> findBydniUnique(String dni);
 	public Set<String> espDoctor(List<Users> listDoctor);
 	public Set<Integer> espCita(List<Cita> listCitas);
 	

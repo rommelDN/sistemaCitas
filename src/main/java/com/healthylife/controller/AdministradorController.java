@@ -256,7 +256,8 @@ public class AdministradorController {
 			@RequestParam(required = false) String id_esp_not_present, 
 			@RequestParam(required = false) String error_dni,
 			@RequestParam(required = false) String error_phone, 
-			@RequestParam(required = false) String error_password) {
+			@RequestParam(required = false) String error_password,
+			@RequestParam(required = false) String save) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
 		String nombreUsuario = user.getNombre() + " " + user.getApellido();
@@ -303,6 +304,10 @@ public class AdministradorController {
 		if (error_password != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "Las contraseñas no coinciden");
+		}
+		if(save != null){
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Doctor agregado exitosamente.");
 		}
 		String currentUrl = request.getRequestURI();
 		
@@ -387,7 +392,7 @@ public class AdministradorController {
 	public String regisDoc(@Validated @ModelAttribute("users") Users users,
 			@RequestParam(required = false) String id_esp, @RequestParam("repeat_password") String r_password,
 			BindingResult result, Model model, HttpSession session) {
-		try {
+		
 
 			// Validar campos vacios
 			if (result.hasErrors() || isAnyFieldEmpty(users) || id_esp == null || id_esp.isEmpty()) {
@@ -400,33 +405,19 @@ public class AdministradorController {
 			TipoUser tipoUser = new TipoUser();
 			tipoUser.setId(1);
 
-			String nombre = users.getNombre();
-			String apellido = users.getApellido();
-			String dni = users.getDni();
-			String email = users.getEmail();
-			String direccion = users.getDireccion();
-			Integer telefono = users.getTelefono();
-			String password = users.getPassword();
-
-			Integer idEsp = Integer.parseInt(id_esp);
-			Especialidad especialidad = especialidadService.FindById(idEsp);
-
 			// Crear un encriptador BCrypt
 			BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-			// Encriptar la contraseña
-			String encryptedPassword = passwordEncoder.encode(password);
-
 			Users newUser = new Users();
-			newUser.setNombre(nombre);
-			newUser.setApellido(apellido);
-			newUser.setDni(dni);
-			newUser.setEmail(email);
-			newUser.setDireccion(direccion);
-			newUser.setId_esp(especialidad);
-			newUser.setTelefono(telefono);
+			newUser.setNombre(users.getNombre());
+			newUser.setApellido(users.getApellido());
+			newUser.setDni(users.getDni());
+			newUser.setEmail(users.getEmail());
+			newUser.setDireccion(users.getDireccion());
+			newUser.setId_esp(especialidadService.FindById(Integer.parseInt(id_esp)));
+			newUser.setTelefono(users.getTelefono());
 			newUser.setFecha_registro(new Date());
-			newUser.setPassword(encryptedPassword);
+			newUser.setPassword(passwordEncoder.encode(users.getPassword()));
 			newUser.setId_tipouser(tipoUser);
 
 			// Validar el número de teléfono
@@ -449,14 +440,24 @@ public class AdministradorController {
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/administrador/doctores?error_password";
 			}
-
+			
+			Users searchUserEmail = userService.getUserByEmail(users.getEmail());
+			Optional<Users> searchUserDNI = userService.findBydniUnique(users.getDni());
+			
+			if(searchUserEmail != null) { //si devuelve un objeto es porque si existe anteriormente.
+				session.setAttribute("users", users);
+				session.setAttribute("r_password", r_password);
+				return "redirect:/healthylife/administrador/doctores?error_email_unique";
+			}else if(searchUserDNI.isPresent()) {
+				session.setAttribute("users", users);
+				session.setAttribute("r_password", r_password);
+				return "redirect:/healthylife/administrador/doctores?error_dni_unique";
+			}
 			userService.create(newUser);
-
-			return "redirect:/healthylife/administrador/doctores";
-
-		} catch (HttpClientErrorException.BadRequest ex) {
+			return "redirect:/healthylife/administrador/doctores?save";	
 
 			// Validar dni y email unicos
+			/*
 			String errorMessage = ex.getResponseBodyAsString();
 			if (errorMessage.contains("user with this dni already exists.")) {
 				session.setAttribute("users", users);
@@ -468,8 +469,8 @@ public class AdministradorController {
 				return "redirect:/healthylife/administrador/doctores?error_email_unique";
 			} else {
 				return errorMessage;
-			}
-		}
+			}*/
+		
 
 	}
 
@@ -484,13 +485,11 @@ public class AdministradorController {
 			@RequestParam(required = false) String id_esp_not_present, 
 			@RequestParam(required = false) String error_dni,
 			@RequestParam(required = false) String error_phone, 
-			@RequestParam(required = false) String error_password) {
+			@RequestParam(required = false) String error_password,
+			@RequestParam(required = false) String save) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
-		String apellidoUser = user.getApellido();
-		String nombreUser = user.getNombre();
-		String nombreUsuario = nombreUser + " " + apellidoUser;
-		
+	
 		Pageable pageable = PageRequest.of(page, size);
 		Page<Users> ListaUserEfr;
 		
@@ -530,16 +529,18 @@ public class AdministradorController {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "Las contraseñas no coinciden");
 		}
+		if(save != null){
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Enfermera agregada exitosamente.");
+		}
 
-		List<Especialidad>listaEsps = especialidadService.ListarAllEsp();
-		model.addAttribute("listaEsps",listaEsps);
-		String currentUrl = request.getRequestURI();
+		model.addAttribute("listaEsps",especialidadService.ListarAllEsp());
 		model.addAttribute("searchEfr", searchEfr);
 		model.addAttribute("ListaUserEfr", ListaUserEfr);
-		model.addAttribute("nombreUsuario", nombreUsuario);
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
 		model.addAttribute("title", "Administrador");
 		model.addAttribute("subtitle", "Enfermeras");
-		model.addAttribute("currentUrl", currentUrl);
+		model.addAttribute("currentUrl", request.getRequestURI());
 		model.addAttribute("sidebar", "administrador/sidebar.html");
 		model.addAttribute("content", "administrador/enfermeras.html");
 		return "layout";
@@ -550,7 +551,7 @@ public class AdministradorController {
 			@RequestParam("repeat_password") String r_password, BindingResult result, Model model,
 			HttpSession session) {
 
-		try {
+		
 
 			// Validar campos vacios
 			if (result.hasErrors() || isAnyFieldEmpty(users)) {
@@ -563,29 +564,18 @@ public class AdministradorController {
 			TipoUser tipoUser = new TipoUser();
 			tipoUser.setId(2);
 
-			String nombre = users.getNombre();
-			String apellido = users.getApellido();
-			String dni = users.getDni();
-			String email = users.getEmail();
-			String direccion = users.getDireccion();
-			Integer telefono = users.getTelefono();
-			String password = users.getPassword();
-
 			// Crear un encriptador BCrypt
 			BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
-			// Encriptar la contraseña
-			String encryptedPassword = passwordEncoder.encode(password);
-
 			Users newUser = new Users();
-			newUser.setNombre(nombre);
-			newUser.setApellido(apellido);
-			newUser.setDni(dni);
-			newUser.setEmail(email);
-			newUser.setDireccion(direccion);
-			newUser.setTelefono(telefono);
+			newUser.setNombre(users.getNombre());
+			newUser.setApellido(users.getApellido());
+			newUser.setDni(users.getDni());
+			newUser.setEmail(users.getEmail());
+			newUser.setDireccion(users.getDireccion());
+			newUser.setTelefono(users.getTelefono());
 			newUser.setFecha_registro(new Date());
-			newUser.setPassword(encryptedPassword);
+			newUser.setPassword(passwordEncoder.encode(users.getPassword()));
 			newUser.setId_tipouser(tipoUser);
 			newUser.setId_esp(users.getId_esp());
 
@@ -609,28 +599,22 @@ public class AdministradorController {
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/administrador/enfermeras?error_password";
 			}
-
-			userService.create(newUser);
-
-			return "redirect:/healthylife/administrador/enfermeras";
-
-		} catch (HttpClientErrorException.BadRequest ex) {
-
-			// Validar dni y email unicos
-			String errorMessage = ex.getResponseBodyAsString();
-			if (errorMessage.contains("user with this dni already exists.")) {
-				session.setAttribute("users", users);
-				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/enfermeras?error_dni_unique";
-			} else if (errorMessage.contains("user with this email already exists.")) {
+			
+			Users searchUserEmail = userService.getUserByEmail(users.getEmail());
+			Optional<Users> searchUserDNI = userService.findBydniUnique(users.getDni());
+			
+			if(searchUserEmail != null) { //si devuelve un objeto es porque si existe anteriormente.
 				session.setAttribute("users", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/administrador/enfermeras?error_email_unique";
-			} else {
-				return errorMessage;
+			}else if(searchUserDNI.isPresent()) {
+				session.setAttribute("users", users);
+				session.setAttribute("r_password", r_password);
+				return "redirect:/healthylife/administrador/enfermeras?error_dni_unique";
 			}
-		}
-
+			
+			userService.create(newUser);
+			return "redirect:/healthylife/administrador/enfermeras?save";
 	}
 
 

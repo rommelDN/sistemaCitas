@@ -91,23 +91,27 @@
 									placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
 									th:value="${session.users != null ? session.users.dni : ''}">
 							</div>
+							
+						</div>
+						
+						<div class="row justify-content-center">
+							<div class="col-10 col-md-4 col-xl-4 mb-4">
+								<p class="t-sub-form mb-2 text-dark">Turno:</p>
+								<input name="turno" type="text" class="form-control input-class" id="inputTurno"
+									placeholder="Ingrese el turno">
+							</div>
+							<div class="col-10 col-md-auto col-xl-auto mb-4">
+								<p class="t-sub-form mb-2 text-dark">Fechas de Horario:</p>
+								<div class="d-flex">
+									<input type="date" id="fechaHorario" class="form-control me-2">
+									<button type="button" id="agregarFecha" class="btn btn-primary">Agregar</button>
+								</div>
+							</div>
 						</div>
 
 						<div class="row justify-content-center">
-							<div class="col-10 col-md-5 col-xl-5 mb-4">
-								<p class="t-sub-form mb-2 text-dark">Turno:</p>
-								<input name="turno" type="text" class="form-control input-class" id="inputTurno"
-									placeholder="Ingrese la Especialidad">
-							</div>
-							<div class="row justify-content-center">
-								<div class="col-10 col-md-5 col-xl-5 mb-4">
-									<p class="t-sub-form mb-2 text-dark">Fechas de Horario:</p>
-									<input type="date" id="fechaHorario" class="form-control">
-									<button type="button" id="agregarFecha" class="btn btn-primary">Agregar
-										Fecha</button>
-								</div>
-							</div>
-							<div class="row justify-content-center">
+							
+							<div class="col-10 col-md-10 col-xl-10 mb-4">
 								<table id="fechasTable" class="table">
 									<thead>
 										<tr>
