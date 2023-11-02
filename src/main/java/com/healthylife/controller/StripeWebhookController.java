@@ -35,8 +35,8 @@ public class StripeWebhookController {
 	private CitaService citaService;
 	
 	
-	@Value("${stripe.webhook.secret}")
-    private String webhookSecret;
+	//@Value("${stripe.webhook.secret}")
+    private String webhookSecret = "whsec_CdxmpptnC8hZLSXKJqxAkralxNIu03re";
 	
 	@PostMapping("/webhook/stripe")
 	public ResponseEntity<String> handleStripeEvent(@RequestBody String payload,
