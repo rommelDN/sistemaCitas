@@ -72,7 +72,7 @@
 							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Telefono:</p>
 								<input name="telefono" type="number" class="form-control input-class"
-									placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
+									placeholder="Ingrese su telefono" oninput="sanitizeInput(this)"
 									th:value="${session.users != null ? session.users.telefono : ''}">
 							</div>
 

@@ -123,8 +123,9 @@
 							<div class="col-10 col-md-5 col-xl-5 mb-4">
 								<p class="t-sub-form mb-2 text-dark">Telefono:</p>
 								<input name="telefono" type="number" class="form-control input-class"
-									placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
+									placeholder="Ingrese su telefono" oninput="sanitizeInput(this)"
 									th:value="${session.users != null ? session.users.telefono : ''}">
+
 							</div>
 						</div>
 						<div class="row justify-content-center">
@@ -211,6 +212,25 @@
 		<span th:text="${notificationMessage}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
 	</div>
+	<!--<script>
+		function sanitizeInput(inputElement) {
+			// Obtén el valor actual del campo de entrada
+			let inputValue = inputElement.value;
+
+			// Elimina cualquier carácter no numérico
+			inputValue = inputValue.replace(/[^0-9]/g, '');
+
+			// Asegúrate de que no exceda la longitud máxima permitida
+			const maxLength = 9;
+			if (inputValue.length > maxLength) {
+				inputValue = inputValue.slice(0, maxLength);
+			}
+
+			// Actualiza el valor del campo de entrada con la versión filtrada
+			inputElement.value = inputValue;
+		}
+
+	</script>-->
 
 
 </div>

@@ -486,6 +486,7 @@ public class AdministradorController {
 			@RequestParam(required = false) String error_dni,
 			@RequestParam(required = false) String error_phone, 
 			@RequestParam(required = false) String error_password,
+			@RequestParam(required = false) String error_especialidad,
 			@RequestParam(required = false) String save) {
 
 		Users user = userService.getUserByEmail(authentication.getName());
@@ -529,6 +530,10 @@ public class AdministradorController {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "Las contraseñas no coinciden");
 		}
+		if (error_especialidad != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Campo Especialidad Vacio");
+		}
 		if(save != null){
 			model.addAttribute("showNotificationSuccess", true);
 			model.addAttribute("notificationMessage", "Enfermera agregada exitosamente.");
@@ -559,6 +564,11 @@ public class AdministradorController {
 				session.setAttribute("userapi", users);
 				session.setAttribute("r_password", r_password);
 				return "redirect:/healthylife/administrador/enfermeras?error_field=" + firstEmptyField;
+			}
+			if(users.getId_esp()==null) {
+				session.setAttribute("userapi", users);
+				session.setAttribute("r_password", r_password);
+				return "redirect:/healthylife/administrador/enfermeras?error_especialidad";
 			}
 
 			TipoUser tipoUser = new TipoUser();
