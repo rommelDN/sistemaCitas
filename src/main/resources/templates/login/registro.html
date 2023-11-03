@@ -5,7 +5,7 @@
              class="alert text-center">
         </div>
 	<h1 class="text-start fs-5 mb-4 title-form">Crear una nueva cuenta</h1>
-	<div class="mb-3 row">
+	<div class="pb-2 row">
 		<div class="col-sm-6 mb-3 mb-sm-0">
 			<label class="col-sm-2 col-form-label label-input">
 				<h2>Nombres</h2>
@@ -25,7 +25,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="mb-3 row">
+	<div class="pb-2 row">
 		<div class="col">
 			<label class="col-sm-2 col-form-label label-input">
 				<h2>Email</h2>
@@ -34,17 +34,23 @@
 		<div class="col-sm-12">
 			<input name="email" type="email" class="form-control input-class" id="inputUsuario"
 				placeholder="Ingrese su email o usuario" th:value="${session.users != null ? session.users.email : ''}" autocomplete="new-email">
+			<div class="d-flex justify-content-center">
+				<small id="error-message-email"></small>
+			</div>
 		</div>
 	</div>
-	<div class="mb-3 row">
+	<div class="pb-2 row">
 		<div class="col-sm-6 mb-3 mb-sm-0">
 			<label class="col-sm-2 col-form-label label-input">
 				<h2>DNI</h2>
 			</label>
 			<div>
 				<input name="dni" type="text" class="form-control input-class" id="inputDni"
-					placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)"
+					placeholder="Ingrese su DNI" oninput="limitDigits(this, 8)" autocomplete="off"
 					th:value="${session.users != null ? session.users.dni : ''}">
+				<div class="d-flex justify-content-center">
+					<small id="error-message-dni"></small>
+				</div>
 			</div>
 		</div>
 		<div class="col-sm-6">
@@ -52,14 +58,17 @@
 			<h2>Telefono</h2>
 			</label>
 			<div>
-				<input name="telefono" type="number" class="form-control input-class"
+				<input name="telefono" type="number" class="form-control input-class" id="inputTelefono"
 				placeholder="Ingrese su telefono" oninput="limitDigits(this, 9)"
 				th:value="${session.users != null ? session.users.telefono : ''}">
+				<div class="d-flex justify-content-center">
+					<small id="error-message-telefono"></small>
+				</div>
 			</div>
 		</div>
 	</div>
 	
-	<div class="mb-3 row">
+	<div class="pb-2 row">
 		<div class="col">
 			<label for="inputPassword" class="col-sm-2 col-form-label label-input">
 				<h2>Direccion</h2>
@@ -70,7 +79,7 @@
 						 th:value="${session.users != null ? session.users.direccion : ''}">
 		</div>
 	</div>
-	<div class="mb-3 row">
+	<div class="pb-2 row">
 		<div class="col">
 			<label for="inputPassword" class="col-sm-2 col-form-label label-input">
 				<h2>Contraseña</h2>
@@ -79,20 +88,26 @@
 		<div class="col-sm-12">
 			<input name="password" type="password" class="form-control input-class"
 				placeholder="Ingrese su contraseña"
-						 th:value="${session.users != null ? session.users.password : ''}" autocomplete="new-password">
+				th:value="${session.users != null ? session.users.password : ''}" 
+				 id="password1">
 		</div>
 	</div>
-	<div class="mb-3 row">
+	
+	<div class="py-2 row">
 		<div class="col-sm-12">
-			<input name="repeat_password" type="password" class="form-control input-class" id="inputPassword"
+			<input name="repeat_password" type="password" class="form-control input-class" id="password2"
 				placeholder="Repita su contraseña" th:value="${session.r_password != null ? session.r_password : ''}">
+			<div class="d-flex justify-content-center">
+				<small id="error-message-password"></small>
+			</div>
 		</div>
 	</div>
+	
 	<div class="row justify-content-center">
-		<button type="submit" class="btn w-auto pr-5 pl-5 mt-1 btn-edit text-uppercase">Crear cuenta</button>
+		<button type="submit" class="btn w-auto pr-5 pl-5 mt-1 btn-edit text-uppercase" id="submit-button">Crear cuenta</button>
 	</div>
 </form>
-<div class="col p-sm-4 pt-sm-0" xmlns:th="http://www.thymeLeaf.org">
+<div class="col px-sm-4 pb-sm-4 pt-sm-0" xmlns:th="http://www.thymeLeaf.org">
 	<div class="row justify-content-start">
 		<p class="text-muted mt-3">
 			¿Ya tienes una cuenta?
@@ -120,5 +135,6 @@
 		<span th:text="${notificationMessage}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
 	</div>
-
+	
+	<script th:src="@{/js/registration_validation.js}" type="text/javascript"></script>
 </div>

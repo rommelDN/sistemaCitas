@@ -50,6 +50,7 @@ public class DoctorControlador {
         Users user = userService.getUserByEmail(authentication.getName());
 		Pageable pageable = PageRequest.of(page, size); 
 		Page<Cita> citaPage;
+		//MODIFICAR
 		if(est != null && !est.isEmpty()){
 			citaPage = citaService.DoctorPageCitasEstado(Boolean.parseBoolean(est), user.getId(), pageable);
 		}else if(dni != null && !dni.isEmpty()){
