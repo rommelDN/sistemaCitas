@@ -74,7 +74,8 @@ public class PacienteControlador {
 	@GetMapping("/paciente")
 	public String home(Model model, HttpServletRequest request, Authentication authentication,
 		   @RequestParam(required = false) String error_field,
-		   @RequestParam(required = false) String error_date) {
+		   @RequestParam(required = false) String error_date,
+		   @RequestParam(required = false) String create_success) {
 		if (error_field != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
@@ -82,6 +83,10 @@ public class PacienteControlador {
 		if (error_date != null) {
 			model.addAttribute("showNotificationWarning", true);
 			model.addAttribute("notificationMessage", "La fecha esta desfazada");
+		}
+		if (create_success != null) {
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "La cita se registro correctamente");
 		}
 		Users user = userService.getUserByEmail(authentication.getName());
 		model.addAttribute("title", "Paciente");
@@ -155,6 +160,8 @@ public class PacienteControlador {
 			return "redirect:/healthylife/paciente?error_field=" + firstEmptyField;
 		}
 		// Validar fecha anterior a la fecha actual
+		//String turnoIni = cita.getHorario().getHorario_entrada();
+		//String turnoFin = cita.getHorario().getHorario_salida();
 		Date date = cita.getFecha_de_cita();
 		Instant instant = date.toInstant();
 		LocalDate citaDate = instant.atZone(ZoneId.systemDefault()).toLocalDate();
@@ -167,6 +174,8 @@ public class PacienteControlador {
 		Date citaDateTime = cita.getFecha_de_cita();
 		session.setAttribute("doctorId", doctorId);
 		session.setAttribute("citaDateTime", citaDateTime);
+		//session.setAttribute("turnoIni", turnoIni);
+		//session.setAttribute("turnoFin", turnoFin);
 		return "redirect:/healthylife/paciente/horario";
 	}
 	
@@ -178,6 +187,7 @@ public class PacienteControlador {
 		Users userSession = userService.getUserByEmail(authentication.getName());
 		Users paciente = cita.getId_paciente();
 		Users doctor = cita.getId_doctor();
+		//Horarios horario = cita.getHorario();
 		if(userSession.getId() == paciente.getId()) {
 			SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm");
 			try {
@@ -185,6 +195,7 @@ public class PacienteControlador {
 			} catch (ParseException e) {
 				e.printStackTrace(); // Manejo apropiado del error en la conversión de la fecha
 			}
+			//model.addAttribute("id_horario",horario.getId().toString());
 			model.addAttribute("id_paciente",paciente.getId().toString()); //obtenemos el id del objeto paciente
 			model.addAttribute("id_doctor",doctor.getId().toString()); //obtenemos el id del objeto doctor
 			model.addAttribute("email",authentication.getName());

@@ -152,6 +152,7 @@
 						<th scope="col">H.Salida</th>
 						<th scope="col">Turno</th>
 						<th scope="col">Dia</th>
+						<th scope="col">Accion</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -173,6 +174,9 @@
 						<td th:text="${listaHoraUsers.turno}"></td>
 						<!--<td th:text="${listaHoraUsers.dia}" th:attr="title=${#temporals.format(listaHoraUsers.dia, 'EEEE, d')}" data-toggle="tooltip"></td> -->
 						<td th:text="${listaHoraUsers.dia}"></td>
+						<td>
+							<a th:href="@{'/healthylife/eliminarHorario/' + ${listaHoraUsers.id}}" class="btn btn-danger">Eliminar</a>
+						</td>
 					</tr>
 	
 				</tbody>

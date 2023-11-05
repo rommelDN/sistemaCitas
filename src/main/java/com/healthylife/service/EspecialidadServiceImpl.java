@@ -49,6 +49,12 @@ public class EspecialidadServiceImpl implements EspecialidadService{
 	public Page<Especialidad> serchEspecialidad(String searchTerm, Pageable pageable) {
 		return especialidadRepository.searchEspecialidad(searchTerm,pageable);
 	}
+
+	@Override
+	public void eliminarEsp(Integer id) {
+		especialidadRepository.deleteById(id);
+		
+	}
 	
 	
 

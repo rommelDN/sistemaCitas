@@ -147,6 +147,7 @@
 						<th scope="col">Telefono</th>
 						<th scope="col">Correo</th>
 						<th scope="col">Especialidad</th>
+						<th scope="col">Accion</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -158,6 +159,9 @@
 						<td th:text="${ListaUserEfr.telefono}"></td>
 						<td th:text="${ListaUserEfr.email}"></td>
 						<td th:text="${ListaUserEfr.id_esp.nom_esp}"></td>
+						<td>
+							<a th:href="@{'/healthylife/eliminarUsEfr/' + ${ListaUserEfr.id}}" class="btn btn-danger">Eliminar</a>
+						</td>
 					</tr>
 	
 				</tbody>

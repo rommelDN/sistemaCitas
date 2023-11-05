@@ -44,5 +44,6 @@ public interface UserService {
 	
 	public Page<Users> PageListarUserPac(Pageable pageable);
 	public Page<Users> serchUsersPac(String searchTerm, Pageable pageable);
+	public void eliminarUser(Integer id);
 	
 }

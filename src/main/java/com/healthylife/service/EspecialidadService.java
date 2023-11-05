@@ -19,5 +19,6 @@ public interface EspecialidadService {
 	
 	public Page<Especialidad> PageEspecialidad(Pageable pageable);
 	public Page<Especialidad> serchEspecialidad(String searchTerm, Pageable pageable);
+	public void eliminarEsp(Integer id);
 
 }

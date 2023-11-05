@@ -47,4 +47,6 @@ public interface CitaService {
 	public Page<Cita> AsistentePageCitasFilterAsc(Integer id_esp,Pageable pageable);
 	public Page<Cita> AsistentePageCitasFilterDesc(Integer id_esp,Pageable pageable);
 	public Page<Cita> AsistentePageCitasFilterDoctor(Integer id_doctor,Integer id_esp, Pageable pageable);
+	
+	//public boolean existenCitasConHorario(Integer id);
 }

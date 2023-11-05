@@ -154,6 +154,7 @@
 						<th scope="col">DNI</th>
 						<th scope="col">Telefono</th>
 						<th scope="col">Correo</th>
+						<th scope="col">Accion</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -165,6 +166,9 @@
 						<td th:text="${listaUsers.dni}"></td>
 						<td th:text="${listaUsers.telefono}"></td>
 						<td th:text="${listaUsers.email}"></td>
+						<td>
+							<a th:href="@{'/healthylife/eliminarUsDoc/' + ${listaUsers.id}}" class="btn btn-danger">Eliminar</a>
+						</td>
 					</tr>
 
 				</tbody>

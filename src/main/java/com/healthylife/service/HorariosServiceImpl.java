@@ -87,6 +87,13 @@ public class HorariosServiceImpl implements HorariosService{
         List<Horarios> horarios = horariosRepository.findByDiaAndIdDoctor(fecha, idDoctor);
         return !horarios.isEmpty();
     }
+
+
+	@Override
+	public void eliminarHora(Integer id) {
+		horariosRepository.deleteById(id);
+		
+	}
 	
 
 

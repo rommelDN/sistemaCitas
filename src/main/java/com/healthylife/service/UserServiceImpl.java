@@ -171,4 +171,9 @@ public class UserServiceImpl implements UserService{
 		return userRepository.findByDniUnique(dni);
 	}
 
+	@Override
+	public void eliminarUser(Integer id) {
+		userRepository.deleteById(id);;
+	}
+
 }

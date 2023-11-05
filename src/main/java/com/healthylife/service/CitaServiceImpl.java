@@ -46,22 +46,6 @@ public class CitaServiceImpl implements CitaService{
 		return citaRepository.findAllByPacienteId(id_paciente);
 	}
 
-	/*
-	@Override
-	public List<Cita> ListarCitasByEspecialidad(String especialidad ) {
-		List<Users> usersWithEspecialidad = userRepository.findByEspecialidad(especialidad);
-		List<Cita> citasPorEspecialidad = new ArrayList<>();
-		
-		for (Users user : usersWithEspecialidad) {
-            List<Cita> citasDeUsuario = citaRepository.findAllByIdDoctor(user.getId());
-            citasPorEspecialidad.addAll(citasDeUsuario);
-        }
-	
-
-        return citasPorEspecialidad;
-	}
-	*/ 
-
 	@Override
 	public List<Cita> ListarCitasByDoctor(Integer id_doctor) {
 		return citaRepository.findAllByIdDoctor(id_doctor);
@@ -173,4 +157,10 @@ public class CitaServiceImpl implements CitaService{
 	public Page<Cita> ListarByIdEsp(Integer id_esp, Pageable pageable) {
 		return citaRepository.findByIdEsp(id_esp, pageable);
 	}
+
+	/*@Override
+	public boolean existenCitasConHorario(Integer id) {
+		Integer count = citaRepository.countByHorarioId(id);
+        return count > 0;
+	}*/
 }

@@ -22,6 +22,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -75,12 +76,21 @@ public class AdministradorController {
 		return "layout";
 	}
 
+	@GetMapping("/eliminarHorario/{id}")
+	public String eliminarHorario(@PathVariable("id") Integer id, Model model) {
+	        horarioService.eliminarHora(id);
+	        return "redirect:/healthylife/administrador/horario?delete_succes";
+	    
+	    
+	}
 	@GetMapping("/administrador/horario")
 	public String horarios(Model model, HttpServletRequest request, Authentication authentication,
 		@RequestParam(value = "searchHorario", required = false) String searchHorario,
 		@RequestParam(value = "searchDocHFh", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate searchDocHFh,
 		@RequestParam(name = "page", defaultValue = "0") int page,
 	    @RequestParam(name = "size", defaultValue = "10") int size,
+		//@RequestParam(required = false) String delete_error,
+		@RequestParam(required = false) String delete_succes,
 	    @RequestParam(required = false) String error_field,
 		@RequestParam(required = false) String error_fechas,
 		@RequestParam(required = false) String error_formato
@@ -108,6 +118,14 @@ public class AdministradorController {
 		List<Users> lista = userService.ListarUserDoc();
 		for (Users doctor : lista) {
 			yourSet.add(doctor.getId_esp().getNom_esp());
+		}
+		/*if (delete_error != null) {
+			model.addAttribute("showNotificationDanger", true);
+			model.addAttribute("notificationMessage", "Existen Citas Con este Horario, No se puede Eliminar");
+		}*/
+		if (delete_succes != null) {
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Horario Eliminado Correctamente");
 		}
 		
 		if (error_field != null) {
@@ -186,16 +204,30 @@ public class AdministradorController {
 			return "redirect:/healthylife/administrador/horario";
 
 	}
+	@GetMapping("/eliminarEsp/{id}")
+	public String eliminarEsp(@PathVariable("id") Integer id, Model model) {
+	        especialidadService.eliminarEsp(id);
+	        return "redirect:/healthylife/administrador/especialidad?delete_succes";
+	    
+	    
+	}
+	
 
 	@GetMapping("/administrador/especialidad")
 	public String especialidad(Model model, HttpServletRequest request, Authentication authentication,
 			@RequestParam(value = "searchEsp", required = false) String searchEsp,
 			@RequestParam(required = false) String error,
 			@RequestParam(required = false) String save,
+			@RequestParam(required = false) String delete_succes,
 			@RequestParam(required = false) String campoVacio,
 			@RequestParam(name = "page", defaultValue = "0") int page,
 	        @RequestParam(name = "size", defaultValue = "10") int size) {
 		Users user = userService.getUserByEmail(authentication.getName());
+		
+		if (delete_succes != null) {
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Especialidad Eliminada Correctamente");
+		}
 		if (campoVacio != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "Campos Vacios.");
@@ -244,6 +276,13 @@ public class AdministradorController {
 		}	
 	}
 	
+	@GetMapping("/eliminarUsDoc/{id}")
+	public String eliminarUsuarioDoc(@PathVariable("id") Integer id, Model model) {
+	    userService.eliminarUser(id);
+	    
+	    return "redirect:/healthylife/administrador/doctores?delete_success";
+	}
+	
 	
 	@GetMapping("/administrador/doctores")
 	public String doctor(Model model, HttpServletRequest request, Authentication authentication,
@@ -255,6 +294,7 @@ public class AdministradorController {
 			@RequestParam(required = false) String error_dni_unique,
 			@RequestParam(required = false) String id_esp_not_present, 
 			@RequestParam(required = false) String error_dni,
+			@RequestParam(required = false) String delete_succes,
 			@RequestParam(required = false) String error_phone, 
 			@RequestParam(required = false) String error_password,
 			@RequestParam(required = false) String save) {
@@ -277,6 +317,11 @@ public class AdministradorController {
 		List<Especialidad> listaEsps = especialidadService.ListarAllEsp();
 		model.addAttribute("listaEsps", listaEsps);
 		model.addAttribute("searchDoc", searchDoc);
+		
+		if (delete_succes != null) {
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Usuario Doctor Eliminado Correctamente");
+		}
 		if (error_field != null) {
 			model.addAttribute("showNotificationDanger", true);
 			model.addAttribute("notificationMessage", "El campo " + error_field + " esta vacio");
@@ -456,22 +501,15 @@ public class AdministradorController {
 			userService.create(newUser);
 			return "redirect:/healthylife/administrador/doctores?save";	
 
-			// Validar dni y email unicos
-			/*
-			String errorMessage = ex.getResponseBodyAsString();
-			if (errorMessage.contains("user with this dni already exists.")) {
-				session.setAttribute("users", users);
-				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/doctores?error_dni_unique";
-			} else if (errorMessage.contains("user with this email already exists.")) {
-				session.setAttribute("users", users);
-				session.setAttribute("r_password", r_password);
-				return "redirect:/healthylife/administrador/doctores?error_email_unique";
-			} else {
-				return errorMessage;
-			}*/
 		
 
+	}
+	
+	@GetMapping("/eliminarUsEfr/{id}")
+	public String eliminarUsuarioEfr(@PathVariable("id") Integer id, Model model) {
+	    userService.eliminarUser(id);
+	    
+	    return "redirect:/healthylife/administrador/enfermeras?delete_success";
 	}
 
 	@GetMapping("/administrador/enfermeras")
@@ -484,6 +522,7 @@ public class AdministradorController {
 			@RequestParam(required = false) String error_dni_unique,
 			@RequestParam(required = false) String id_esp_not_present, 
 			@RequestParam(required = false) String error_dni,
+			@RequestParam(required = false) String delete_succes,
 			@RequestParam(required = false) String error_phone, 
 			@RequestParam(required = false) String error_password,
 			@RequestParam(required = false) String error_especialidad,
@@ -501,6 +540,10 @@ public class AdministradorController {
 		}else {
 			ListaUserEfr = userService.serchUsersEfr(searchEfr, pageable);
 			model.addAttribute("listaUsers", ListaUserEfr);
+		}
+		if (delete_succes != null) {
+			model.addAttribute("showNotificationSuccess", true);
+			model.addAttribute("notificationMessage", "Usuario Enfermera Eliminado Correctamente");
 		}
 		if (error_field != null) {
 			model.addAttribute("showNotificationDanger", true);

@@ -25,4 +25,6 @@ public interface HorariosService {
 	
 
 	public boolean existeHorarioParaFechaYDoctor(LocalDate fecha, Integer idDoctor);
+
+	public void eliminarHora(Integer id);
 }

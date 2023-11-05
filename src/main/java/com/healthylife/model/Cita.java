@@ -40,6 +40,7 @@ public class Cita {
 	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private Date fecha_de_cita;
 	
+	
 	@Column(name = "triaje")
 	private boolean triaje;
 	
@@ -48,6 +49,10 @@ public class Cita {
     private Receta receta;
 	
 	private Long precio;
+	
+	/*@ManyToOne
+	@JoinColumn(name = "id_horario", referencedColumnName = "id")
+	private Horarios id_horario;*/
 
 	public Cita() {
 	}
@@ -122,8 +127,6 @@ public class Cita {
 		this.triaje = triaje;
 	}
 
-	
-
 	public Receta getReceta() {
 		return receta;
 	}
@@ -139,6 +142,10 @@ public class Cita {
 	public void setPrecio(Long precio) {
 		this.precio = precio;
 	}
+
+	
+
+	
 
 	
 

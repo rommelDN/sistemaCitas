@@ -106,4 +106,7 @@ public interface CitaRepository  extends JpaRepository<Cita, Integer>{
 
 	@Query("SELECT c FROM Cita c WHERE c.id_doctor.id = :id_doctor AND c.id_doctor.id_esp.id = :id_esp ORDER BY c.fecha_de_cita DESC")
 	Page<Cita> AsistenteFilterCitasIdDoctor(@Param("id_doctor") Integer id_doctor,Integer id_esp, Pageable pageable);
+
+	//@Query("SELECT COUNT(c) FROM Cita c WHERE c.id_horario.id = :id")
+	//Integer countByHorarioId(Integer id);
 }

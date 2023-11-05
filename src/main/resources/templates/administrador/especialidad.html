@@ -77,12 +77,16 @@
 					<tr>
 						<th scope="col">#</th>
 						<th scope="col">Especialidad</th>
+						<th scope="col">Accion</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr th:each="listaEsps, rowStat : ${listaEsps}">
 						<th scope="row" th:text="${rowStat.index + 1}"></th>
 						<td th:text="${listaEsps.nom_esp}"></td>
+						<td>
+							<a th:href="@{'/healthylife/eliminarEsp/' + ${listaEsps.id}}" class="btn btn-danger">Eliminar</a>
+						</td>
 					</tr>
 	
 				</tbody>
