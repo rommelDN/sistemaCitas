@@ -1,6 +1,8 @@
 package com.healthylife.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+
+import org.json.simple.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -9,15 +11,18 @@ import org.springframework.security.core.Authentication;
 import java.text.ParseException;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import com.healthylife.model.Cita;
+import com.healthylife.model.HistorialCli;
 import com.healthylife.model.Receta;
 import com.healthylife.model.Triaje;
 import com.healthylife.model.Users;
 import com.healthylife.service.CitaService;
+import com.healthylife.service.HistorialCliService;
 import com.healthylife.service.RecetaService;
 import com.healthylife.service.TriajeService;
 import com.healthylife.service.UserService;
@@ -34,6 +39,8 @@ public class DoctorControlador {
 	private UserService userService;
 	@Autowired
 	private RecetaService recetaService;
+	@Autowired
+	private HistorialCliService historialCliService;
 
 	@GetMapping("/doctor")
     public String home(Model model, HttpServletRequest request, Authentication authentication,
@@ -109,6 +116,23 @@ public class DoctorControlador {
     	newReceta.setRecomendacion(receta.getRecomendacion());
     	recetaService.create(newReceta);
         Cita citaUpdate = citaService.FindCitaById(id_cita.getId()); //Id de la cita para actualizar el estado
+        
+     // Crear un objeto JSON para almacenar la información del triaje
+	    JSONObject triajeJson = new JSONObject();
+	    triajeJson.put("diagnostico",receta.getDiagnostico());
+	    triajeJson.put("Indicaciones",receta.getIndicaciones());
+	    triajeJson.put("recomendacion",receta.getRecomendacion());
+
+	    // Crear un nuevo objeto de HistorialClinico y establecer sus valores
+	    HistorialCli historialClinico = new HistorialCli();
+	    historialClinico.setUser(receta.getId_cita().getId_paciente());
+	    historialClinico.setFecha_registro(new Date());
+	    historialClinico.setTipo_regis("Receta");
+	    historialClinico.setDetalle(triajeJson.toString());
+
+	    // Guardar el objeto de HistorialClinico
+	    historialCliService.create(historialClinico);
+	    
         if(citaUpdate!=null) {
         	citaUpdate.setEstado(true);
         	citaService.create(citaUpdate);

@@ -12,12 +12,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import com.healthylife.model.Cita;
+import com.healthylife.model.HistorialCli;
 import com.healthylife.model.Triaje;
 import com.healthylife.model.Users;
 import com.healthylife.service.CitaService;
+import com.healthylife.service.HistorialCliService;
 import com.healthylife.service.HorariosService;
 import com.healthylife.service.TriajeService;
 import com.healthylife.service.UserService;
+import org.json.simple.JSONObject;
 
 @Controller
 @RequestMapping("/healthylife")
@@ -33,6 +36,9 @@ public class AsistenteControlador {
 	@Autowired
 	private TriajeService triajeService;
 
+	@Autowired
+	private HistorialCliService historialCliService;
+	
 	public List<Users> ListarDoctores(){
 		List<Cita> citas = citaService.ListarAllCita();
 		List<Users> doctores = new ArrayList<Users>();
@@ -98,7 +104,7 @@ public class AsistenteControlador {
 	
 	@PostMapping("/guardar-triaje")
 	public String creatTriaje(@ModelAttribute("triaje") Triaje triaje, Model model,
-		HttpServletRequest request, @RequestParam("id_cita") Integer id_cita) {
+		HttpServletRequest request, @RequestParam(value="id_cita") Integer id_cita) {
 		Triaje newTriaje = new Triaje();
 		newTriaje.setId_user(triaje.getId_user());
 		newTriaje.setEdad(triaje.getEdad());
@@ -112,7 +118,32 @@ public class AsistenteControlador {
 		newTriaje.setFecha(new Date());
 		triajeService.create(newTriaje);
 		//Actualizar los campos estado y triaje del modelo cita al guardar un triaje
+		
+		
+	    
     	Cita citas = citaService.FindCitaById(id_cita);
+    	
+    	// Crear un objeto JSON para almacenar la información del triaje
+	    JSONObject triajeJson = new JSONObject();
+	    triajeJson.put("edad", triaje.getEdad());
+	    triajeJson.put("tipo_sanguineo", triaje.getTipo_sanguineo());
+	    triajeJson.put("talla", triaje.getTalla());
+	    triajeJson.put("peso", triaje.getPeso());
+	    triajeJson.put("imc", triaje.getImc());
+	    triajeJson.put("presion_arterial", triaje.getPresion_arterial());
+	    triajeJson.put("nivel", triaje.getNivel());
+	    triajeJson.put("motivo", triaje.getMotivo());
+
+	    // Crear un nuevo objeto de HistorialClinico y establecer sus valores
+	    HistorialCli historialClinico = new HistorialCli();
+	    historialClinico.setUser(triaje.getId_user());
+	    historialClinico.setFecha_registro(new Date());
+	    historialClinico.setTipo_regis("Triaje");
+	    historialClinico.setDetalle(triajeJson.toString());
+
+	    // Guardar el objeto de HistorialClinico
+	    historialCliService.create(historialClinico);
+	    
     	if(citas !=null) {
     		citas.setTriaje(true);
     		citaService.create(citas);
