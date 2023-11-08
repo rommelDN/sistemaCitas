@@ -70,18 +70,37 @@
 	</div>
 	
 	<div class="row justify-content-between me-2">
-
-			<div class="col-12 col-xl-5">
+			<div class="col-12 col-xl-5" th:if="!${especialidad_edit}">
 				<div class="card">
 					<div class="card-header text-center">
 						<span>Editar especialidad</span>
 					</div>
 					<form th:action="@{/healthylife/administrador/edit/esp}" method="POST" th:object="${esps}">
 						<div class="card-body" >
-							<input type="hidden" name="id" class="form-control" th:if="${especialidad_edit}" th:value="${especialidad_edit.id}" />
+							<input type="hidden" name="id" class="form-control" disabled/>
 							<label>Epecialidad:</label>
-							<input type="text" class="form-control" name="nom_esp"
-       							th:attr="value=${especialidad_edit != null} ? ${especialidad_edit.nom_esp} : ''" />
+							<input type="text" class="form-control" name="nom_esp" disabled/>
+
+						</div>
+						<div class="card-footer">
+							<div class="d-grid ">
+								<button class="btn btn-success" disabled>Editar</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="col-12 col-xl-5" th:if="${especialidad_edit}">
+				<div class="card">
+					<div class="card-header text-center">
+						<span>Editar especialidad</span>
+					</div>
+					<form th:action="@{/healthylife/administrador/edit/esp}" method="POST" th:object="${esps}">
+						<div class="card-body" >
+							<input type="hidden" name="id" class="form-control" th:value="${especialidad_edit.id}" />
+							<label>Epecialidad:</label>
+							<input type="text" class="form-control" name="nom_esp" th:value="${especialidad_edit.nom_esp}" />
 
 						</div>
 						<div class="card-footer">
