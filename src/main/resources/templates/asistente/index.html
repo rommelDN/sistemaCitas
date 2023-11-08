@@ -246,15 +246,15 @@
 											</div>
 
 											<div class="mb-2">
-												<select class="form-control" name="tipo_sanguineo" id="tipoSanguineo" onclick="hiddenOption()">
-													<option class="hidden-option" selected>Selecciona un tipo sanguíneo</option>
+												<p class="fw-bold text-secondary tx-medium">Selecciona un tipo sanguíneo:</p>
+												<select class="form-control" name="tipo_sanguineo" id="tipoSanguineo" onclick="hiddenOption()" required>
 													<option value="A+">A+</option>
 													<option value="A-">A-</option>
 													<option value="B+">B+</option>
 													<option value="B-">B-</option>
 													<option value="AB+">AB+</option>
 													<option value="AB-">AB-</option>
-													<option value="O+">O+</option>
+													<option selected value="O+">O+</option>
 													<option value="O-">O-</option>
 												</select>
 											</div>
@@ -264,10 +264,10 @@
 											</div>
 											
 											<div class="mb-2">
-												<select class="form-control" name="nivel" id="nivel" required onclick="hiddenOption()">
-													<option disabled selected hidden>Selecciona un Nivel</option>
-													<option value="alto">ALTO</option>
+												<p class="fw-bold text-secondary tx-medium">Nivel:</p>
+												<select class="form-control" name="nivel" id="nivel" onclick="hiddenOption()" required>
 													<option value="bajo">BAJO</option>
+													<option value="alto">ALTO</option>
 												</select>
 											</div>
 
