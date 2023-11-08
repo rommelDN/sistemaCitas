@@ -314,9 +314,20 @@ public class AdministradorController {
 	
 	@GetMapping("/eliminarUsDoc/{id}")
 	public String eliminarUsuarioDoc(@PathVariable("id") Integer id, Model model) {
-	    userService.eliminarUser(id);
-	    
-	    return "redirect:/healthylife/administrador/doctores?delete_success";
+		List<Cita> citas = citaService.ListarAllCita();
+		Users doctor = userService.findByid(id);
+		Boolean estado = false;
+		for(Cita c : citas) {
+			if(c.getId_doctor().getEmail().equals(doctor.getEmail())) {
+				estado = true;
+			}
+		}
+		if(estado == true) {
+			return "redirect:/healthylife/administrador/doctores?exist_cita_with_doctor";
+		}else {
+			userService.eliminarUser(id);
+			return "redirect:/healthylife/administrador/doctores?delete_success";
+		}
 	}
 	
 	
