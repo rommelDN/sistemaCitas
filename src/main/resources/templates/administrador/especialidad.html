@@ -6,9 +6,9 @@
 				<div class="container-fluid">
 					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/especialidad}"
 						method="get">
-						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+						<input class="form-control me-2" type="search" placeholder="buscar..." aria-label="buscar"
 							name="searchEsp" th:value="${searchEsp}">
-						<button class="btn btn-outline-success" type="submit">Search</button>
+						<button class="btn btn-outline-success" type="submit">Buscar</button>
 					</form>
 				</div>
 			</nav>
@@ -64,36 +64,59 @@
 							</div>
 						</div>
 					</form>
-
-
 				</div>
-
 			</div>
 		</div>
-
-		<div class="table-responsive">
-			<table class="table">
-				<thead>
-					<tr>
-						<th scope="col">#</th>
-						<th scope="col">Especialidad</th>
-						<th scope="col">Accion</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr th:each="listaEsps, rowStat : ${listaEsps}">
-						<th scope="row" th:text="${rowStat.index + 1}"></th>
-						<td th:text="${listaEsps.nom_esp}"></td>
-						<td>
-							<a th:href="@{'/healthylife/eliminarEsp/' + ${listaEsps.id}}" class="btn btn-danger">Eliminar</a>
-						</td>
-					</tr>
-	
-				</tbody>
-			</table>
-		</div>
-
 	</div>
+	
+	<div class="row justify-content-between me-2">
+
+			<div class="col-12 col-xl-5">
+				<div class="card">
+					<div class="card-header text-center">
+						<span>Editar especialidad</span>
+					</div>
+					<form th:action="@{/healthylife/administrador/edit/esp}" method="POST" th:object="${esps}">
+						<div class="card-body" >
+							<input type="hidden" name="id" class="form-control" th:if="${especialidad_edit}" th:value="${especialidad_edit.id}" />
+							<label>Epecialidad:</label>
+							<input type="text" class="form-control" name="nom_esp"
+       							th:attr="value=${especialidad_edit != null} ? ${especialidad_edit.nom_esp} : ''" />
+
+						</div>
+						<div class="card-footer">
+							<div class="d-grid ">
+								<button class="btn btn-success">Editar</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="col-12 col-xl-6">
+				<div class="table-responsive">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">#</th>
+								<th scope="col">Especialidad</th>
+								<th scope="col">Accion</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="listaEsps, rowStat : ${listaEsps}">
+								<th scope="row" th:text="${rowStat.index + 1}"></th>
+								<td th:text="${listaEsps.nom_esp}"></td>
+								<td>
+									<a th:href="@{'/healthylife/eliminarEsp/' + ${listaEsps.id}}" class="btn btn-danger">Eliminar</a>
+									<a th:href="@{/healthylife/administrador/especialidad(id=${listaEsps.id})}" class="btn btn-warning">Editar</a>
+								</td>
+							</tr>
+			
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
 	<nav aria-label="Page navigation example" th:if="${listaEsps.totalPages > 1}" class="py-4">
 			<ul class="pagination justify-content-center">
 				<li class="page-item" >
@@ -109,6 +132,15 @@
 	   </nav>
 
 	<!-- Alerta -->
+	
+	<div th:if="${param.error_usercontains_esp}" class="notification show-notification alert" style="background-color: #36d300;">
+		<span>Un usuario ya tiene esta especialidad.</span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div th:if="${param.editado}" class="notification show-notification alert" style="background-color: #36d300;">
+		<span>Especialidad editada correctamente.</span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
 	
 	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
 		<span th:text="${searchError}"></span>
@@ -128,6 +160,5 @@
 		<span th:text="${notificationMessage}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
 	</div>
-
 
 </div>

@@ -80,8 +80,6 @@ public class AdministradorController {
 	public String eliminarHorario(@PathVariable("id") Integer id, Model model) {
 	        horarioService.eliminarHora(id);
 	        return "redirect:/healthylife/administrador/horario?delete_succes";
-	    
-	    
 	}
 	@GetMapping("/administrador/horario")
 	public String horarios(Model model, HttpServletRequest request, Authentication authentication,
@@ -206,10 +204,22 @@ public class AdministradorController {
 	}
 	@GetMapping("/eliminarEsp/{id}")
 	public String eliminarEsp(@PathVariable("id") Integer id, Model model) {
-	        especialidadService.eliminarEsp(id);
-	        return "redirect:/healthylife/administrador/especialidad?delete_succes";
-	    
-	    
+			List<Users> users = userService.ListarAllUser();
+			Especialidad esp = especialidadService.FindById(id);
+			Boolean estado = false; //estado para verificar si es posible eliminar la especialidad
+			for(Users u : users) {
+				if(u.getId_esp() != null && esp != null) {
+					if(u.getId_esp().getNom_esp().equals(esp.getNom_esp())) { //si existe un usario con esa esp. el estado es true 
+						estado = true;
+					}
+				}
+			}
+			if(estado == true) { //si estado es true no se puedo eliminar
+				return "redirect:/healthylife/administrador/especialidad?error_usercontains_esp";
+			}else { //eliminar
+				especialidadService.eliminarEsp(id);
+				return "redirect:/healthylife/administrador/especialidad?delete_succes"; 
+			}
 	}
 	
 
@@ -220,9 +230,15 @@ public class AdministradorController {
 			@RequestParam(required = false) String save,
 			@RequestParam(required = false) String delete_succes,
 			@RequestParam(required = false) String campoVacio,
+			@RequestParam(required = false, value = "id") Integer id,
 			@RequestParam(name = "page", defaultValue = "0") int page,
 	        @RequestParam(name = "size", defaultValue = "10") int size) {
 		Users user = userService.getUserByEmail(authentication.getName());
+		
+		if(id != null) {
+			Especialidad esp =  especialidadService.FindById(id);
+			model.addAttribute("especialidad_edit", esp);
+		}
 		
 		if (delete_succes != null) {
 			model.addAttribute("showNotificationSuccess", true);
@@ -273,6 +289,26 @@ public class AdministradorController {
 		}else {
 			especialidadService.create(esps);
 			return "redirect:/healthylife/administrador/especialidad?save";
+		}	
+	}
+	
+	@PostMapping("/administrador/edit/esp")
+	public String editEsp(@Validated @ModelAttribute("esps") Especialidad esps,BindingResult bindingResult, Model model) {
+		
+		if (bindingResult.hasErrors()) {
+	        return "redirect:/healthylife/administrador/especialidad?error";
+	    }
+		
+		if (esps.getNom_esp() == null || esps.getNom_esp().isEmpty()) {
+	        return "redirect:/healthylife/administrador/especialidad?campoVacio";
+	    }
+		
+		Optional<Especialidad> especialidad = especialidadService.VerifyNombEsp(esps.getNom_esp());
+		if(especialidad.isPresent()) {
+			return "redirect:/healthylife/administrador/especialidad?error";
+		}else {
+			especialidadService.create(esps);
+			return "redirect:/healthylife/administrador/especialidad?editado";
 		}	
 	}
 	
