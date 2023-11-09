@@ -1,0 +1,105 @@
+<div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org">
+	<div class="row justify-content-center">
+		<div class="col-12 col-xl-6">
+			<div class="rounded-top rounded-4">
+				<form th:action="@{/healthylife/doctor/hisCli}" class="form-cita account-size" method="GET">
+
+					<div class="row mb-4 mt-4 justify-content-center">
+						<div class="col-auto">
+							<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor"
+								class="bi bi-clipboard tx-color-violet" viewBox="0 0 16 16">
+								<path
+									d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z" />
+								<path
+									d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z" />
+							</svg>
+						</div>
+					</div>
+					<div>
+						<div>
+							<div class="input-container d-flex" style="width: 90%;">
+								<select class="form-control shadow-form" name="search" required th:value="${search}">
+									<option value="" disabled selected hidden>Selecciona el tipo de información</option>
+									<option value="triaje">Triaje</option>
+									<option value="receta">Receta</option>
+									<option value="examen">Examen</option>
+								</select>
+								<input type="text" class="form-control shadow-form" name="dni"
+									oninput="validarLongitud(this)" placeholder="DNI" required th:value="${dni}">
+
+								<button class="btn btn-confirm-cita fix-border-btn" type="submit">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+										class="bi bi-search fix-search-btn" viewBox="0 0 16 16">
+										<path
+											d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+									</svg>
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<div th:if="${historial == null}">
+
+						<div style="max-height:500px; overflow-y: auto;">
+							
+							<div
+								style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 10px; padding: 15px; background-color: #fff; margin-bottom: 10px;margin-top: 2rem;">
+								<p>
+									<strong>Fecha:</strong> <span>--/--/--</span><br>
+									<strong>Tipo de Registro:</strong> <span>----</span><br>
+									<strong>Nombre:</strong> <span>----</span><br>
+									<a href="#">Ver Más</a>
+								</p>
+							</div>
+							
+							
+						</div>
+					</div>
+
+					<div th:if="${historial != null}">
+						<div style="max-height:500px; overflow-y: auto;">
+							
+							<div
+								style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 10px; padding: 15px; background-color: #fff; margin-bottom: 10px;margin-top: 2rem;">
+								<p>
+									<strong>Fecha:</strong> <span th:text="${historial.fecha_registro}"></span><br>
+									<strong>Tipo de Registro:</strong> <span th:text="${historial.tipo_regis}"></span><br>
+									<strong>Nombre:</strong> <span th:text="${historial.user.nombre}"></span><br>
+									<a href="#">Ver Más</a>
+								</p>
+							</div>
+							
+							
+						</div>
+
+					</div>
+				</form>
+			</div>
+		</div>
+
+
+		<div class="col-12 col-xl-6" style="top: 18%;">
+			<footer class="sticky-footer bg-white">
+				<img class="img-center" th:src="@{/img/citas.png}" alt="citas" style="width: 100%;">
+				<div class="container my-auto">
+					<div class="copyright text-center my-auto">
+						<span>Copyright &copy; Your Website 2023</span>
+					</div>
+				</div>
+			</footer>
+		</div>
+
+	</div>
+</div>
+<!-- Script DNI -->
+<script>
+	function validarLongitud(input) {
+		if (input.value.length > 8) {
+			input.setCustomValidity('El campo debe contener máximo 8 caracteres');
+		} else if (input.value.length < 8) {
+			input.setCustomValidity('El campo debe contener 8 caracteres');
+		} else {
+			input.setCustomValidity('');
+		}
+	}
+</script>

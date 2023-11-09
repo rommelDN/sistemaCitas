@@ -83,6 +83,31 @@ public class DoctorControlador {
         model.addAttribute("content", "doctor/index.html");
         return "layout";
     }
+	
+	@GetMapping("/doctor/hisCli")
+	public String hisCli(Model model, HttpServletRequest request, Authentication authentication,
+			@RequestParam(required = false, value = "dni") String dni,
+			@RequestParam(required = false, value = "search") String search
+			) {
+		Users user = userService.getUserByEmail(authentication.getName());
+		model.addAttribute("nombreUsuario", user.getNombre() + " " + user.getApellido());
+		model.addAttribute("title", "Doctor");
+		model.addAttribute("subtitle", "Historial Clinico");
+		model.addAttribute("currentUrl", request.getRequestURI());
+		model.addAttribute("sidebar", "doctor/sidebar.html");
+		model.addAttribute("content", "doctor/hisCli.html");
+		
+		List<HistorialCli>listHistorialInfo=historialCliService.ListarByTipoAndDNI(search,dni);
+		
+    	if(!listHistorialInfo.isEmpty()) {
+        	model.addAttribute("historial", listHistorialInfo.get(0));
+        	model.addAttribute("dni", dni);
+    	}else {
+    		listHistorialInfo = Collections.emptyList();
+    	}
+		
+		return "layout";
+	}
 
 	@GetMapping("/doctor/triajes")
 	public String triajes(Model model, HttpServletRequest request, Authentication authentication,
@@ -139,4 +164,7 @@ public class DoctorControlador {
         }
     	return "redirect:/healthylife/doctor?recet_success";
     }
+    
+    
+    
 }
