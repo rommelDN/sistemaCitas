@@ -6,9 +6,9 @@
 				<div class="container-fluid">
 					<form class="d-flex" role="search" th:action="@{/healthylife/administrador/especialidad}"
 						method="get">
-						<input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+						<input class="form-control me-2" type="search" placeholder="buscar..." aria-label="buscar"
 							name="searchEsp" th:value="${searchEsp}">
-						<button class="btn btn-outline-success" type="submit">Search</button>
+						<button class="btn btn-outline-success" type="submit">Buscar</button>
 					</form>
 				</div>
 			</nav>
@@ -64,36 +64,114 @@
 							</div>
 						</div>
 					</form>
-
-
 				</div>
-
 			</div>
 		</div>
-
-		<div class="table-responsive">
-			<table class="table">
-				<thead>
-					<tr>
-						<th scope="col">#</th>
-						<th scope="col">Especialidad</th>
-						<th scope="col">Accion</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr th:each="listaEsps, rowStat : ${listaEsps}">
-						<th scope="row" th:text="${rowStat.index + 1}"></th>
-						<td th:text="${listaEsps.nom_esp}"></td>
-						<td>
-							<a th:href="@{'/healthylife/eliminarEsp/' + ${listaEsps.id}}" class="btn btn-danger">Eliminar</a>
-						</td>
-					</tr>
-	
-				</tbody>
-			</table>
-		</div>
-
 	</div>
+	
+	<div class="row justify-content-between me-2">
+			<div class="col-12 col-xl-5" th:if="!${especialidad_edit}">
+				<div class="card">
+					<div class="card-header text-center">
+						<span>Editar especialidad</span>
+					</div>
+					<form th:action="@{/healthylife/administrador/edit/esp}" method="POST" th:object="${esps}">
+						<div class="card-body" >
+							<input type="hidden" name="id" class="form-control" disabled/>
+							<label>Epecialidad:</label>
+							<input type="text" class="form-control" name="nom_esp" disabled/>
+
+						</div>
+						<div class="card-footer">
+							<div class="d-grid ">
+								<button class="btn btn-success" disabled>Editar</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="col-12 col-xl-5" th:if="${especialidad_edit}">
+				<div class="card">
+					<div class="card-header text-center">
+						<span>Editar especialidad</span>
+					</div>
+					<form th:action="@{/healthylife/administrador/edit/esp}" method="POST" th:object="${esps}">
+						<div class="card-body" >
+							<input type="hidden" name="id" class="form-control" th:value="${especialidad_edit.id}" />
+							<label>Epecialidad:</label>
+							<input type="text" class="form-control" name="nom_esp" th:value="${especialidad_edit.nom_esp}" />
+
+						</div>
+						<div class="card-footer">
+							<div class="d-grid ">
+								<button class="btn btn-success">Editar</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+			<div class="col-12 col-xl-6">
+				<div class="table-responsive">
+					<table class="table">
+						<thead>
+							<tr>
+								<th scope="col">#</th>
+								<th scope="col">Especialidad</th>
+								<th scope="col">Accion</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="listaEsps, rowStat : ${listaEsps}">
+								<th scope="row" th:text="${rowStat.index + 1}"></th>
+								<td th:text="${listaEsps.nom_esp}"></td>
+								<td>
+									<a class="btn btn-danger" data-bs-toggle="modal" th:attr="data-bs-target='&#35;staticBackdropDelete' + ${listaEsps.id}">Eliminar</a>
+									<a th:href="@{/healthylife/administrador/especialidad(id=${listaEsps.id})}" class="btn btn-warning">Editar</a>
+								</td>
+								<div class="modal fade" th:attr="id='staticBackdropDelete'+${listaEsps.id}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+							<div class="modal-dialog">
+			
+								<div class="modal-content p-3">
+									<div class="row justify-content-end" style="padding-right: 0.6rem; padding-top: 0.5rem;">
+										<div class="col-auto">
+											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="width: 2rem; height: 2rem; background: none; border: none;">
+												<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem" viewBox="0 0 16 16">
+													<path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+												</svg>
+											</button>
+										</div>
+									</div>
+									<div class="modal-body p-5">
+										<div class="row">
+											<div class="col-auto">
+												<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-exclamation-triangle-fill icon-warning-red" viewBox="0 0 16 16">
+													<path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+												</svg>
+											</div>
+											<div class="col">
+												<div style="padding: 0 0 0 3rem;">
+													<span class="fs-3">¿Esta seguro que desea eliminar la especialidad?</span>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row modal-bottom justify-content-end">
+										<div class="col-auto">
+											<a th:href="@{'/healthylife/eliminarEsp/' + ${listaEsps.id}}" class="btn btn-danger">Eliminar</a>
+										</div>
+									</div>
+								</div>
+			
+							</div>
+						</div>
+							</tr>
+			
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
 	<nav aria-label="Page navigation example" th:if="${listaEsps.totalPages > 1}" class="py-4">
 			<ul class="pagination justify-content-center">
 				<li class="page-item" >
@@ -109,6 +187,15 @@
 	   </nav>
 
 	<!-- Alerta -->
+	
+	<div th:if="${param.error_usercontains_esp}" class="notification show-notification alert" style="background-color: #bb2828;">
+		<span>No es posible eliminar, un usuario ya tiene esta especialidad.</span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
+	<div th:if="${param.editado}" class="notification show-notification alert" style="background-color: #36d300;">
+		<span>Especialidad editada correctamente.</span>
+		<span class="close-icon" onclick="closeNotification()">X</span>
+	</div>
 	
 	<div th:if="${searchError}" class="notification show-notification alert alert-warning">
 		<span th:text="${searchError}"></span>
@@ -128,6 +215,5 @@
 		<span th:text="${notificationMessage}"></span>
 		<span class="close-icon" onclick="closeNotification()">X</span>
 	</div>
-
 
 </div>

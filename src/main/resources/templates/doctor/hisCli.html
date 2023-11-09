@@ -1,4 +1,5 @@
 <div class="container mt-4 pt-3" xmlns:th="http://www.thymeLeaf.org">
+
 	<div class="row justify-content-center">
 		<div class="col-12 col-xl-6">
 			<div class="rounded-top rounded-4">
@@ -41,7 +42,7 @@
 					<div th:if="${historial == null}">
 
 						<div style="max-height:500px; overflow-y: auto;">
-							
+
 							<div
 								style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 10px; padding: 15px; background-color: #fff; margin-bottom: 10px;margin-top: 2rem;">
 								<p>
@@ -51,28 +52,81 @@
 									<a href="#">Ver Más</a>
 								</p>
 							</div>
-							
-							
 						</div>
 					</div>
 
 					<div th:if="${historial != null}">
 						<div style="max-height:500px; overflow-y: auto;">
-							
+
 							<div
 								style="box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 10px; padding: 15px; background-color: #fff; margin-bottom: 10px;margin-top: 2rem;">
 								<p>
 									<strong>Fecha:</strong> <span th:text="${historial.fecha_registro}"></span><br>
-									<strong>Tipo de Registro:</strong> <span th:text="${historial.tipo_regis}"></span><br>
+									<strong>Tipo de Registro:</strong> <span
+										th:text="${historial.tipo_regis}"></span><br>
 									<strong>Nombre:</strong> <span th:text="${historial.user.nombre}"></span><br>
-									<a href="#">Ver Más</a>
+									<a type="button" data-bs-toggle="modal" href="#"
+										th:attr="data-bs-target='&#35;staticBackdrop' + ${historial.id}">
+										<p>Ver Mas</p>
+									</a>
 								</p>
 							</div>
-							
-							
-						</div>
 
+						</div>
+						<!-- Modal citas -->
+						<div class="modal fade" th:attr="id='staticBackdrop' + ${historial.id}"
+							data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+							aria-labelledby="staticBackdropLabel" aria-hidden="true">
+							<div class="modal-dialog" style="max-width: 700px;">
+
+								<div class="modal-content p-3">
+
+									<div class="row justify-content-end"
+										style="padding-right: 0.6rem; padding-top: 0.5rem;">
+										<div class="col-auto">
+											<button type="button" class="btn-close" data-bs-dismiss="modal"
+												aria-label="Close"
+												style="width: 2rem; height: 2rem; background: none; border: none;">
+												<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+													fill="currentColor" class="bi bi-x-lg" style="font-size: 1.5rem"
+													viewBox="0 0 16 16">
+													<path
+														d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z" />
+												</svg>
+											</button>
+										</div>
+									</div>
+									<!-- Recuperar el JSON almacenado en el campo detalle de la base de datos -->
+									<div th:with="jsonObject=${historial.detalle}">
+
+										<!-- Crear un elemento div para mostrar el JSON -->
+										<div id="jsonOutput"></div>
+
+										<!-- Agregar un script para manipular el JSON en el lado del cliente -->
+										<script th:inline="javascript">
+											/* Obtener el JSON desde Thymeleaf y convertirlo a un objeto de JavaScript */
+											var jsonString = /*[[${jsonObject}]]*/ '{}'; // Asegúrate de proporcionar un valor predeterminado si jsonObject es nulo o indefinido
+											var jsonObject = JSON.parse(jsonString);
+
+											/* Iterar sobre las propiedades del objeto JSON y mostrarlas en el div */
+											var outputDiv = document.getElementById('jsonOutput');
+											for (var key in jsonObject) {
+												if (jsonObject.hasOwnProperty(key)) {
+													outputDiv.innerHTML += key + ': ' + jsonObject[key] + '<br>';
+												}
+											}
+										</script>
+
+									</div>
+
+
+
+
+								</div>
+							</div>
+						</div>
 					</div>
+
 				</form>
 			</div>
 		</div>

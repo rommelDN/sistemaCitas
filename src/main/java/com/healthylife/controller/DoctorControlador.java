@@ -13,9 +13,13 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.healthylife.model.Cita;
 import com.healthylife.model.HistorialCli;
 import com.healthylife.model.Receta;
@@ -100,14 +104,29 @@ public class DoctorControlador {
 		List<HistorialCli>listHistorialInfo=historialCliService.ListarByTipoAndDNI(search,dni);
 		
     	if(!listHistorialInfo.isEmpty()) {
-        	model.addAttribute("historial", listHistorialInfo.get(0));
+    	    model.addAttribute("historial", listHistorialInfo.get(0));
+    	     
         	model.addAttribute("dni", dni);
     	}else {
     		listHistorialInfo = Collections.emptyList();
     	}
-		
+    	
+    	
+    	
 		return "layout";
 	}
+
+	@GetMapping("/historial/detalle/{id}")
+	@ResponseBody
+	public String obtenerDetalleHistorial(@PathVariable Integer id) {
+	    // El valor de 'id' ya es de tipo Integer, no es necesario convertirlo nuevamente
+		
+		String detalle = historialCliService.obtenerDetallePorId(id);
+		
+
+	    return detalle;
+	}
+
 
 	@GetMapping("/doctor/triajes")
 	public String triajes(Model model, HttpServletRequest request, Authentication authentication,
