@@ -18,8 +18,6 @@ import java.util.Map;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.healthylife.model.Cita;
 import com.healthylife.model.HistorialCli;
 import com.healthylife.model.Receta;
@@ -115,18 +113,6 @@ public class DoctorControlador {
     	
 		return "layout";
 	}
-
-	@GetMapping("/historial/detalle/{id}")
-	@ResponseBody
-	public String obtenerDetalleHistorial(@PathVariable Integer id) {
-	    // El valor de 'id' ya es de tipo Integer, no es necesario convertirlo nuevamente
-		
-		String detalle = historialCliService.obtenerDetallePorId(id);
-		
-
-	    return detalle;
-	}
-
 
 	@GetMapping("/doctor/triajes")
 	public String triajes(Model model, HttpServletRequest request, Authentication authentication,

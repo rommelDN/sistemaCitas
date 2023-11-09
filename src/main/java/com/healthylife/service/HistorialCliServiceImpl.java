@@ -31,17 +31,5 @@ public class HistorialCliServiceImpl implements HistorialCliService {
 	public List<HistorialCli> ListarByTipoAndDNI(String search, String dni) {
 		return historialCliRepository.findByTipoRegisAndDni(search,dni);
 	}
-	@Override
-	public String obtenerDetallePorId(Integer id) {
-		Optional<HistorialCli> historialOptional = historialCliRepository.findById(id);
-
-	    if (historialOptional.isPresent()) {
-	        HistorialCli historial = historialOptional.get();
-	        return historial.getDetalle();
-	    } else {
-	        // Si no se encuentra el historial, puedes manejarlo como desees
-	        return "Historial no encontrado" + id;
-	    }
-	}
 
 }

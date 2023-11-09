@@ -14,6 +14,5 @@ public interface HistorialCliService {
 
 	public List<HistorialCli> ListarByTipoAndDNI(String search, String dni);
 
-	public String obtenerDetallePorId(Integer id);
 
 }
