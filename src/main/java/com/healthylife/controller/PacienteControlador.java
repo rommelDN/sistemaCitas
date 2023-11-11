@@ -388,8 +388,8 @@ public class PacienteControlador {
 		return "layout";
 	}
 	
-	
 	//MODIFICAR POSIBLEMENTE
+	/*
 	@PostMapping("/paciente/update/{id}")
 	public String UpdateUser(@PathVariable Integer id, @ModelAttribute Users user) {
 		
@@ -402,7 +402,7 @@ public class PacienteControlador {
 		user = optionalUser.get();
 		userService.Update(user);
 		return "redirect:/healthylife/paciente/cuenta?edit_success";
-	}
+	}*/
 	
 
 	@PostMapping("/paciente/eliminar-cita")
