@@ -49,12 +49,12 @@
 								<strong>Nombre:</strong> <span>----</span><br>
 								
 							</p>
-							<a class="my-2">Ver Más</button>
+							<a class="my-2">Ver Más</button></a>
 						</div>
 						
 					</div>
 
-					<div th:if="${historial != null}">
+					<div th:if="${historial != null}" style="max-height: 500px; overflow-y: auto;">
 						<div class="card p-3 mt-4" style="border-radius: 10px;box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
 							<p>
 								<strong>Fecha:</strong> <span th:text="${#dates.format(historial.fecha_registro, 'dd/MM/yyyy - hh:mm a')}" ></span><br>
@@ -109,13 +109,7 @@
 											}
 										</script>
 
-
-
 									</div>
-
-
-
-
 								</div>
 							</div>
 						</div>
@@ -139,7 +133,6 @@
 
 	</div>
 </div>
-<!-- Script DNI -->
 <script>
 	function validarLongitud(input) {
 		if (input.value.length > 8) {
